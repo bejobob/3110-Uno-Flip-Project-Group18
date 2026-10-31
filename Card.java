@@ -82,4 +82,12 @@ public class Card{
             return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD || otherCard.colour == Colour.WILD;
         }
     }
+
+    /**
+     * Sets the colour of the card. This is really only used when a player plays a wild card and needs to choose which colour it represents.
+     * @param colour
+     */
+    public void setColour(Colour colour){
+        this.colour = colour;
+    }
 }

@@ -29,4 +29,11 @@ public class Deck{
 
         }
     }
+
+    public Card drawCard(){
+        if (cardsInDeck.isEmpty()){
+            throw new IllegalStateException("The deck is empty. Cannot draw a card.");
+        }
+        return cardsInDeck.remove(cardsInDeck.size() - 1); // removes and returns the last card in the deck
+    }
 }

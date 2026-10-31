@@ -27,9 +27,24 @@ public class Player {
     }
 
     public void printHand() {
-        System.out.println(name + "'s hand:");
+        int i = 1;
         for (Card card : hand) {
-            System.out.println(card);
+            System.out.println("Card number " + i + ": " + card);
+            i++;
         }
+    }
+
+    public void addCardToHand(Card card) {
+        hand.add(card);
+    }
+    public Card playCard(int index) {
+        if (index < 0 || index >= hand.size()) {
+            throw new IndexOutOfBoundsException("Invalid card index.");
+        }
+        return hand.remove(index);
+    }
+
+    public List<Card> getHand() {
+        return hand;
     }
 }
