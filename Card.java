@@ -46,4 +46,21 @@ public class Card{
     public int getNumber(){
         return number;
     }
+
+    @Override
+    public String toString(){
+        if (type == Type.NUMBER){
+            return colour + " " + number;
+        } else {
+            return colour + " " + type;
+        }
+    }
+
+    @Override
+    public boolean equals(Object obj){
+        if (this == obj) return true;
+        if (obj == null || !(obj instanceof Card)) return false;
+        Card card = (Card) obj;
+        return colour == card.colour && type == card.type && number == card.number;
+    }
 }
