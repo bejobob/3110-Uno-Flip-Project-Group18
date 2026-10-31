@@ -32,6 +32,8 @@ public class Card{
         this.type = type;
         if (type == Type.NUMBER){
             this.number = number;
+        } else {
+            this.number = -1; // if the card doesn't have a number, we just set it to -1
         }
     }
 
@@ -40,5 +42,8 @@ public class Card{
     }
     public Type getType(){
         return type;
+    }
+    public int getNumber(){
+        return number;
     }
 }
