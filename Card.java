@@ -7,14 +7,14 @@ public class Card{
     /**
      * Represents the colour of the card.
      */
-    private enum Colour{
+    public enum Colour{
         RED, GREEN, BLUE, YELLOW, WILD
     }
     /**
      * Represents the type of the card.
      */
-    private enum Type{
-        SKIP, REVERSE, DRAW_TWO, WILD_DRAW_FOUR, NUMBER
+    public enum Type{
+        SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR, NUMBER
     }
 
     private Colour colour;
@@ -73,5 +73,13 @@ public class Card{
         if (obj == null || !(obj instanceof Card)) return false;
         Card card = (Card) obj;
         return colour == card.colour && type == card.type && number == card.number;
+    }
+
+    public boolean isPlayableOn(Card otherCard){
+        if (this.type == Type.NUMBER){
+            return this.colour == otherCard.colour || this.number == otherCard.number || this.colour == Colour.WILD;
+        } else {
+            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD || otherCard.colour == Colour.WILD;
+        }
     }
 }

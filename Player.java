@@ -1,6 +1,12 @@
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Represents a player in the Uno game.
+ * @author Benjamin Kealey 101339153
+ * @version October 31 2026
+ */
+
 public class Player {
     private String name;
     private int turnOrder;
