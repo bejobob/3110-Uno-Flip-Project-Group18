@@ -37,6 +37,9 @@ public class Card{
         }
     }
 
+    /**
+     * Getters for the card's properties
+     */
     public Colour getColour(){
         return colour;
     }
@@ -47,6 +50,10 @@ public class Card{
         return number;
     }
 
+    /**    (non-Javadoc)
+     * 
+     * @see java.lang.Object#toString()
+     */
     @Override
     public String toString(){
         if (type == Type.NUMBER){
@@ -56,6 +63,10 @@ public class Card{
         }
     }
 
+    /**    (non-Javadoc)
+     * 
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
     @Override
     public boolean equals(Object obj){
         if (this == obj) return true;
