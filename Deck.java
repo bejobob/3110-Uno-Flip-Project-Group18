@@ -1,39 +1,108 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 /**
- * Represents a deck of Uno cards.
- * @author Benjamin Kealey 101339153
+ * Represents a deck of Uno cards. Manages both Draw and Discard piles.
+ * @author Benjamin Kealey 101339153, Jayden Lin 101342813
  * @version October 31 2026
  */
 public class Deck{
     private List<Card> cardsInDeck;
+    private List<Card> discardedCards;
 
     public Deck(){
         cardsInDeck = new ArrayList<>();
-        for (Card.Colour colour : Card.Colour.values()){
-            cardsInDeck.add(new Card(colour, Card.Type.NUMBER, 0)); // adds one 0 of each colour to the deck
-            for (int i = 1; i <= 9; i++){
-                cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i));
-                cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i)); // adds two of each number from 1 to 9 of each colour to the deck
-            }
-            for (int i = 0; i < 2; i++){
-                cardsInDeck.add(new Card(colour, Card.Type.SKIP, -1));
-                cardsInDeck.add(new Card(colour, Card.Type.REVERSE, -1));
-                cardsInDeck.add(new Card(colour, Card.Type.DRAW_TWO, -1)); // adds two action cards of each type and colour to the deck
-            }
-        }
-        for (int i = 0; i < 4; i++){
-            cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD, -1)); // adds four wild cards to the deck
-            cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_FOUR, -1)); // adds for wild_draw_four cards to the deck
+        discardedCards = new ArrayList<>();
 
+        for (Card.Colour colour : Card.Colour.values()){
+
+            // if colour is WILD then generate wild cards instead
+            if(colour == Card.Colour.WILD) {
+                for (int i = 0; i < 4; i++){
+                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD, -1)); // adds four wild cards to the deck
+                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_FOUR, -1)); // adds for wild_draw_four cards to the deck
+
+                }
+            }
+            else {
+                cardsInDeck.add(new Card(colour, Card.Type.NUMBER, 0)); // adds one 0 of each colour to the deck
+                for (int i = 1; i <= 9; i++){
+                    cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i));
+                    cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i)); // adds two of each number from 1 to 9 of each colour to the deck
+                }
+                for (int i = 0; i < 2; i++){
+                    cardsInDeck.add(new Card(colour, Card.Type.SKIP, -1));
+                    cardsInDeck.add(new Card(colour, Card.Type.REVERSE, -1));
+                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_TWO, -1)); // adds two action cards of each type and colour to the deck
+                }
+            }
         }
+
+        shuffle();
     }
 
     public Card drawCard(){
         if (cardsInDeck.isEmpty()){
-            throw new IllegalStateException("The deck is empty. Cannot draw a card.");
+            System.out.println("Empty Deck. Shuffling...");
+            reshuffleDeck(discardedCards);
         }
-        return cardsInDeck.remove(cardsInDeck.size() - 1); // removes and returns the last card in the deck
+
+        return cardsInDeck.removeLast(); // removes and returns the last card in the deck
     }
+
+    public void discardCard(Card card) {
+        if (card != null) {
+            discardedCards.add(card);
+        }
+    }
+
+    private void reshuffleDeck(List<Card> discardedCards) {
+
+        Card topCard = discardedCards.removeLast(); // keep top card for reshuffle
+
+        cardsInDeck.addAll(discardedCards);
+
+        discardedCards.clear();
+        discardedCards.add(topCard);
+
+        shuffle();
+    }
+
+    public int getSize() {
+        return cardsInDeck.size();
+    }
+
+    public void shuffle() {
+        Collections.shuffle(cardsInDeck);
+    }
+
+
+    static void main() {
+        Deck deck = new Deck();
+
+        System.out.println("Initial deck size: " + deck.getSize());
+
+
+        Card card = deck.drawCard();
+        deck.discardCard(card);
+
+
+        System.out.println("After a draw: " + deck.getSize());
+
+        // Draw and discard the remaining 107 cards
+        for (int i = 0; i < 107; i++) {
+            card = deck.drawCard();
+            deck.discardCard(card);
+        }
+
+        System.out.println("After 108 draws: " + deck.getSize());
+
+        // trigger reshufffle
+        card = deck.drawCard();
+
+        System.out.println("Card drawn after reshuffling: " + card);
+        System.out.println("Deck size after reshuffling: " + deck.getSize()); // should be 106, bc top card is in discard
+    }
+
 }
