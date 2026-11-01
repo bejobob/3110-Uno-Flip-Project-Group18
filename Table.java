@@ -43,6 +43,27 @@ public class Table{
         }
         discardPile.add(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.get(0); // the first player is the starting player
+        if (discardPile.getFirst().getType() == Card.Type.DRAW_TWO || discardPile.getFirst().getType() == Card.Type.REVERSE || discardPile.getFirst().getType() == Card.Type.SKIP){
+            handleCard(discardPile.getFirst()); // the rules state that if the first card to be turned over is an action card, it still takes effect
+        }
+        if (discardPile.getFirst().getType() == Card.Type.WILD){
+            System.out.println("The first card is a wild card. Choose a colour for the wild card (R, Y, G, B): ");
+            while (true){
+                String colourInput = scanner.nextLine().toUpperCase();
+                if (colourInput.equals("R") || colourInput.equals("Y") || colourInput.equals("G") || colourInput.equals("B")){
+                    discardPile.getFirst().setColour(colourInput.equals("R")? Card.Colour.RED : colourInput.equals("Y")? Card.Colour.YELLOW : colourInput.equals("G")? Card.Colour.GREEN : Card.Colour.BLUE);
+                    break;
+                } else {
+                    System.out.println("Invalid input. Please enter R, Y, G, or B: ");
+                }
+            }
+        }
+        if (discardPile.getFirst().getType() == Card.Type.WILD_DRAW_FOUR){
+            deck.reshuffleDeck(discardPile);
+            System.out.println("The first card is a wild draw four card. Reshuffling the deck and drawing a new starting card.");
+            deck.shuffle();
+            
+        }
         lastTurn = "";
     }
 

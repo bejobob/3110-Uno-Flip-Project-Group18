@@ -57,7 +57,9 @@ public class Deck{
         }
     }
 
-    private void reshuffleDeck(List<Card> discardedCards) {
+    public void reshuffleDeck(List<Card> discardedCards) {
+
+        System.out.println("Reshuffling the deck...");
 
         Card topCard = discardedCards.removeLast(); // keep top card for reshuffle
 
