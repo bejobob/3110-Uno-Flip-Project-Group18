@@ -2,6 +2,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
@@ -17,10 +18,11 @@ public class Table{
     private int playerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
+    String lastTurn;
     
-    public Table(int playerCount){
-        this(playerCount, new Scanner(System.in));
-    }
+    //public Table(int playerCount){
+    //    this(playerCount, new Scanner(System.in));
+    //}
 
     public Table(int playerCount, Scanner scanner){
         this.playerCount = playerCount;
@@ -41,6 +43,7 @@ public class Table{
         }
         discardPile.add(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.get(0); // the first player is the starting player
+        lastTurn = "";
     }
 
     public static void main(String[] args){
@@ -58,25 +61,32 @@ public class Table{
 
     public void playGame(){
         while (!isGameOver()){
-            System.out.println("The current player is " + currentPlayer.getName());
-            System.out.println("YOUR HAND: \n");
+            System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n#########################################################################\n");
+
+            System.out.println(currentPlayer.getName().toUpperCase() + "'S TURN");
+            System.out.println(lastTurn);
+            System.out.println("YOUR HAND:");
             currentPlayer.printHand();
             System.out.println("\nThe top card of the discard pile is: " + discardPile.get(discardPile.size() - 1));
             System.out.println("Enter the index of the card you want to play (1-" + currentPlayer.getHand().size() + "), or 0 to draw a card:");
             int handSize = currentPlayer.getHand().size();
             while (true){
                 int cardIndex = scanner.nextInt();
+                scanner.nextLine(); // consume the newline so wild-card colour input can use nextLine()
                 if (cardIndex == 0){
                     Card drawnCard = deck.drawCard();
                     currentPlayer.addCardToHand(drawnCard);
                     System.out.println("You drew: " + drawnCard);
+                    lastTurn = "LAST TURN: " + currentPlayer.getName().toUpperCase() + " DREW A CARD.\n";
+                    currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                     break;
                 } else if (cardIndex < 1 || cardIndex > handSize){
                     System.out.println("Invalid index. Please enter a number between 1 and " + handSize + ", or 0 to draw a card:");
                 } else {
-                    Card playedCard = currentPlayer.playCard(cardIndex - 1);
+                    Card playedCard = currentPlayer.getHand().get(cardIndex - 1);
                     System.out.println("You played: " + playedCard);
-                    
+                    lastTurn = "LAST TURN: " + currentPlayer.getName().toUpperCase() + " PLAYED " + playedCard + ".\n";
+
                     if (playedCard.isPlayableOn(discardPile.get(discardPile.size()-1))){
                         discardPile.add(playedCard);
                         currentPlayer.playCard(cardIndex - 1);
@@ -85,6 +95,7 @@ public class Table{
                             System.out.println(currentPlayer.getName() + " has won the game!");
                             return;
                         }
+                        handleCard(playedCard);
                     } else {
                         System.out.println("You cannot play that card on the current top card of the discard pile. Please choose another card or draw a card.");
                         // we don't need to add the card back to the player's hand because we make sure the card is valid to be played before we remove it from the hand.
@@ -92,25 +103,25 @@ public class Table{
                     break;
                 }
             }
-            currentPlayer = players.get((currentPlayer.getTurn() + direction + playerCount) % playerCount);
         }
     }
 
     public void handleCard(Card card){
         switch (card.getType()){
             case SKIP:
-                currentPlayer = players.get((currentPlayer.getTurn() +2*direction) % playerCount);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() +2*direction) % playerCount);
                 break;
             case REVERSE:
                 direction *= -1;
-                currentPlayer = players.get((currentPlayer.getTurn() + direction + playerCount) % playerCount);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
             case DRAW_TWO:
-                currentPlayer = players.get((currentPlayer.getTurn() + direction)% playerCount);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
                 currentPlayer.addCardToHand(deck.drawCard());
                 currentPlayer.addCardToHand(deck.drawCard());
                 break;
             case WILD:
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 System.out.println("Choose a colour for the wild card (R, Y, G, B): ");
                 while (true){
                     String colourInput = scanner.nextLine().toUpperCase();
@@ -133,14 +144,14 @@ public class Table{
                         System.out.println("Invalid input. Please enter R, Y, G, or B: ");
                     }
                 }
-                currentPlayer = players.get((currentPlayer.getTurn() + direction)% playerCount);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
                 currentPlayer.addCardToHand(deck.drawCard());
                 currentPlayer.addCardToHand(deck.drawCard());
                 currentPlayer.addCardToHand(deck.drawCard());
                 currentPlayer.addCardToHand(deck.drawCard());
                 break;
             case NUMBER:
-                currentPlayer = players.get((currentPlayer.getTurn() + direction + playerCount) % playerCount);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + card.getType());
