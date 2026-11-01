@@ -1,5 +1,6 @@
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * Represents a player in the Uno game.
@@ -44,6 +45,10 @@ public class Player {
         return hand.remove(index);
     }
 
+    /**
+     *
+     * @return a List of cards in the player's hand
+     */
     public List<Card> getHand() {
         return hand;
     }

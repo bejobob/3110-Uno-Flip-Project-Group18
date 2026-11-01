@@ -76,6 +76,11 @@ public class Card{
     }
 
     public boolean isPlayableOn(Card otherCard){
+        // Check to make sure there is a comparable playable card
+        if (otherCard == null) {
+            return false;
+        }
+
         if (this.type == Type.NUMBER){
             return this.colour == otherCard.colour || this.number == otherCard.number || this.colour == Colour.WILD;
         } else {

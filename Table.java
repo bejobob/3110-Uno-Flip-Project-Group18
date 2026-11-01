@@ -5,6 +5,8 @@ import java.util.Scanner;
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
+ * @author Benjamin Kealey 101339153
+ * @version October 31 2026
  */
 
 public class Table{
@@ -77,9 +79,13 @@ public class Table{
                         
                         if (currentPlayer.getHand().isEmpty()){
                             System.out.println(currentPlayer.getName() + " has won the game!");
-                        return;
+                            scanner.close();
+                            return;
+                        }
+                    } else {
+                        System.out.println("You cannot play that card on the current top card of the discard pile. Please choose another card or draw a card.");
+                        // we don't need to add the card back to the player's hand because we make sure the card is valid to be played before we remove it from the hand.
                     }
-                    } else
                     break;
                 }
             }
