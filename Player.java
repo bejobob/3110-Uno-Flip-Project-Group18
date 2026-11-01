@@ -30,7 +30,7 @@ public class Player {
     public void printHand() {
         int i = 1;
         for (Card card : hand) {
-            System.out.println("Card number " + i + ": " + card);
+            System.out.println("Card " + i + ": " + card);
             i++;
         }
     }

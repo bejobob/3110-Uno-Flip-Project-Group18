@@ -96,13 +96,16 @@ public class Table{
                             return;
                         }
                         handleCard(playedCard);
+                        break;
                     } else {
                         System.out.println("You cannot play that card on the current top card of the discard pile. Please choose another card or draw a card.");
                         // we don't need to add the card back to the player's hand because we make sure the card is valid to be played before we remove it from the hand.
                     }
-                    break;
                 }
             }
+
+            System.out.println("\nPress Enter to end your turn...");
+            scanner.nextLine();
         }
     }
 

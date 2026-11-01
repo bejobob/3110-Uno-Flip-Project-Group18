@@ -59,6 +59,9 @@ public class Card{
         if (type == Type.NUMBER){
             return colour + " " + number;
         } else {
+            if(colour == Colour.WILD){
+                return type.toString();
+            }
             return colour + " " + type;
         }
     }

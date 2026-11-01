@@ -98,11 +98,12 @@ public class Deck{
 
         System.out.println("After 108 draws: " + deck.getSize());
 
-        // trigger reshufffle
+        // trigger reshuffle
         card = deck.drawCard();
 
         System.out.println("Card drawn after reshuffling: " + card);
         System.out.println("Deck size after reshuffling: " + deck.getSize()); // should be 106, bc top card is in discard
     }
+
 
 }
