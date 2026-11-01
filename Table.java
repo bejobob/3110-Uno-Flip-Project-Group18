@@ -19,7 +19,12 @@ public class Table{
     private Player currentPlayer;
     
     public Table(int playerCount){
+        this(playerCount, new Scanner(System.in));
+    }
+
+    public Table(int playerCount, Scanner scanner){
         this.playerCount = playerCount;
+        this.scanner = scanner;
         this.players = new ArrayList<>();
         this.discardPile = new ArrayList<>();
         for (int i = 0; i < playerCount; i++){
@@ -42,17 +47,16 @@ public class Table{
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter the number of players (2-10):");
         int playerCount = scanner.nextInt();
-        scanner.close();
+        scanner.nextLine(); // consume the newline before reading player names
         if (playerCount < 2 || playerCount > 10){
             System.out.println("Invalid number of players. Please enter a number between 2 and 10.");
             return;
         }
-        Table table = new Table(playerCount);
+        Table table = new Table(playerCount, scanner);
         table.playGame();
     }
 
     public void playGame(){
-        Scanner scanner = new Scanner(System.in);
         while (!isGameOver()){
             System.out.println("The current player is " + currentPlayer.getName());
             System.out.println("YOUR HAND: \n");
@@ -79,7 +83,6 @@ public class Table{
                         
                         if (currentPlayer.getHand().isEmpty()){
                             System.out.println(currentPlayer.getName() + " has won the game!");
-                            scanner.close();
                             return;
                         }
                     } else {
@@ -91,11 +94,9 @@ public class Table{
             }
             currentPlayer = players.get((currentPlayer.getTurn() + direction + playerCount) % playerCount);
         }
-        scanner.close();
     }
 
     public void handleCard(Card card){
-        Scanner scanner = new Scanner(System.in);
         switch (card.getType()){
             case SKIP:
                 currentPlayer = players.get((currentPlayer.getTurn() +2*direction) % playerCount);
@@ -142,10 +143,8 @@ public class Table{
                 currentPlayer = players.get((currentPlayer.getTurn() + direction + playerCount) % playerCount);
                 break;
             default:
-                scanner.close();
                 throw new IllegalStateException("Unexpected value: " + card.getType());
         }
-        scanner.close();
     }
 
     /*
