@@ -1,6 +1,0 @@
-{
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar",
-        "junit-platform-console-standalone.jar"
-    ]
-}
