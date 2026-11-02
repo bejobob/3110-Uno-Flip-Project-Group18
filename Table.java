@@ -82,11 +82,11 @@ public class Table{
 
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the number of players (2-10):");
+        System.out.println("Enter the number of players (2-4):");
         int playerCount = scanner.nextInt();
         scanner.nextLine(); // consume the newline before reading player names
-        if (playerCount < 2 || playerCount > 10){
-            System.out.println("Invalid number of players. Please enter a number between 2 and 10.");
+        if (playerCount < 2 || playerCount > 4){
+            System.out.println("Invalid number of players. Please enter a number between 2 and 4.");
             return;
         }
         Table table = new Table(playerCount, scanner);
