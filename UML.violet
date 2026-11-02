@@ -38,11 +38,11 @@
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double0"/>
-      <double>760.0</double>
+      <double>870.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>760.0</double>
+     <double>870.0</double>
      <double>0.0</double>
     </void>
    </object>
@@ -78,19 +78,19 @@
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double1"/>
-      <double>320.0</double>
+      <double>420.0</double>
      </void>
     </void>
     <void class="java.awt.geom.Point2D$Double" method="getField">
      <string>y</string>
      <void method="set">
       <object idref="Point2D$Double1"/>
-      <double>260.0</double>
+      <double>40.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>320.0</double>
-     <double>260.0</double>
+     <double>420.0</double>
+     <double>40.0</double>
     </void>
    </object>
   </void>
@@ -126,19 +126,19 @@
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double2"/>
-      <double>560.0</double>
+      <double>450.0</double>
      </void>
     </void>
     <void class="java.awt.geom.Point2D$Double" method="getField">
      <string>y</string>
      <void method="set">
       <object idref="Point2D$Double2"/>
-      <double>670.0</double>
+      <double>440.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>560.0</double>
-     <double>670.0</double>
+     <double>450.0</double>
+     <double>440.0</double>
     </void>
    </object>
   </void>
@@ -177,19 +177,19 @@
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double3"/>
-      <double>790.0</double>
+      <double>900.0</double>
      </void>
     </void>
     <void class="java.awt.geom.Point2D$Double" method="getField">
      <string>y</string>
      <void method="set">
       <object idref="Point2D$Double3"/>
-      <double>350.0</double>
+      <double>410.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>790.0</double>
-     <double>350.0</double>
+     <double>900.0</double>
+     <double>410.0</double>
     </void>
    </object>
   </void>
@@ -217,19 +217,19 @@ Colour
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double4"/>
-      <double>510.0</double>
+      <double>380.0</double>
      </void>
     </void>
     <void class="java.awt.geom.Point2D$Double" method="getField">
      <string>y</string>
      <void method="set">
       <object idref="Point2D$Double4"/>
-      <double>890.0</double>
+      <double>700.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>510.0</double>
-     <double>890.0</double>
+     <double>380.0</double>
+     <double>700.0</double>
     </void>
    </object>
   </void>
@@ -257,19 +257,19 @@ Type</string>
      <string>x</string>
      <void method="set">
       <object idref="Point2D$Double5"/>
-      <double>740.0</double>
+      <double>650.0</double>
      </void>
     </void>
     <void class="java.awt.geom.Point2D$Double" method="getField">
      <string>y</string>
      <void method="set">
       <object idref="Point2D$Double5"/>
-      <double>890.0</double>
+      <double>700.0</double>
      </void>
     </void>
     <void method="setLocation">
-     <double>740.0</double>
-     <double>890.0</double>
+     <double>650.0</double>
+     <double>700.0</double>
     </void>
    </object>
   </void>
@@ -303,7 +303,7 @@ Type</string>
      <object class="com.horstmann.violet.BentStyle" field="HVH"/>
     </void>
     <void property="endLabel">
-     <string>2...10</string>
+     <string>2...4</string>
     </void>
     <void property="startArrowHead">
      <object class="com.horstmann.violet.ArrowHead" field="BLACK_DIAMOND"/>
@@ -322,6 +322,9 @@ Type</string>
     </void>
     <void property="endArrowHead">
      <object class="com.horstmann.violet.ArrowHead" field="V"/>
+    </void>
+    <void property="endLabel">
+     <string>108</string>
     </void>
     <void property="startLabel">
      <string>1</string>
