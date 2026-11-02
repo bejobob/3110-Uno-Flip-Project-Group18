@@ -43,8 +43,9 @@ Starting the game:
 
 Taking a turn:
 Each turn, you are shown the top card of the discard pile, and your hand, there are 2 actions available:
-  1. Play a card (By entering it's index)
-  2. Draw a card (By entering "0")
+  1. Enter "uno" if you will have 1 card left after playing.
+  2. Play a card (By entering its index)
+  3. Draw a card (By entering "0")
 
 Only valid cards can be played, and to be valid a card must match the top card's colour or number/symbol. Unless you're playing a Wild card, which can be played on any card.
 
