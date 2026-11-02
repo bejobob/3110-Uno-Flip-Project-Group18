@@ -44,8 +44,11 @@ public class Deck{
 
     public Card drawCard(){
         if (cardsInDeck.isEmpty()){
-            System.out.println("Empty Deck. Shuffling...");
-            reshuffleDeck(discardedCards);
+            if(reshuffleDeck(discardedCards)) {
+                System.out.println("Shuffling cards...");
+            } else {
+                System.out.println("Can't reshuffle! No cards in Draw or Discard.");
+            }
         }
 
         return cardsInDeck.removeLast(); // removes and returns the last card in the deck
@@ -57,9 +60,10 @@ public class Deck{
         }
     }
 
-    public void reshuffleDeck(List<Card> discardedCards) {
-
-        System.out.println("Reshuffling the deck...");
+    public boolean reshuffleDeck(List<Card> discardedCards) {
+        if (discardedCards.size() <= 1) {
+            return false;
+        }
 
         Card topCard = discardedCards.removeLast(); // keep top card for reshuffle
 
@@ -69,6 +73,7 @@ public class Deck{
         discardedCards.add(topCard);
 
         shuffle();
+        return true;
     }
 
     public int getSize() {
@@ -79,6 +84,19 @@ public class Deck{
         Collections.shuffle(cardsInDeck);
     }
 
+    public List<Card> getDiscard() {
+        return discardedCards;
+    }
+
+    public void forceTopCard(Card.Type type) {
+        for (int i = 0; i < cardsInDeck.size(); i++) {
+            if (cardsInDeck.get(i).getType() == type) {
+                Card card = cardsInDeck.remove(i);
+                cardsInDeck.add(card);
+                return;
+            }
+        }
+    }
 
     static void main() {
         Deck deck = new Deck();
