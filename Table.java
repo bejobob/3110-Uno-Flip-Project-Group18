@@ -20,6 +20,7 @@ public class Table{
     String lastTurn;
 
     final int INITIAL_CARDS = 7;
+    final int WINNING_SCORE = 500;
 
     boolean called_uno = false;
 
@@ -265,7 +266,7 @@ public class Table{
 
     public boolean isGameOver(){
         for (Player player : players){
-            if (player.getPoints() >= 500){
+            if (player.getPoints() >= WINNING_SCORE){
                 return true;
             }
         }
