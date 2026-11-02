@@ -163,6 +163,7 @@ Deliverables include:
   -4 test files
   -UML diagrams
   -README (The one you're reading right now)
+  -Sequence diagrams
 
 
 
