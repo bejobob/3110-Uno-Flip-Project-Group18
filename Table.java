@@ -43,7 +43,6 @@ public class Table{
                 player.addCardToHand(deck.drawCard()); // you start with 7 cards in UNO
             }
         }
-
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.get(0); // the first player is the starting player
         if (deck.getDiscard().getFirst().getType() == Card.Type.DRAW_TWO || deck.getDiscard().getFirst().getType() == Card.Type.REVERSE || deck.getDiscard().getFirst().getType() == Card.Type.SKIP){
@@ -61,13 +60,11 @@ public class Table{
                 }
             }
         }
-
-        // for if wild_draw_four comes first
-        while(deck.getDiscard().getFirst().getType() == Card.Type.WILD_DRAW_FOUR) {
-            deck.discardCard(deck.drawCard());
-            if (deck.getDiscard().getFirst().getType() != Card.Type.WILD_DRAW_FOUR){
-                deck.reshuffleDeck(deck.getDiscard());
-            }
+        if (deck.getDiscard().getFirst().getType() == Card.Type.WILD_DRAW_FOUR){
+            deck.reshuffleDeck(deck.getDiscard());
+            System.out.println("The first card is a wild draw four card. Reshuffling the deck and drawing a new starting card.");
+            deck.shuffle();
+            
         }
         lastTurn = "";
     }
@@ -122,7 +119,6 @@ public class Table{
 
                 if (cardIndex == 0){
                     drawCards(currentPlayer, 1);
-
                     currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                     break;
                 } else if (cardIndex < 1 || cardIndex > handSize){
@@ -164,6 +160,8 @@ public class Table{
             player.addCardToHand(drawnCard);
             System.out.println(player.getName() + " drew: " + drawnCard);
         }
+
+        lastTurn = "LAST TURN: " + player.getName().toUpperCase() + " DREW A CARD.\n";
 
     }
 
