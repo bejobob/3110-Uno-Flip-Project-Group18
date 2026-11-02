@@ -6,7 +6,7 @@ import java.util.Scanner;
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
- * @author Benjamin Kealey 101339153
+ * @author Benjamin Kealey 101339153, Jayden Lin 101342813
  * @version October 31 2026
  */
 
