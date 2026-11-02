@@ -204,7 +204,7 @@ public class Table{
             case DRAW_TWO:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
                 drawCards(currentPlayer, 2);
-
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
             case WILD:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
@@ -232,6 +232,7 @@ public class Table{
                 }
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
                 drawCards(currentPlayer, 4);
+                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
             case NUMBER:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
