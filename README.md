@@ -145,13 +145,13 @@ This project was made by a team of four members:
 Noah Bruce (101352106)
 Sy Justin Noah
 Benjamin Kealy (101339153)
-Jayden Lin
+Jayden Lin (101342813)
 
 A brief lists of their contrubutions are as follows:
   -Noah: Development, README file, test files
   -Sy: Development,
-  -Benjamin: Development, initialized starting code files, made sequence diagrams
-  -Jayden: Development,
+  -Benjamin: Development, initialized starting code files, made sequence diagrams, Player.java
+  -Jayden: Development, made UML diagram, Deck.java and Table.java, tried their best
 
 As of now, there are no known issues with the project except:
   -The test case equalCardsAreEqualAndHaveSameHashIndependentOfIdentity() does not pass consistently
