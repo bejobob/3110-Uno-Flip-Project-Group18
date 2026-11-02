@@ -14,7 +14,6 @@ public class Table{
     private Scanner scanner;
     private List<Player> players;
     private Deck deck;
-    private List<Card> discardPile;
     private int playerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
@@ -28,7 +27,6 @@ public class Table{
         this.playerCount = playerCount;
         this.scanner = scanner;
         this.players = new ArrayList<>();
-        this.discardPile = new ArrayList<>();
         for (int i = 0; i < playerCount; i++){
             System.out.println("Enter the name for player " + (i + 1) + ":");
             String name = scanner.nextLine();
@@ -41,25 +39,25 @@ public class Table{
                 player.addCardToHand(deck.drawCard()); // you start with 7 cards in UNO
             }
         }
-        discardPile.add(deck.drawCard()); // place the first card on the discard pile
+        deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.get(0); // the first player is the starting player
-        if (discardPile.getFirst().getType() == Card.Type.DRAW_TWO || discardPile.getFirst().getType() == Card.Type.REVERSE || discardPile.getFirst().getType() == Card.Type.SKIP){
-            handleCard(discardPile.getFirst()); // the rules state that if the first card to be turned over is an action card, it still takes effect
+        if (deck.getDiscard().getFirst().getType() == Card.Type.DRAW_TWO || deck.getDiscard().getFirst().getType() == Card.Type.REVERSE || deck.getDiscard().getFirst().getType() == Card.Type.SKIP){
+            handleCard(deck.getDiscard().getFirst()); // the rules state that if the first card to be turned over is an action card, it still takes effect
         }
-        if (discardPile.getFirst().getType() == Card.Type.WILD){
+        if (deck.getDiscard().getFirst().getType() == Card.Type.WILD){
             System.out.println("The first card is a wild card. Choose a colour for the wild card (R, Y, G, B): ");
             while (true){
                 String colourInput = scanner.nextLine().toUpperCase();
                 if (colourInput.equals("R") || colourInput.equals("Y") || colourInput.equals("G") || colourInput.equals("B")){
-                    discardPile.getFirst().setColour(colourInput.equals("R")? Card.Colour.RED : colourInput.equals("Y")? Card.Colour.YELLOW : colourInput.equals("G")? Card.Colour.GREEN : Card.Colour.BLUE);
+                    deck.getDiscard().getFirst().setColour(colourInput.equals("R")? Card.Colour.RED : colourInput.equals("Y")? Card.Colour.YELLOW : colourInput.equals("G")? Card.Colour.GREEN : Card.Colour.BLUE);
                     break;
                 } else {
                     System.out.println("Invalid input. Please enter R, Y, G, or B: ");
                 }
             }
         }
-        if (discardPile.getFirst().getType() == Card.Type.WILD_DRAW_FOUR){
-            deck.reshuffleDeck(discardPile);
+        if (deck.getDiscard().getFirst().getType() == Card.Type.WILD_DRAW_FOUR){
+            deck.reshuffleDeck(deck.getDiscard());
             System.out.println("The first card is a wild draw four card. Reshuffling the deck and drawing a new starting card.");
             deck.shuffle();
             
@@ -88,7 +86,7 @@ public class Table{
             System.out.println(lastTurn);
             System.out.println("YOUR HAND:");
             currentPlayer.printHand();
-            System.out.println("\nThe top card of the discard pile is: " + discardPile.get(discardPile.size() - 1));
+            System.out.println("\nThe top card of the discard pile is: " + deck.getDiscard().get(deck.getDiscard().size() - 1));
             System.out.println("Enter the index of the card you want to play (1-" + currentPlayer.getHand().size() + "), or 0 to draw a card:");
             int handSize = currentPlayer.getHand().size();
             while (true){
@@ -108,8 +106,8 @@ public class Table{
                     System.out.println("You played: " + playedCard);
                     lastTurn = "LAST TURN: " + currentPlayer.getName().toUpperCase() + " PLAYED " + playedCard + ".\n";
 
-                    if (playedCard.isPlayableOn(discardPile.get(discardPile.size()-1))){
-                        discardPile.add(playedCard);
+                    if (playedCard.isPlayableOn(deck.getDiscard().get(deck.getDiscard().size()-1))){
+                        deck.getDiscard().add(playedCard);
                         currentPlayer.playCard(cardIndex - 1);
                         
                         if (currentPlayer.getHand().isEmpty()){
