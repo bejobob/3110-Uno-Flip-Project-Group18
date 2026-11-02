@@ -139,14 +139,29 @@ public class Table{
                 direction *= -1;
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
-            case DRAW_TWO:
-                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
+            case DRAW_TWO: {
+                // Find the next player who must draw two cards
+                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+
+                Player nextPlayer = players.get(nextPlayerIndex);
+
+                // Draw two cards
+                nextPlayer.addCardToHand(deck.drawCard());
+                nextPlayer.addCardToHand(deck.drawCard());
+
+                // Skip the next players turn and gives turn to player who is allowed
+                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
+                currentPlayer = players.get(followingPlayerIndex);
+
+//                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
+//                currentPlayer.addCardToHand(deck.drawCard());
+//                currentPlayer.addCardToHand(deck.drawCard());
                 break;
+            }
             case WILD:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 System.out.println("Choose a colour for the wild card (R, Y, G, B): ");
+
                 while (true){
                     String colourInput = scanner.nextLine().toUpperCase();
                     if (colourInput.equals("R") || colourInput.equals("Y") || colourInput.equals("G") || colourInput.equals("B")){
@@ -157,23 +172,35 @@ public class Table{
                     }
                 }
                 break;
-            case WILD_DRAW_FOUR:
+            case WILD_DRAW_FOUR: {
                 System.out.println("Choose a colour for the wild card (R, Y, G, B): ");
-                while (true){
+
+                while (true) {
                     String colourInput = scanner.nextLine().toUpperCase();
-                    if (colourInput.equals("R") || colourInput.equals("Y") || colourInput.equals("G") || colourInput.equals("B")){
-                        card.setColour(colourInput.equals("R")? Card.Colour.RED : colourInput.equals("Y")? Card.Colour.YELLOW : colourInput.equals("G")? Card.Colour.GREEN : Card.Colour.BLUE);
+                    if (colourInput.equals("R") || colourInput.equals("Y") || colourInput.equals("G") || colourInput.equals("B")) {
+                        card.setColour(colourInput.equals("R") ? Card.Colour.RED : colourInput.equals("Y") ? Card.Colour.YELLOW : colourInput.equals("G") ? Card.Colour.GREEN : Card.Colour.BLUE);
                         break;
                     } else {
                         System.out.println("Invalid input. Please enter R, Y, G, or B: ");
                     }
                 }
-                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
+
+                // Find the player who must draw four cards
+                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+
+                Player nextPlayer = players.get(nextPlayerIndex);
+
+                //currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
+                nextPlayer.addCardToHand(deck.drawCard());
+                nextPlayer.addCardToHand(deck.drawCard());
+                nextPlayer.addCardToHand(deck.drawCard());
+                nextPlayer.addCardToHand(deck.drawCard());
+
+                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
+
+                currentPlayer = players.get(followingPlayerIndex);
                 break;
+            }
             case NUMBER:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
                 break;
