@@ -79,6 +79,10 @@ public class Deck{
         Collections.shuffle(cardsInDeck);
     }
 
+    public List<Card> getDiscard() {
+        return discardedCards;
+    }
+
 
     static void main() {
         Deck deck = new Deck();
