@@ -98,32 +98,4 @@ public class Deck{
         }
     }
 
-    static void main() {
-        Deck deck = new Deck();
-
-        System.out.println("Initial deck size: " + deck.getSize());
-
-
-        Card card = deck.drawCard();
-        deck.discardCard(card);
-
-
-        System.out.println("After a draw: " + deck.getSize());
-
-        // Draw and discard the remaining 107 cards
-        for (int i = 0; i < 107; i++) {
-            card = deck.drawCard();
-            deck.discardCard(card);
-        }
-
-        System.out.println("After 108 draws: " + deck.getSize());
-
-        // trigger reshuffle
-        card = deck.drawCard();
-
-        System.out.println("Card drawn after reshuffling: " + card);
-        System.out.println("Deck size after reshuffling: " + deck.getSize()); // should be 106, bc top card is in discard
-    }
-
-
 }
