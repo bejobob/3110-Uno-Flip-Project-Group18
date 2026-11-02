@@ -18,8 +18,12 @@ public class Table{
     private int playerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
-    String lastTurn;
-    
+    private String lastTurn;
+    private boolean called_uno = false;
+
+    private static final int INITIAL_CARDS = 7;
+
+
     //public Table(int playerCount){
     //    this(playerCount, new Scanner(System.in));
     //}
@@ -36,7 +40,7 @@ public class Table{
         }
         this.deck = new Deck();
         this.direction = 1;
-        for (int i = 0; i < 7; i++){
+        for (int i = 0; i < INITIAL_CARDS; i++){
             for (Player player : players){
                 player.addCardToHand(deck.drawCard()); // you start with 7 cards in UNO
             }
@@ -81,7 +85,10 @@ public class Table{
     }
 
     public void playGame(){
+
         while (!isGameOver()){
+            called_uno = false;
+
             System.out.println("\n\n\n\n\n\n\n\n\n\n\n\n\n\n#########################################################################\n");
 
             System.out.println(currentPlayer.getName().toUpperCase() + "'S TURN");
@@ -89,20 +96,36 @@ public class Table{
             System.out.println("YOUR HAND:");
             currentPlayer.printHand();
             System.out.println("\nThe top card of the discard pile is: " + discardPile.get(discardPile.size() - 1));
-            System.out.println("Enter the index of the card you want to play (1-" + currentPlayer.getHand().size() + "), or 0 to draw a card:");
+            System.out.println("Enter the index of the card you want to play (1-" + currentPlayer.getHand().size() + "), 0 to draw a card, or UNO to declare Uno:");
+
             int handSize = currentPlayer.getHand().size();
             while (true){
-                int cardIndex = scanner.nextInt();
-                scanner.nextLine(); // consume the newline so wild-card colour input can use nextLine()
+                String input = scanner.nextLine().trim();
+                int cardIndex = -1;
+
+                if(input.equalsIgnoreCase("UNO")) {
+                    if(handSize == 2) {
+                        called_uno = true;
+                        System.out.println("Called Uno!");
+                    } else {
+                        System.out.println("You can't call UNO with more than 2 cards!");
+                    }
+                    continue;
+                }
+
+                try {
+                    cardIndex = Integer.parseInt(input);
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid input.");
+                    continue;
+                }
+
                 if (cardIndex == 0){
-                    Card drawnCard = deck.drawCard();
-                    currentPlayer.addCardToHand(drawnCard);
-                    System.out.println("You drew: " + drawnCard);
-                    lastTurn = "LAST TURN: " + currentPlayer.getName().toUpperCase() + " DREW A CARD.\n";
-                    currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
+                    drawCards(currentPlayer, 1);
+                    currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                     break;
                 } else if (cardIndex < 1 || cardIndex > handSize){
-                    System.out.println("Invalid index. Please enter a number between 1 and " + handSize + ", or 0 to draw a card:");
+                    System.out.println("Invalid index. Please enter a number between 1 and " + handSize + ", 0 to draw a card, or UNO to declare Uno:");
                 } else {
                     Card playedCard = currentPlayer.getHand().get(cardIndex - 1);
                     System.out.println("You played: " + playedCard);
@@ -115,6 +138,9 @@ public class Table{
                         if (currentPlayer.getHand().isEmpty()){
                             System.out.println(currentPlayer.getName() + " has won the game!");
                             return;
+                        } else if (currentPlayer.getHand().size() == 1 && !called_uno) {
+                            System.out.println(currentPlayer.getName() + " forgot to call UNO! Draw two!");
+                            drawCards(currentPlayer, 2);
                         }
                         handleCard(playedCard);
                         break;
@@ -130,6 +156,18 @@ public class Table{
         }
     }
 
+
+    private void drawCards(Player player, int numCards) {
+        for(int i = 0; i < numCards; i++) {
+            Card drawnCard = deck.drawCard();
+            player.addCardToHand(drawnCard);
+            System.out.println(player.getName() + " drew: " + drawnCard);
+        }
+
+        lastTurn = "LAST TURN: " + player.getName().toUpperCase() + " DREW A CARD.\n";
+
+    }
+
     public void handleCard(Card card){
         switch (card.getType()){
             case SKIP:
@@ -141,8 +179,8 @@ public class Table{
                 break;
             case DRAW_TWO:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
+                drawCards(currentPlayer, 2);
+
                 break;
             case WILD:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
@@ -169,10 +207,7 @@ public class Table{
                     }
                 }
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
-                currentPlayer.addCardToHand(deck.drawCard());
+                drawCards(currentPlayer, 4);
                 break;
             case NUMBER:
                 currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
