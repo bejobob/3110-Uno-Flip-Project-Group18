@@ -195,11 +195,19 @@ public class Table{
     public void handleCard(Card card){
         switch (card.getType()){
             case SKIP:
-                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() +2*direction) % playerCount);
+                //currentPlayer = players.get(Math.abs(currentPlayer.getTurn() +2*direction) % playerCount);
+
+                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + 2 * direction, playerCount));
                 break;
             case REVERSE:
                 direction *= -1;
-                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
+
+                // If there are only 2 players, Reverse acts as a skip
+                if (playerCount == 2) {
+                    break;
+                }
+
+                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                 break;
             case DRAW_TWO: {
                 int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
@@ -254,10 +262,6 @@ public class Table{
                 int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
 
                 currentPlayer = players.get(followingPlayerIndex);
-
-//                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction)% playerCount);
-//                drawCards(currentPlayer, 4);
-//                currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
 
                 break;}
             case NUMBER:
