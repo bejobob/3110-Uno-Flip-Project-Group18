@@ -150,7 +150,7 @@ Jayden Lin (101342813)
 
 A brief lists of their contributions are as follows:
   -Noah: Development, README file, test files
-  -Sy: Development, Table.java, debugging, testing handleCard functionalities
+  -Justin: Development, Table.java, debugging, testing handleCard functionalities
   -Benjamin: Development, initialized starting code files, made sequence diagrams, Player.java
   -Jayden: Development, made UML diagram, Deck.java and Table.java, tried their best
 
