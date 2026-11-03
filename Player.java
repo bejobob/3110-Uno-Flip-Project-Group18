@@ -1,6 +1,5 @@
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
 
 /**
  * Represents a player in the Uno game.
@@ -12,6 +11,7 @@ public class Player {
     private String name;
     private int turnOrder;
     private List<Card> hand;
+    private int points;
 
     public Player(String name, int turnOrder) {
         this.name = name;
@@ -51,5 +51,16 @@ public class Player {
      */
     public List<Card> getHand() {
         return hand;
+    }
+
+    public void addPoint(int points) {
+        this.points += points;
+    }
+
+    public int getPoints() {
+        return points;
+    }
+    public void clearHand() {
+        hand.clear();
     }
 }
