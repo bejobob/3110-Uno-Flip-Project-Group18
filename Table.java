@@ -330,7 +330,7 @@ public class Table{
                             points += 20;
                             break;
                         case WILD:
-                            points += 20;
+                            points += 50;
                             break;
                         case WILD_DRAW_FOUR:
                             points += 50;
