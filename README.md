@@ -144,13 +144,13 @@ The project uses object-oriented design to separate responsibilities between the
 
 This project was made by a team of four members:
 Noah Bruce (101352106)
-Sy Justin Noah
+Sy Justin (101265596)
 Benjamin Kealy (101339153)
 Jayden Lin (101342813)
 
-A brief lists of their contrubutions are as follows:
+A brief lists of their contributions are as follows:
   -Noah: Development, README file, test files
-  -Sy: Development,
+  -Sy: Development, Table.java, debugging, testing handleCard functionalities
   -Benjamin: Development, initialized starting code files, made sequence diagrams, Player.java
   -Jayden: Development, made UML diagram, Deck.java and Table.java, tried their best
 
