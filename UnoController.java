@@ -9,7 +9,9 @@ public class UnoController implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        //todo: figure out what we want to go here
+        // we need to get the card that was clicked on,
+        // then I think we want to make a "play" button appear
+        // then call playCard() or whatever
 
     }
 }
