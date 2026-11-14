@@ -28,6 +28,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JTextArea scoreboard;
     private ActionListener controller;
 
+
     public UnoFrame() {
         super("Uno Flip");
         this.cardsList = new ArrayList<>();
@@ -110,6 +111,7 @@ public class UnoFrame extends JFrame implements UnoView {
             for (JButton button : cardsList) button.addActionListener(controller);
         }
     }
+
 
     /**
      * Rebuilds the visible hand. Card indices are zero-based in PLAY commands.
@@ -200,3 +202,8 @@ public class UnoFrame extends JFrame implements UnoView {
     public void main() {
     }
 }
+
+    public void handleStatusUpdate(Table table, int card){}
+
+
+    public  void main(String[] args) {new UnoFrame();}
