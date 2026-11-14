@@ -178,8 +178,8 @@ public class Table{
 
         called_uno = false;
         init();
-        notifyViews();
 
+        notifyViews();
     }
 
 
