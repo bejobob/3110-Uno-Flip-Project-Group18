@@ -92,7 +92,7 @@ public class Card{
 
     /**
      * Sets the colour of the card. This is really only used when a player plays a wild card and needs to choose which colour it represents.
-     * @param colour
+     * @param colour is the preferred card colour
      */
     public void setColour(Colour colour){
         this.colour = colour;
