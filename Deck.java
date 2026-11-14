@@ -21,7 +21,7 @@ public class Deck{
             if(colour == Card.Colour.WILD) {
                 for (int i = 0; i < 4; i++){
                     cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD, -1)); // adds four wild cards to the deck
-                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_FOUR, -1)); // adds for wild_draw_four cards to the deck
+                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_TWO, -1)); // adds for wild_draw_four cards to the deck
 
                 }
             }
@@ -34,7 +34,7 @@ public class Deck{
                 for (int i = 0; i < 2; i++){
                     cardsInDeck.add(new Card(colour, Card.Type.SKIP, -1));
                     cardsInDeck.add(new Card(colour, Card.Type.REVERSE, -1));
-                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_TWO, -1)); // adds two action cards of each type and colour to the deck
+                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_ONE, -1)); // adds two action cards of each type and colour to the deck
                 }
             }
         }
@@ -97,33 +97,5 @@ public class Deck{
             }
         }
     }
-
-    static void main() {
-        Deck deck = new Deck();
-
-        System.out.println("Initial deck size: " + deck.getSize());
-
-
-        Card card = deck.drawCard();
-        deck.discardCard(card);
-
-
-        System.out.println("After a draw: " + deck.getSize());
-
-        // Draw and discard the remaining 107 cards
-        for (int i = 0; i < 107; i++) {
-            card = deck.drawCard();
-            deck.discardCard(card);
-        }
-
-        System.out.println("After 108 draws: " + deck.getSize());
-
-        // trigger reshuffle
-        card = deck.drawCard();
-
-        System.out.println("Card drawn after reshuffling: " + card);
-        System.out.println("Deck size after reshuffling: " + deck.getSize()); // should be 106, bc top card is in discard
-    }
-
 
 }

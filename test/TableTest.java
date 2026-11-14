@@ -1,0 +1,56 @@
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+
+/**
+ * Basic integration tests for Table initialization and game-state checks.
+ * @author Noah Bruce 101352106
+ * @version November 2nd 2026
+ * The current Table class does not expose its players, current player,
+ * discard pile, or turn operations through getters. These tests therefore
+ * focus on the public behavior currently available without using reflection.
+ */
+public class TableTest {
+
+    private Scanner scannerForPlayers(int playerCount) {
+        StringBuilder input = new StringBuilder();
+
+        for (int i = 1; i <= playerCount; i++) {
+            input.append("Player").append(i).append("\n");
+        }
+
+        // If the randomly selected opening card is Wild, the constructor
+        // asks for a colour. Extra valid inputs keep the test deterministic
+        // with respect to console input (the deck itself remains shuffled).
+        for (int i = 0; i < 20; i++) {
+            input.append("R\n");
+        }
+
+        return new Scanner(new ByteArrayInputStream(
+                input.toString().getBytes(StandardCharsets.UTF_8)));
+    }
+
+    @Test
+    public void twoPlayerGameInitializesWithoutEnding() {
+        Table table = new Table(2, scannerForPlayers(2));
+
+        assertFalse(table.isGameOver());
+    }
+
+    @Test
+    public void threePlayerGameInitializesWithoutEnding() {
+        Table table = new Table(3, scannerForPlayers(3));
+
+        assertFalse(table.isGameOver());
+    }
+
+    @Test
+    public void fourPlayerGameInitializesWithoutEnding() {
+        Table table = new Table(4, scannerForPlayers(4));
+
+        assertFalse(table.isGameOver());
+    }
+}
