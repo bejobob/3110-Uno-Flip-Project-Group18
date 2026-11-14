@@ -1,3 +1,5 @@
+import java.awt.*;
+
 /**
  * Represents a playing card in the Uno game.
  * @author Benjamin Kealey 101339153
@@ -97,5 +99,16 @@ public class Card{
      */
     public void setColour(Colour colour){
         this.colour = colour;
+    }
+
+    public Color getAWTColour(){
+        return switch (this.colour) {
+            case RED -> Color.RED;
+            case BLUE -> Color.BLUE;
+            case GREEN -> Color.GREEN;
+            case YELLOW -> Color.YELLOW;
+            case WILD -> Color.WHITE;
+            default -> Color.BLACK;
+        };
     }
 }

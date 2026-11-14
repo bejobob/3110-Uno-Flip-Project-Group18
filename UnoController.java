@@ -9,9 +9,14 @@ public class UnoController implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        // we need to get the card that was clicked on,
-        // then I think we want to make a "play" button appear
-        // then call playCard() or whatever
-
+        Object source = e.getSource();
+        switch (source.toString()){
+            case "thing":
+                //stuff
+                break;
+            case "other thing":
+                // other stuff
+                break;
+        }
     }
 }
