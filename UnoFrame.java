@@ -10,6 +10,7 @@ import java.util.List;
  * actions to a controller; it does not change the model directly.
  *
  * @author Noah Bruce 101352106
+ * @author Benjamin Kealey 101339153
  * @version November 14 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
