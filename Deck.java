@@ -67,6 +67,14 @@ public class Deck{
 
         Card topCard = discardedCards.removeLast(); // keep top card for reshuffle
 
+        // Reset wild cards to their original colour
+        for (Card card : discardedCards) {
+            if (card.getType() == Card.Type.WILD ||
+                    card.getType() == Card.Type.WILD_DRAW_TWO) {
+                card.setColour(Card.Colour.WILD);
+            }
+        }
+
         cardsInDeck.addAll(discardedCards);
 
         discardedCards.clear();

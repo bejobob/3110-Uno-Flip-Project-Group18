@@ -3,6 +3,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -35,21 +37,38 @@ public class TableTest {
 
     @Test
     public void twoPlayerGameInitializesWithoutEnding() {
-        Table table = new Table(2, scannerForPlayers(2));
+        List<String> names = new ArrayList<>();
+
+        names.add("A");
+        names.add("B");
+
+        Table table = new Table(names);
 
         assertFalse(table.isGameOver());
     }
 
     @Test
     public void threePlayerGameInitializesWithoutEnding() {
-        Table table = new Table(3, scannerForPlayers(3));
+        List<String> names = new ArrayList<>();
+
+        names.add("A");
+        names.add("B");
+        names.add("C");
+
+        Table table = new Table(names);
 
         assertFalse(table.isGameOver());
     }
 
     @Test
     public void fourPlayerGameInitializesWithoutEnding() {
-        Table table = new Table(4, scannerForPlayers(4));
+        List<String> names = new ArrayList<>();
+
+        names.add("A");
+        names.add("B");
+        names.add("C");
+
+        Table table = new Table(names);
 
         assertFalse(table.isGameOver());
     }
