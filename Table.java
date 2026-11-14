@@ -1,7 +1,6 @@
 import java.lang.reflect.Array;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 
 /**
@@ -19,7 +18,6 @@ public class Table{
     private int playerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
-    private Card.Colour activeColour;
 
     String lastTurn;
 
@@ -27,10 +25,6 @@ public class Table{
     final int WINNING_SCORE = 500;
 
     boolean called_uno;
-
-    //public Table(int playerCount){
-    //    this(playerCount, new Scanner(System.in));
-    //}
 
     public Table(List<String> playerNames){
         this.playerCount = playerNames.size();
@@ -56,9 +50,10 @@ public class Table{
 
 //        deck.forceTopCard(Card.Type.NUMBER);
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
-        currentPlayer = players.get(0); // the first player is the starting player
-        if (deck.getDiscard().getFirst().getType() == Card.Type.DRAW_ONE || deck.getDiscard().getFirst().getType() == Card.Type.REVERSE || deck.getDiscard().getFirst().getType() == Card.Type.SKIP){
-            handleCard(deck.getDiscard().getFirst()); // the rules state that if the first card to be turned over is an action card, it still takes effect
+        currentPlayer = players.getFirst(); // the first player is the starting player
+
+        if (deck.getDiscard().getLast().getType() == Card.Type.DRAW_ONE || deck.getDiscard().getLast().getType() == Card.Type.REVERSE || deck.getDiscard().getLast().getType() == Card.Type.SKIP){
+            handleCard(deck.getDiscard().getLast()); // the rules state that if the first card to be turned over is an action card, it still takes effect
         }
 
         // for if wild_draw_four comes first
@@ -130,6 +125,7 @@ public class Table{
                 case GREEN:
                 case YELLOW:
                     playedCard.setColour(colour);
+                    break;
                 default:
                     return false;
             }
@@ -169,7 +165,6 @@ public class Table{
         for(int i = 0; i < numCards; i++) {
             Card drawnCard = deck.drawCard();
             player.addCardToHand(drawnCard);
-            System.out.println(player.getName() + " drew: " + drawnCard);
         }
 
         lastTurn = "LAST TURN: " + player.getName().toUpperCase() + " DREW A CARD.\n";
@@ -183,6 +178,8 @@ public class Table{
 
         called_uno = false;
         init();
+        notifyViews();
+
     }
 
 
@@ -283,6 +280,9 @@ public class Table{
         }
     }
 
+    public Card.Colour getActiveColour() {
+        return deck.getDiscard().getLast().getColour();
+    }
 
     public void countPoints(Player winner){
         int points = 0;

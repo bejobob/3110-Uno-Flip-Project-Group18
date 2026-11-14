@@ -73,8 +73,7 @@ public class Card{
     @Override
     public boolean equals(Object obj){
         if (this == obj) return true;
-        if (obj == null || !(obj instanceof Card)) return false;
-        Card card = (Card) obj;
+        if (obj == null || !(obj instanceof Card card)) return false;
         return colour == card.colour && type == card.type && number == card.number;
     }
 
