@@ -1,53 +1,198 @@
+
 import javax.swing.*;
 import java.awt.*;
-import java.util.List;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.List;
 
-public class UnoFrame extends JFrame implements UnoView{
-    private List<JButton> cardsList; // these will be all the cards in the player's hand
-    private JButton drawCard; // press this to draw a card and pass the turn to the next player
-    private JButton playCard; // this will play the selected card and pass the turn to the next player
+/**
+ * Swing view for the UNO game. Displays the game state and sends mouse
+ * actions to a controller; it does not change the model directly.
+ */
+public class UnoFrame extends JFrame implements UnoView {
+    private final List<JButton> cardsList;
+    private final JButton drawCard;
+    private final JButton playCard; // "Next Player" button (kept for compatibility)
+    private final JButton unoButton;
     private final Dimension cardDimension = new Dimension(200, 280);
     Table model;
 
-    public  UnoFrame(){
+    private final JPanel cardsPanel;
+    private final JLabel topCardLabel;
+    private final JLabel currentPlayerLabel;
+    private final JLabel statusLabel;
+    private final JTextArea scoreboard;
+    private ActionListener controller;
+
+    public UnoFrame() {
         super("Uno Flip");
         this.cardsList = new ArrayList<>();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setExtendedState(MAXIMIZED_BOTH);
+        this.setLayout(new BorderLayout(8, 8));
+        this.setMinimumSize(new Dimension(850, 600));
 
-        JPanel cards = new JPanel();
-        JPanel topPanel = new JPanel();
+        JPanel topPanel = new JPanel(new BorderLayout(5, 5));
+        topPanel.setBorder(BorderFactory.createTitledBorder("Top Card"));
+        topCardLabel = new JLabel("Waiting for game to start", SwingConstants.CENTER);
+        topCardLabel.setFont(topCardLabel.getFont().deriveFont(Font.BOLD, 20f));
+        topPanel.add(topCardLabel, BorderLayout.CENTER);
+        topPanel.setPreferredSize(new Dimension(800, 110));
 
-        cards.setLayout(new BoxLayout(cards, BoxLayout.X_AXIS));
-        JButton play = new JButton("Next Player");
-        this.add(play, BorderLayout.WEST);
+        currentPlayerLabel = new JLabel("Current Player: -");
+        currentPlayerLabel.setFont(currentPlayerLabel.getFont().deriveFont(Font.BOLD));
+        statusLabel = new JLabel("Status: Ready");
+        JPanel infoPanel = new JPanel(new GridLayout(2, 1));
+        infoPanel.add(currentPlayerLabel);
+        infoPanel.add(statusLabel);
 
-        this.add(cards, BorderLayout.CENTER);
-        this.add(new JLabel("Your Cards"), BorderLayout.NORTH);
+        JPanel northPanel = new JPanel(new BorderLayout());
+        northPanel.add(topPanel, BorderLayout.CENTER);
+        northPanel.add(infoPanel, BorderLayout.SOUTH);
+        this.add(northPanel, BorderLayout.NORTH);
 
+        cardsPanel = new JPanel();
+        cardsPanel.setLayout(new BoxLayout(cardsPanel, BoxLayout.X_AXIS));
+        cardsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JScrollPane cardScrollPane = new JScrollPane(cardsPanel,
+                JScrollPane.VERTICAL_SCROLLBAR_NEVER,
+                JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        cardScrollPane.setBorder(BorderFactory.createTitledBorder("Your Cards"));
+        this.add(cardScrollPane, BorderLayout.CENTER);
 
-        this.setVisible((true));
+        drawCard = new JButton("Draw Card");
+        drawCard.setActionCommand("DRAW");
+        unoButton = new JButton("Call UNO!");
+        unoButton.setActionCommand("UNO");
+        playCard = new JButton("Next Player");
+        playCard.setActionCommand("NEXT");
+
+        JPanel actionsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 18, 8));
+        actionsPanel.add(drawCard);
+        actionsPanel.add(unoButton);
+        actionsPanel.add(playCard);
+
+        scoreboard = new JTextArea(3, 25);
+        scoreboard.setEditable(false);
+        scoreboard.setFocusable(false);
+        scoreboard.setText("No scores yet");
+        JScrollPane scoreScroll = new JScrollPane(scoreboard);
+        scoreScroll.setBorder(BorderFactory.createTitledBorder("Scoreboard"));
+
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(actionsPanel, BorderLayout.NORTH);
+        bottomPanel.add(scoreScroll, BorderLayout.SOUTH);
+        this.add(bottomPanel, BorderLayout.SOUTH);
+
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        this.setVisible(true);
     }
 
-    public void handleStatusUpdate(Table table, int card){}
-    public void updateCardDisplay(ArrayList<Card> hand){
-        cardsList.clear();
-        for (Card card : hand){
-            cardsList.add(formatButton(card));
+    /**
+     * Registers the controller for all existing and future buttons.
+     * @param listener controller that handles ActionEvents
+     */
+    public void setController(ActionListener listener) {
+        if (controller != null) {
+            drawCard.removeActionListener(controller);
+            unoButton.removeActionListener(controller);
+            playCard.removeActionListener(controller);
+            for (JButton button : cardsList) button.removeActionListener(controller);
+        }
+        controller = listener;
+        if (controller != null) {
+            drawCard.addActionListener(controller);
+            unoButton.addActionListener(controller);
+            playCard.addActionListener(controller);
+            for (JButton button : cardsList) button.addActionListener(controller);
         }
     }
 
-    private JButton formatButton(Card card){
-        JButton button = new JButton();
-        button.setContentAreaFilled(false);
+    /**
+     * Rebuilds the visible hand. Card indices are zero-based in PLAY commands.
+     * @param hand cards held by the current player
+     */
+    public void updateCardDisplay(ArrayList<Card> hand) {
+        cardsList.clear();
+        cardsPanel.removeAll();
+        if (hand != null) {
+            for (int i = 0; i < hand.size(); i++) {
+                JButton button = formatButton(hand.get(i));
+                button.setActionCommand("PLAY " + i);
+                if (controller != null) button.addActionListener(controller);
+                cardsList.add(button);
+                cardsPanel.add(button);
+                cardsPanel.add(Box.createHorizontalStrut(8));
+            }
+        }
+        cardsPanel.revalidate();
+        cardsPanel.repaint();
+    }
+
+    private JButton formatButton(Card card) {
+        JButton button = new JButton("<html><center>" + card.toString().replace("_", " ") + "</center></html>");
         button.setOpaque(true);
+        button.setContentAreaFilled(true);
         button.setBackground(card.getAWTColour());
-        button.setPreferredSize(new Dimension(300, 420));
-        button.setMaximumSize(new Dimension(100, 420));
+        button.setForeground(card.getColour() == Card.Colour.BLUE || card.getColour() == Card.Colour.RED
+                ? Color.WHITE : Color.BLACK);
+        button.setFont(button.getFont().deriveFont(Font.BOLD, 16f));
+        button.setPreferredSize(cardDimension);
+        button.setMinimumSize(cardDimension);
+        button.setMaximumSize(cardDimension);
+        button.setFocusPainted(false);
         return button;
     }
-    public void main(){
 
+    /** Refreshes the parts of the view for which the controller has data. */
+    public void showGameState(Player player, Card topCard, List<Player> players, String status) {
+        currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : player.getName()));
+        topCardLabel.setText(topCard == null ? "No discard card" : topCard.toString().replace("_", " "));
+        if (topCard != null) topCardLabel.setForeground(topCard.getAWTColour().equals(Color.WHITE)
+                ? Color.BLACK : topCard.getAWTColour().darker());
+        setStatusMessage(status);
+        if (player != null) updateCardDisplay(new ArrayList<>(player.getHand()));
+        else updateCardDisplay(new ArrayList<>());
+        if (players != null) {
+            StringBuilder scores = new StringBuilder();
+            for (Player p : players) scores.append(p.getName()).append(": ").append(p.getPoints()).append("\n");
+            scoreboard.setText(scores.toString());
+        }
+    }
+
+    public void setStatusMessage(String message) {
+        statusLabel.setText("Status: " + (message == null ? "" : message));
+    }
+
+    /**
+     * Opens a modal colour dropdown. Returns null for Cancel or window close.
+     * The controller must apply the returned colour to the model.
+     * @return chosen colour, or null if selection was cancelled
+     */
+    public Card.Colour chooseWildColour() {
+        String[] choices = {"RED", "GREEN", "BLUE", "YELLOW"};
+        Object choice = JOptionPane.showInputDialog(
+                this,
+                "Choose a colour for the WILD CARD:",
+                "WILD Colour Selection",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                choices,
+                choices[0]);
+        return choice == null ? null : Card.Colour.valueOf(choice.toString());
+    }
+
+    /**
+     * Required by the existing UnoView interface. The current Table class does
+     * not expose enough public state to refresh the GUI from this callback yet.
+     * Once the model is refactored, call showGameState(...) with its state.
+     */
+    @Override
+    public void handleStatusUpdate(Table table, int card) {
+        this.model = table;
+        // The controller/model must supply the current player, discard and scores.
+    }
+
+    /** Kept for compatibility with the original UnoFrame API. */
+    public void main() {
     }
 }
