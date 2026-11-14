@@ -3,7 +3,7 @@ import java.awt.*;
 /**
  * Represents a playing card in the Uno game.
  * @author Benjamin Kealey 101339153
- * @version October 31 2026
+ * @version November 14, 2026
  */
 public class Card{
     /**
@@ -75,8 +75,7 @@ public class Card{
     @Override
     public boolean equals(Object obj){
         if (this == obj) return true;
-        if (obj == null || !(obj instanceof Card)) return false;
-        Card card = (Card) obj;
+        if (obj == null || !(obj instanceof Card card)) return false;
         return colour == card.colour && type == card.type && number == card.number;
     }
 
@@ -87,15 +86,15 @@ public class Card{
         }
 
         if (this.type == Type.NUMBER){
-            return this.colour == otherCard.colour || this.number == otherCard.number || this.colour == Colour.WILD;
+            return this.colour == otherCard.colour || this.number == otherCard.number;
         } else {
-            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD || otherCard.colour == Colour.WILD;
+            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD;
         }
     }
 
     /**
      * Sets the colour of the card. This is really only used when a player plays a wild card and needs to choose which colour it represents.
-     * @param colour
+     * @param colour is the preferred card colour
      */
     public void setColour(Colour colour){
         this.colour = colour;
