@@ -21,7 +21,7 @@ public class Deck{
             if(colour == Card.Colour.WILD) {
                 for (int i = 0; i < 4; i++){
                     cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD, -1)); // adds four wild cards to the deck
-                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_FOUR, -1)); // adds for wild_draw_four cards to the deck
+                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_TWO, -1)); // adds for wild_draw_four cards to the deck
 
                 }
             }
@@ -34,7 +34,7 @@ public class Deck{
                 for (int i = 0; i < 2; i++){
                     cardsInDeck.add(new Card(colour, Card.Type.SKIP, -1));
                     cardsInDeck.add(new Card(colour, Card.Type.REVERSE, -1));
-                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_TWO, -1)); // adds two action cards of each type and colour to the deck
+                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_ONE, -1)); // adds two action cards of each type and colour to the deck
                 }
             }
         }

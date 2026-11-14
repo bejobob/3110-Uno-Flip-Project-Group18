@@ -14,7 +14,7 @@ public class Card{
      * Represents the type of the card.
      */
     public enum Type{
-        SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR, NUMBER
+        SKIP, REVERSE, DRAW_ONE, WILD, WILD_DRAW_TWO, NUMBER
     }
 
     private Colour colour;
