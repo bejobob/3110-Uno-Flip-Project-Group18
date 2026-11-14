@@ -54,7 +54,7 @@ public class Table{
 
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.get(0); // the first player is the starting player
-        if (deck.getDiscard().getFirst().getType() == Card.Type.DRAW_TWO || deck.getDiscard().getFirst().getType() == Card.Type.REVERSE || deck.getDiscard().getFirst().getType() == Card.Type.SKIP){
+        if (deck.getDiscard().getFirst().getType() == Card.Type.DRAW_ONE || deck.getDiscard().getFirst().getType() == Card.Type.REVERSE || deck.getDiscard().getFirst().getType() == Card.Type.SKIP){
             handleCard(deck.getDiscard().getFirst()); // the rules state that if the first card to be turned over is an action card, it still takes effect
         }
         if (deck.getDiscard().getFirst().getType() == Card.Type.WILD){
@@ -70,10 +70,10 @@ public class Table{
             }
         }
         // for if wild_draw_four comes first
-        while(deck.getDiscard().getLast().getType() == Card.Type.WILD_DRAW_FOUR) {
+        while(deck.getDiscard().getLast().getType() == Card.Type.WILD_DRAW_TWO) {
             System.out.println("Drew a Wild Draw Four.");
             deck.discardCard(deck.drawCard());
-            if (deck.getDiscard().getLast().getType() != Card.Type.WILD_DRAW_FOUR){
+            if (deck.getDiscard().getLast().getType() != Card.Type.WILD_DRAW_TWO){
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
@@ -209,14 +209,13 @@ public class Table{
 
                 currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                 break;
-            case DRAW_TWO: {
+            case DRAW_ONE: {
                 int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
 
                 Player nextPlayer = players.get(nextPlayerIndex);
 
-                // Draw two cards
-                nextPlayer.addCardToHand(deck.drawCard());
-                nextPlayer.addCardToHand(deck.drawCard());
+                // Draw one card
+                drawCards(nextPlayer, 1);
 
                 // Skip the next players turn and gives turn to player who is allowed
                 int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
@@ -236,7 +235,7 @@ public class Table{
                     }
                 }
                 break;
-            case WILD_DRAW_FOUR: {
+            case WILD_DRAW_TWO: {
                 System.out.println("Choose a colour for the wild card (R, Y, G, B): ");
 
                 while (true) {
@@ -254,10 +253,7 @@ public class Table{
                 Player nextPlayer = players.get(nextPlayerIndex);
 
                 //currentPlayer = players.get(Math.abs(currentPlayer.getTurn() + direction) % playerCount);
-                nextPlayer.addCardToHand(deck.drawCard());
-                nextPlayer.addCardToHand(deck.drawCard());
-                nextPlayer.addCardToHand(deck.drawCard());
-                nextPlayer.addCardToHand(deck.drawCard());
+                drawCards(nextPlayer, 2);
 
                 int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
 
@@ -326,13 +322,13 @@ public class Table{
                         case REVERSE:
                             points += 20;
                             break;
-                        case DRAW_TWO:
+                        case DRAW_ONE:
                             points += 20;
                             break;
                         case WILD:
                             points += 50;
                             break;
-                        case WILD_DRAW_FOUR:
+                        case WILD_DRAW_TWO:
                             points += 50;
                             break;
                     }

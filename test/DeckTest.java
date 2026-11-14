@@ -62,13 +62,13 @@ public class DeckTest {
 
             assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.SKIP + ":-1"));
             assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.REVERSE + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.DRAW_TWO + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.DRAW_ONE + ":-1"));
         }
 
         assertEquals(Integer.valueOf(4),
                 counts.get(Card.Colour.WILD + ":" + Card.Type.WILD + ":-1"));
         assertEquals(Integer.valueOf(4),
-                counts.get(Card.Colour.WILD + ":" + Card.Type.WILD_DRAW_FOUR + ":-1"));
+                counts.get(Card.Colour.WILD + ":" + Card.Type.WILD_DRAW_TWO + ":-1"));
     }
 
     @Test
