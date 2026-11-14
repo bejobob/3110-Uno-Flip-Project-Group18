@@ -1,7 +1,7 @@
 /**
  * Represents a playing card in the Uno game.
  * @author Benjamin Kealey 101339153
- * @version October 31 2026
+ * @version November 14, 2026
  */
 public class Card{
     /**
