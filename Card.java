@@ -85,9 +85,9 @@ public class Card{
         }
 
         if (this.type == Type.NUMBER){
-            return this.colour == otherCard.colour || this.number == otherCard.number || this.colour == Colour.WILD;
+            return this.colour == otherCard.colour || this.number == otherCard.number;
         } else {
-            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD || otherCard.colour == Colour.WILD;
+            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD;
         }
     }
 

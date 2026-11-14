@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -11,9 +12,13 @@ public class UnoFrame extends JFrame implements UnoView{
     public  UnoFrame(){
         super("Uno Flip");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(800, 600);
 
     }
 
 
     public void handleStatusUpdate(Table table, int card){}
+
+
+    public static void main(String[] args) {new UnoFrame();}
 }
