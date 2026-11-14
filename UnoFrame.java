@@ -8,6 +8,9 @@ import java.util.List;
 /**
  * Swing view for the UNO game. Displays the game state and sends mouse
  * actions to a controller; it does not change the model directly.
+ *
+ * @author Noah Bruce 101352106
+ * @version November 14 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
     private final List<JButton> cardsList;
