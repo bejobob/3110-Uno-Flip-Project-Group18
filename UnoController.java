@@ -1,6 +1,5 @@
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.lang.classfile.instruction.SwitchCase;
 
 public class UnoController implements ActionListener {
     Table table;
@@ -10,19 +9,9 @@ public class UnoController implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        String[] command = e.getActionCommand().split(" ");
-
-        switch (command[0]){
-            case "PLAY":
-
-                break;
-            case "DRAW":
-                // other stuff
-                break;
-            case "UNO":
-                //
-                break;
-        }
+        // we need to get the card that was clicked on,
+        // then I think we want to make a "play" button appear
+        // then call playCard() or whatever
 
     }
 }
