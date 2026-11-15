@@ -86,8 +86,10 @@ public class Card{
         }
 
         if (this.type == Type.NUMBER){
+            System.out.println(otherCard.colour + " "+(this.colour == otherCard.colour || this.number == otherCard.number));
             return this.colour == otherCard.colour || this.number == otherCard.number;
         } else {
+            System.out.println("hh");
             return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD;
         }
     }

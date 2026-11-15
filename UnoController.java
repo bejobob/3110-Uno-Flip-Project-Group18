@@ -23,7 +23,7 @@ public class UnoController implements ActionListener {
                 table.drawForTurn();
                 break;
             case "UNO":
-                if (table.called_uno) {
+                if (table.callUno() ) {
                     System.out.println("UNO!");
                 }
                 else {
@@ -61,7 +61,7 @@ public class UnoController implements ActionListener {
                 }
                 System.out.println("Playing: " + selectedCard
                         + " | Chosen colour: " + chosenColour);
-                table.playCard(index, selectedCard.getColour());
+                table.playCard(index, selectedCard.getColour(), chosenColour);
                 break;
         }
     }
