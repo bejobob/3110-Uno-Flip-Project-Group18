@@ -13,11 +13,27 @@ public class UnoController implements ActionListener {
         ArrayList<Card> hand = new ArrayList<>(table.getCurrentPlayer().getHand());
         switch(a[0]){
             case "DRAW":
-                System.out.println("draw");
+                table.drawForTurn();
                 break;
             case "UNO":
+                if (table.called_uno) {
+                    System.out.println("UNO!");
+                }
+                else {
+                    System.out.println("Cannot call UNO right now!");
+                }
                 break;
             case "NEXT":
+                if (table.isGameOver()) {
+                    System.out.println("Game Over!");
+                }
+                else if (table.isRoundOver()) {
+                    table.startNextRound();
+                    System.out.println("Starting next round...");
+                }
+                else {
+                    System.out.println("Round still in progress...");
+                }
                 break;
             case "PLAY":
                 table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
