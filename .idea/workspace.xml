@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Table.java" beforeDir="false" afterPath="$PROJECT_DIR$/Table.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoFrame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/TableTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/TableTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,12 +29,12 @@
     &quot;assignee&quot;: &quot;bejobob&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/bejobob/3110-Uno-Flip-Project&quot;,
-    &quot;accountId&quot;: &quot;8f6bd645-7069-4bf0-a471-eaaca0bac8dd&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/bejobob/3110-Uno-Flip-Project-Group18",
+    "accountId": "126311b4-dd6c-4d35-81c5-4e8a66b2a411"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -49,6 +49,7 @@
     "Application.GuiTest.executor": "Run",
     "Application.UnoFrame.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JAR Application.App.jar.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Repository.Attach.Annotations": "false",
     "Repository.Attach.JavaDocs": "false",
@@ -57,11 +58,17 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "allTogetherNow",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
+    "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
@@ -80,9 +87,14 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="App.jar" type="JarApplication" temporary="true">
+      <option name="JAR_PATH" value="$PROJECT_DIR$/App.jar" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Application.UnoFrame" />
+        <item itemvalue="JAR Application.App.jar" />
         <item itemvalue="Application.GuiTest" />
       </list>
     </recent_temporary>

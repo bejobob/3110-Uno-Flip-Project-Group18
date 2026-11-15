@@ -2,7 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Table.java" beforeDir="false" afterPath="$PROJECT_DIR$/Table.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/TableTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/TableTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,27 +44,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.GuiTest.executor": "Run",
-    "Application.UnoFrame.executor": "Run",
-    "Downloaded.Files.Path.Enabled": "false",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "Controller",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.jshint": "",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.GuiTest.executor&quot;: &quot;Run&quot;,
+    &quot;Application.UnoFrame.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;allTogetherNow&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Application.UnoFrame">
     <configuration name="GuiTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="GuiTest" />
@@ -77,9 +80,14 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="App.jar" type="JarApplication" temporary="true">
+      <option name="JAR_PATH" value="$PROJECT_DIR$/App.jar" />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Application.UnoFrame" />
+        <item itemvalue="JAR Application.App.jar" />
         <item itemvalue="Application.GuiTest" />
       </list>
     </recent_temporary>
