@@ -275,7 +275,7 @@ public class Table{
 
     private void notifyViews() {
         for (UnoView view : views) {
-            view.handleStatusUpdate(this, -1);
+            view.handleStatusUpdate(this);
         }
     }
 

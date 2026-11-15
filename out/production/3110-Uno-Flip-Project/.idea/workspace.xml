@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="" />
+    <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoFrame.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -52,11 +54,12 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "FirstCardWild",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>

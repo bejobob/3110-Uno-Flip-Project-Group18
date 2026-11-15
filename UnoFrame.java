@@ -104,8 +104,10 @@ public class UnoFrame extends JFrame implements UnoView {
         model.addUnoView(this);
 
         // Display player's initial hand
-        handleStatusUpdate(model, -1);
-
+        handleStatusUpdate(model);
+        if (model.getTopCard().getType() == Card.Type.WILD || model.getTopCard().getType() == Card.Type.WILD_DRAW_TWO){
+            model.getTopCard().setColour(chooseWildColour());
+        }
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
 
@@ -211,7 +213,7 @@ public class UnoFrame extends JFrame implements UnoView {
      * Once the model is refactored, call showGameState(...) with its state.
      */
     @Override
-    public void handleStatusUpdate(Table table, int card) {
+    public void handleStatusUpdate(Table table) {
         //this.model = table;
         // The controller/model must supply the current player, discard and scores.
         Player player = table.getCurrentPlayer();
