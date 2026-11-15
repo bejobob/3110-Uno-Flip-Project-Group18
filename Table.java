@@ -99,7 +99,7 @@ public class Table{
         notifyViews();
     }
 
-    public boolean playCard(int cardIndex, Card.Colour colour) {
+    public boolean playCard(int cardIndex, Card.Colour colour, Card.Colour wildColour) {
         if (isRoundOver() || isGameOver()) {
             return false;
         }
@@ -119,12 +119,12 @@ public class Table{
         // Wild Cards shouldn't be wild coloured.
         if (playedCard.getType() == Card.Type.WILD || playedCard.getType() == Card.Type.WILD_DRAW_TWO) {
 
-            switch(colour) {
+            switch(wildColour) {
                 case RED:
                 case BLUE:
                 case GREEN:
                 case YELLOW:
-                    playedCard.setColour(colour);
+                    playedCard.setColour(wildColour);
                     break;
                 default:
                     return false;
