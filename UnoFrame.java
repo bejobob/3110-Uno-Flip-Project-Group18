@@ -9,7 +9,7 @@ import java.util.List;
  * actions to a controller; it does not change the model directly.
  *
  * @author Noah Bruce 101352106
- * @version November 14 2026
+ * @version November 15 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
     private final List<JButton> cardsList;
@@ -34,13 +34,13 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setMinimumSize(new Dimension(850, 600));
 
         String selection = (String) JOptionPane.showInputDialog(
-            null,
-            "Select player count:",
-            "Select",
-            JOptionPane.PLAIN_MESSAGE,
-            null,
-            new String[]{"1", "2", "3", "4"},
-            "2"
+                null,
+                "Select player count:",
+                "Select",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                new String[]{"1", "2", "3", "4"},
+                "2"
         );
 
         int value = Integer.parseInt(selection);
@@ -120,14 +120,12 @@ public class UnoFrame extends JFrame implements UnoView {
             drawCard.removeActionListener(controller);
             unoButton.removeActionListener(controller);
             playCard.removeActionListener(controller);
-            for (JButton button : cardsList) button.removeActionListener(controller);
         }
         controller = listener;
         if (controller != null) {
             drawCard.addActionListener(controller);
             unoButton.addActionListener(controller);
             playCard.addActionListener(controller);
-            for (JButton button : cardsList) button.addActionListener(controller);
         }
     }
 
@@ -140,9 +138,22 @@ public class UnoFrame extends JFrame implements UnoView {
         cardsPanel.removeAll();
         if (hand != null) {
             for (int i = 0; i < hand.size(); i++) {
-                JButton button = formatButton(hand.get(i));
+                Card selectedCard = hand.get(i);
+                JButton button = formatButton(selectedCard);
                 button.setActionCommand("PLAY " + i);
-                if (controller != null) button.addActionListener(controller);
+                button.addActionListener(e -> {
+                    Card topCard = model.getTopCard();
+                    if (topCard != null && !selectedCard.isPlayableOn(topCard)) {
+                        //statusLabel.setForeground(Color.RED);
+                        //setStatusMessage("Invalid move! Choose a card matching the colour, number, or type.");
+                        JOptionPane.showMessageDialog(this,
+                                "You cannot play " + selectedCard + " on " + topCard + ".",
+                                "Invalid Card", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                    statusLabel.setForeground(UIManager.getColor("Label.foreground"));
+                    if (controller != null) controller.actionPerformed(e);
+                });
                 cardsList.add(button);
                 cardsPanel.add(button);
                 cardsPanel.add(Box.createHorizontalStrut(8));
