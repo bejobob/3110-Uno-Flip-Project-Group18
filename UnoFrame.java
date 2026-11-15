@@ -225,6 +225,16 @@ public class UnoFrame extends JFrame implements UnoView {
         topCardLabel.setText("Top Card: " + topCard.toString());
         topCardLabel.setForeground(topCard.getAWTColour());
 
+        // Update Scoreboard
+        StringBuilder scores = new StringBuilder();
+
+        for (Player p : table.getPlayers()) {
+            scores.append("Player ").append(p.getName()).append(": ");
+            scores.append(p.getPoints()).append(" points\n");
+        }
+
+        scoreboard.setText(scores.toString());
+
         updateCardDisplay(hand);
     }
 
