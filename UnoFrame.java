@@ -100,6 +100,12 @@ public class UnoFrame extends JFrame implements UnoView {
 
         this.setController(new UnoController(model));
 
+        // Register GUI to receive updates from the model
+        model.addUnoView(this);
+
+        // Display player's initial hand
+        handleStatusUpdate(model, -1);
+
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
 

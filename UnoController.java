@@ -4,6 +4,10 @@ import java.util.ArrayList;
 
 public class UnoController implements ActionListener {
     Table table;
+
+    // To give access to the GUI (including the colour dropdown)
+    private UnoFrame view;
+
     public UnoController(Table table){this.table = table;}
 
     @Override
@@ -37,6 +41,7 @@ public class UnoController implements ActionListener {
                 break;
             case "PLAY":
                 table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
+
         }
     }
 }
