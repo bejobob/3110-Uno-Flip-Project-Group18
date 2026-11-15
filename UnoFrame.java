@@ -216,10 +216,20 @@ public class UnoFrame extends JFrame implements UnoView {
         // The controller/model must supply the current player, discard and scores.
         Player player = table.getCurrentPlayer();
         ArrayList<Card> hand = new ArrayList<>(player.getHand());
+
+        // Update the current player label
+        currentPlayerLabel.setText("Current Player: " + player.getName());
+
+        // Update discard card
+        Card topCard = table.getTopCard();
+        topCardLabel.setText("Top Card: " + topCard.toString());
+        topCardLabel.setForeground(topCard.getAWTColour());
+
         updateCardDisplay(hand);
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
-    public void main() {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new UnoFrame());
     }
 }

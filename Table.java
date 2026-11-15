@@ -317,4 +317,8 @@ public class Table{
         return currentPlayer;
     }
 
+    public Card getTopCard() {
+        return deck.getDiscard().getLast();
+    }
+
 }
