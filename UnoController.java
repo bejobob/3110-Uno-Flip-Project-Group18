@@ -8,7 +8,10 @@ public class UnoController implements ActionListener {
     // To give access to the GUI (including the colour dropdown)
     private UnoFrame view;
 
-    public UnoController(Table table){this.table = table;}
+    public UnoController(Table table, UnoFrame view){
+        this.table = table;
+        this.view = view;
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -40,8 +43,26 @@ public class UnoController implements ActionListener {
                 }
                 break;
             case "PLAY":
-                table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
+                //table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
 
+                int index = Integer.parseInt(a[1]);
+
+                Card selectedCard = table.getCurrentPlayer().getHand().get(index);
+                Card.Colour chosenColour = selectedCard.getColour();
+
+                // Check to see if played card is a WILD card
+                if (selectedCard.getType() == Card.Type.WILD ||
+                    selectedCard.getType() == Card.Type.WILD_DRAW_TWO) {
+                    chosenColour = view.chooseWildColour();
+
+                    if (chosenColour == null) {
+                        break;
+                    }
+                }
+                System.out.println("Playing: " + selectedCard
+                        + " | Chosen colour: " + chosenColour);
+                table.playCard(index, selectedCard.getColour());
+                break;
         }
     }
 }

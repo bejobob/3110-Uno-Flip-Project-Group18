@@ -98,7 +98,7 @@ public class UnoFrame extends JFrame implements UnoView {
         bottomPanel.add(scoreScroll, BorderLayout.SOUTH);
         this.add(bottomPanel, BorderLayout.SOUTH);
 
-        this.setController(new UnoController(model));
+        this.setController(new UnoController(model, this));
 
         // Register GUI to receive updates from the model
         model.addUnoView(this);
