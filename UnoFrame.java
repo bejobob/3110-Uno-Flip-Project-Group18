@@ -1,4 +1,3 @@
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -33,6 +32,19 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout(8, 8));
         this.setMinimumSize(new Dimension(850, 600));
+
+        String selection = (String) JOptionPane.showInputDialog(
+            null,
+            "Select player count:",
+            "Select",
+            JOptionPane.PLAIN_MESSAGE,
+            null,
+            new String[]{"1", "2", "3", "4"},
+            "2"
+        );
+
+        int value = Integer.parseInt(selection);
+        this.model = new Table(value);
 
         JPanel topPanel = new JPanel(new BorderLayout(5, 5));
         topPanel.setBorder(BorderFactory.createTitledBorder("Top Card"));
@@ -86,8 +98,17 @@ public class UnoFrame extends JFrame implements UnoView {
         bottomPanel.add(scoreScroll, BorderLayout.SOUTH);
         this.add(bottomPanel, BorderLayout.SOUTH);
 
+        this.setController(new UnoController(model, this));
+
+        // Register GUI to receive updates from the model
+        model.addUnoView(this);
+
+        // Display player's initial hand
+        handleStatusUpdate(model, -1);
+
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
+
     }
 
     /**
@@ -191,11 +212,34 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     @Override
     public void handleStatusUpdate(Table table, int card) {
-        this.model = table;
+        //this.model = table;
         // The controller/model must supply the current player, discard and scores.
+        Player player = table.getCurrentPlayer();
+        ArrayList<Card> hand = new ArrayList<>(player.getHand());
+
+        // Update the current player label
+        currentPlayerLabel.setText("Current Player: " + player.getName());
+
+        // Update discard card
+        Card topCard = table.getTopCard();
+        topCardLabel.setText("Top Card: " + topCard.toString());
+        topCardLabel.setForeground(topCard.getAWTColour());
+
+        // Update Scoreboard
+        StringBuilder scores = new StringBuilder();
+
+        for (Player p : table.getPlayers()) {
+            scores.append("Player ").append(p.getName()).append(": ");
+            scores.append(p.getPoints()).append(" points\n");
+        }
+
+        scoreboard.setText(scores.toString());
+
+        updateCardDisplay(hand);
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
-    public void main() {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new UnoFrame());
     }
 }

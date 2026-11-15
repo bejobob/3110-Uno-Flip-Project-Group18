@@ -1,4 +1,5 @@
 import java.lang.reflect.Array;
+import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -26,13 +27,12 @@ public class Table{
 
     boolean called_uno;
 
-    public Table(List<String> playerNames){
-        this.playerCount = playerNames.size();
+    public Table(int playerCount){
+        this.players = new ArrayList<>();
+        this.playerCount = playerCount;
         called_uno = false;
-
-        players = new ArrayList<>();
-        for (int i = 0; i < playerCount; i++){
-            players.add(new Player(playerNames.get(i), i));
+        for (int i = 0; i < playerCount; i++) {
+            players.add(new Player(Integer.toString(i), i));
         }
         init();
     }
@@ -99,7 +99,7 @@ public class Table{
         notifyViews();
     }
 
-    public boolean playCard(int cardIndex, Card.Colour colour) {
+    public boolean playCard(int cardIndex, Card.Colour colour, Card.Colour wildColour) {
         if (isRoundOver() || isGameOver()) {
             return false;
         }
@@ -119,12 +119,12 @@ public class Table{
         // Wild Cards shouldn't be wild coloured.
         if (playedCard.getType() == Card.Type.WILD || playedCard.getType() == Card.Type.WILD_DRAW_TWO) {
 
-            switch(colour) {
+            switch(wildColour) {
                 case RED:
                 case BLUE:
                 case GREEN:
                 case YELLOW:
-                    playedCard.setColour(colour);
+                    playedCard.setColour(wildColour);
                     break;
                 default:
                     return false;
@@ -181,7 +181,6 @@ public class Table{
 
         notifyViews();
     }
-
 
     public void handleCard(Card card){
         switch (card.getType()){
@@ -313,6 +312,18 @@ public class Table{
             }
         }
         winner.addPoint(points);
+    }
+
+    public Player getCurrentPlayer(){
+        return currentPlayer;
+    }
+
+    public Card getTopCard() {
+        return deck.getDiscard().getLast();
+    }
+
+    public List<Player> getPlayers() {
+        return Collections.unmodifiableList(players);
     }
 
 }
