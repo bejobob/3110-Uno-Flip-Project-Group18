@@ -18,7 +18,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JButton playCard; // "Next Player" button (kept for compatibility)
     private final JButton unoButton;
     private final Dimension cardDimension = new Dimension(200, 280);
-    private Table model;
+    Table model;
 
     private final JPanel cardsPanel;
     private final JLabel topCardLabel;

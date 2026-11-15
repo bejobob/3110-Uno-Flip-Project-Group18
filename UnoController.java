@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -9,9 +10,32 @@ public class UnoController implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        // we need to get the card that was clicked on,
-        // then I think we want to make a "play" button appear
-        // then call playCard() or whatever
+        Object source = e.getSource();
 
+        String command = e.getActionCommand();
+
+        switch (command){
+            case "play":
+                // a card was played
+                /*
+                * if (table.validateCard() -> how to get card
+                * then table.playCard()
+                * */
+                break;
+            case "uno":
+                //do stuff
+                break;
+            case "draw":
+                //do stuff
+                break;
+            case "yellow":
+                break;
+            case "green":
+                break;
+            case "red":
+                break;
+            case "blue":
+                break;
+        }
     }
 }
