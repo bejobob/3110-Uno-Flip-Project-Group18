@@ -26,13 +26,12 @@ public class Table{
 
     boolean called_uno;
 
-    public Table(List<String> playerNames){
-        this.playerCount = playerNames.size();
+    public Table(int playerCount){
+        this.players = new ArrayList<>();
+        this.playerCount = playerCount;
         called_uno = false;
-
-        players = new ArrayList<>();
-        for (int i = 0; i < playerCount; i++){
-            players.add(new Player(playerNames.get(i), i));
+        for (int i = 0; i < playerCount; i++) {
+            players.add(new Player(Integer.toString(i), i));
         }
         init();
     }
@@ -182,7 +181,6 @@ public class Table{
 
     }
 
-
     public void handleCard(Card card){
         switch (card.getType()){
             case SKIP:
@@ -313,6 +311,10 @@ public class Table{
             }
         }
         winner.addPoint(points);
+    }
+
+    public Player getCurrentPlayer(){
+        return currentPlayer;
     }
 
 }

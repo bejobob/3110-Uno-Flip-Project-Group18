@@ -37,38 +37,39 @@ public class TableTest {
 
     @Test
     public void twoPlayerGameInitializesWithoutEnding() {
-        List<String> names = new ArrayList<>();
+        int playerCount = 2;
 
-        names.add("A");
-        names.add("B");
+        //names.add("A");
+        //names.add("B");
 
-        Table table = new Table(names);
+        Table table = new Table(playerCount);
 
         assertFalse(table.isGameOver());
     }
 
     @Test
     public void threePlayerGameInitializesWithoutEnding() {
-        List<String> names = new ArrayList<>();
+        int playerCount = 3;
+        //List<String> names = new ArrayList<>();
 
-        names.add("A");
-        names.add("B");
-        names.add("C");
+        //names.add("A");
+        //names.add("B");
+        //names.add("C");
 
-        Table table = new Table(names);
+        Table table = new Table(playerCount);
 
         assertFalse(table.isGameOver());
     }
 
     @Test
     public void fourPlayerGameInitializesWithoutEnding() {
-        List<String> names = new ArrayList<>();
+        //List<String> names = new ArrayList<>();
+        int playerCount = 3;
+        //names.add("A");
+        //names.add("B");
+        //names.add("C");
 
-        names.add("A");
-        names.add("B");
-        names.add("C");
-
-        Table table = new Table(names);
+        Table table = new Table(playerCount);
 
         assertFalse(table.isGameOver());
     }

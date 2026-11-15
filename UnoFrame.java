@@ -33,6 +33,19 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setLayout(new BorderLayout(8, 8));
         this.setMinimumSize(new Dimension(850, 600));
 
+        String selection = (String) JOptionPane.showInputDialog(
+            null,
+            "Select player count:",
+            "Select",
+            JOptionPane.PLAIN_MESSAGE,
+            null,
+            new String[]{"1", "2", "3", "4"},
+            "2"
+        );
+
+        int value = Integer.parseInt(selection);
+        this.model = new Table(value);
+
         JPanel topPanel = new JPanel(new BorderLayout(5, 5));
         topPanel.setBorder(BorderFactory.createTitledBorder("Top Card"));
         topCardLabel = new JLabel("Waiting for game to start", SwingConstants.CENTER);
@@ -85,8 +98,11 @@ public class UnoFrame extends JFrame implements UnoView {
         bottomPanel.add(scoreScroll, BorderLayout.SOUTH);
         this.add(bottomPanel, BorderLayout.SOUTH);
 
+        this.setController(new UnoController(model));
+
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
+
     }
 
     /**
@@ -190,8 +206,11 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     @Override
     public void handleStatusUpdate(Table table, int card) {
-        this.model = table;
+        //this.model = table;
         // The controller/model must supply the current player, discard and scores.
+        Player player = table.getCurrentPlayer();
+        ArrayList<Card> hand = new ArrayList<>(player.getHand());
+        updateCardDisplay(hand);
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
