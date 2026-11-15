@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/CardTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/CardTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/CardTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/CardTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +55,10 @@
     "Application.GuiTest.executor": "Run",
     "Application.UnoFrame.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.CardTest.executor": "Run",
+    "JUnit.DeckTest.executor": "Run",
+    "JUnit.PlayerTest.executor": "Run",
+    "JUnit.TableTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Repository.Attach.Annotations": "false",
     "Repository.Attach.JavaDocs": "false",
@@ -54,11 +67,12 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "FirstCardWild",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
@@ -78,10 +92,40 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="DeckTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="3110-Uno-Flip-Project" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="DeckTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PlayerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="3110-Uno-Flip-Project" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="PlayerTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TableTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="3110-Uno-Flip-Project" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="TableTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Application.UnoFrame" />
+        <item itemvalue="JUnit.TableTest" />
+        <item itemvalue="JUnit.PlayerTest" />
         <item itemvalue="Application.GuiTest" />
+        <item itemvalue="JUnit.DeckTest" />
       </list>
     </recent_temporary>
   </component>
@@ -101,6 +145,15 @@
       <option name="presentableId" value="Default" />
       <updated>1794420089579</updated>
     </task>
+    <task id="LOCAL-00001" summary="ignore">
+      <option name="closed" value="true" />
+      <created>1794776705092</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1794776705092</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -116,5 +169,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="ignore" />
+    <option name="LAST_COMMIT_MESSAGE" value="ignore" />
   </component>
 </project>
