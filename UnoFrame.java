@@ -78,7 +78,7 @@ public class UnoFrame extends JFrame implements UnoView {
         drawCard.setActionCommand("DRAW");
         unoButton = new JButton("Call UNO!");
         unoButton.setActionCommand("UNO");
-        playCard = new JButton("Next Player");
+        playCard = new JButton("Next Round");
         playCard.setActionCommand("NEXT");
 
         JPanel actionsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 18, 8));
@@ -182,7 +182,7 @@ public class UnoFrame extends JFrame implements UnoView {
 
     /** Refreshes the parts of the view for which the controller has data. */
     public void showGameState(Player player, Card topCard, List<Player> players, String status) {
-        currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : player.getName()));
+        currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : (player.getTurn() + 1)));
         topCardLabel.setText(topCard == null ? "No discard card" : topCard.toString().replace("_", " "));
         if (topCard != null) topCardLabel.setForeground(topCard.getAWTColour().equals(Color.WHITE)
                 ? Color.BLACK : topCard.getAWTColour().darker());
@@ -231,7 +231,7 @@ public class UnoFrame extends JFrame implements UnoView {
         ArrayList<Card> hand = new ArrayList<>(player.getHand());
 
         // Update the current player label
-        currentPlayerLabel.setText("Current Player: " + player.getName());
+        currentPlayerLabel.setText("Current Player: " + (player.getTurn() + 1));
 
         // Update discard card
         Card topCard = table.getTopCard();
@@ -242,7 +242,7 @@ public class UnoFrame extends JFrame implements UnoView {
         StringBuilder scores = new StringBuilder();
 
         for (Player p : table.getPlayers()) {
-            scores.append("Player ").append(p.getName()).append(": ");
+            scores.append("Player ").append(p.getTurn() + 1).append(": ");
             scores.append(p.getPoints()).append(" points\n");
         }
 
