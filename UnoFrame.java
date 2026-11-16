@@ -18,6 +18,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JButton unoButton;
     private final Dimension cardDimension = new Dimension(200, 280);
     Table model;
+    private boolean roundOverShown = false;
 
     private final JPanel cardsPanel;
     private final JLabel topCardLabel;
@@ -249,6 +250,37 @@ public class UnoFrame extends JFrame implements UnoView {
         scoreboard.setText(scores.toString());
 
         updateCardDisplay(hand);
+
+        // Check whether the round or game has ended
+        if (table.isRoundOver() && !roundOverShown) {
+            roundOverShown = true;
+            Player winner = null;
+
+            for (Player p : table.getPlayers()) {
+                if (p.getHand().isEmpty()) {
+                    winner = p;
+                    break;
+                }
+            }
+
+            if (table.isGameOver()) {
+                JOptionPane.showMessageDialog(this,
+                        "Player " + (winner.getTurn() + 1) + " wins the game!"
+                                + "\nFinal Score: " + winner.getPoints() + " points",
+                        "Game Over",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+            else {
+                JOptionPane.showMessageDialog(this,
+                        "Player " + (winner.getTurn() + 1) + " wins the round!"
+                                + "\nClick Next Round to continue.",
+                        "Round Over",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+        else if (!table.isRoundOver()) {
+            roundOverShown = false;
+        }
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
