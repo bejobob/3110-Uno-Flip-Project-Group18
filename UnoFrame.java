@@ -44,7 +44,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 "Select",
                 JOptionPane.PLAIN_MESSAGE,
                 null,
-                new String[]{"1", "2", "3", "4"},
+                new String[]{"2", "3", "4"},
                 "2"
         );
 
