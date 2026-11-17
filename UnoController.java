@@ -1,3 +1,4 @@
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -27,19 +28,24 @@ public class UnoController implements ActionListener {
                     System.out.println("UNO!");
                 }
                 else {
-                    System.out.println("Cannot call UNO right now!");
+                    JOptionPane.showMessageDialog(view, "You can only call UNO when you have 2 cards remaining!",
+                            "Invalid action",
+                            JOptionPane.WARNING_MESSAGE);
                 }
                 break;
             case "NEXT":
                 if (table.isGameOver()) {
-                    System.out.println("Game Over!");
+                    JOptionPane.showMessageDialog(view, "Game Over!", "Game Over",
+                            JOptionPane.INFORMATION_MESSAGE);
                 }
                 else if (table.isRoundOver()) {
                     table.startNextRound();
                     System.out.println("Starting next round...");
                 }
                 else {
-                    System.out.println("Round still in progress...");
+                    JOptionPane.showMessageDialog(view, "Round still in progress...",
+                            "Invalid Action",
+                            JOptionPane.WARNING_MESSAGE);
                 }
                 break;
             case "PLAY":
