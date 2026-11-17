@@ -130,8 +130,9 @@ A brief lists of their contributions are as follows:
 ### Milestone 2
 
 - Noah: UnoFrame file, README file, GuiTest file (For personal testing, not submission)
-- Justin:
 - Benjamin: Created Frame, Controller, and View files. Worked on many features. Managed most of the bugs that came from putting all the work from different group members together. Also made sure the JavaDoc was in order.
+- Justin: Improved GUI, implemented button actions, integrated MVC, added some popups
+- Benjamin: Created Frame, Controller, and View files. Worked on many features. Managed most of the bugs that came from putting all the work from different group members together.
 - Jayden:
 
 ## Known Issues and Failing Tests
@@ -139,7 +140,7 @@ There are no known issues at the moment or failing tests
 
 ## Deliverables
 
-The Milestone 2 submission includes:
+The Milestone 2 submission includes:~~~~
 
 - Java files for the game logic, GUI, controller, and supporting interfaces
 - JUnit test files
