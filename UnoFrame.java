@@ -9,6 +9,7 @@ import java.util.List;
  * actions to a controller; it does not change the model directly.
  *
  * @author Noah Bruce 101352106
+ * @author Benjamin Kealey 101339153 (but mostly Noah, like really mostly him)
  * @version November 15 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
@@ -18,6 +19,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JButton unoButton;
     private final Dimension cardDimension = new Dimension(200, 280);
     Table model;
+    private boolean roundOverShown = false;
 
     private final JPanel cardsPanel;
     private final JLabel topCardLabel;
@@ -26,6 +28,9 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JTextArea scoreboard;
     private ActionListener controller;
 
+    /**
+     * Constructor
+     */
     public UnoFrame() {
         super("Uno Flip");
         this.cardsList = new ArrayList<>();
@@ -39,7 +44,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 "Select",
                 JOptionPane.PLAIN_MESSAGE,
                 null,
-                new String[]{"1", "2", "3", "4"},
+                new String[]{"2", "3", "4"},
                 "2"
         );
 
@@ -78,7 +83,7 @@ public class UnoFrame extends JFrame implements UnoView {
         drawCard.setActionCommand("DRAW");
         unoButton = new JButton("Call UNO!");
         unoButton.setActionCommand("UNO");
-        playCard = new JButton("Next Player");
+        playCard = new JButton("Next Round");
         playCard.setActionCommand("NEXT");
 
         JPanel actionsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 18, 8));
@@ -165,6 +170,11 @@ public class UnoFrame extends JFrame implements UnoView {
         cardsPanel.repaint();
     }
 
+    /**
+     * Creates and formats a Card button
+     * @param card the card that the button will represent
+     * @return the button
+     */
     private JButton formatButton(Card card) {
         JButton button = new JButton("<html><center>" + card.toString().replace("_", " ") + "</center></html>");
         button.setOpaque(true);
@@ -180,9 +190,11 @@ public class UnoFrame extends JFrame implements UnoView {
         return button;
     }
 
-    /** Refreshes the parts of the view for which the controller has data. */
+    /**
+     * Refreshes the parts of the view for which the controller has data.
+     */
     public void showGameState(Player player, Card topCard, List<Player> players, String status) {
-        currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : player.getName()));
+        currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : (player.getTurn() + 1)));
         topCardLabel.setText(topCard == null ? "No discard card" : topCard.toString().replace("_", " "));
         if (topCard != null) topCardLabel.setForeground(topCard.getAWTColour().equals(Color.WHITE)
                 ? Color.BLACK : topCard.getAWTColour().darker());
@@ -231,7 +243,7 @@ public class UnoFrame extends JFrame implements UnoView {
         ArrayList<Card> hand = new ArrayList<>(player.getHand());
 
         // Update the current player label
-        currentPlayerLabel.setText("Current Player: " + player.getName());
+        currentPlayerLabel.setText("Current Player: " + (player.getTurn() + 1));
 
         // Update discard card
         Card topCard = table.getTopCard();
@@ -242,13 +254,54 @@ public class UnoFrame extends JFrame implements UnoView {
         StringBuilder scores = new StringBuilder();
 
         for (Player p : table.getPlayers()) {
-            scores.append("Player ").append(p.getName()).append(": ");
+            scores.append("Player ").append(p.getTurn() + 1).append(": ");
             scores.append(p.getPoints()).append(" points\n");
         }
 
         scoreboard.setText(scores.toString());
 
         updateCardDisplay(hand);
+
+        if (table.isGameOver()) {
+            setStatusMessage("Game Over!");
+        }
+        else if (table.isRoundOver()) {
+            setStatusMessage("Round Over!");
+        }
+        else {
+            setStatusMessage("Ready");
+        }
+
+        // Check whether the round or game has ended
+        if (table.isRoundOver() && !roundOverShown) {
+            roundOverShown = true;
+            Player winner = null;
+
+            for (Player p : table.getPlayers()) {
+                if (p.getHand().isEmpty()) {
+                    winner = p;
+                    break;
+                }
+            }
+
+            if (table.isGameOver()) {
+                JOptionPane.showMessageDialog(this,
+                        "Player " + (winner.getTurn() + 1) + " wins the game!"
+                                + "\nFinal Score: " + winner.getPoints() + " points",
+                        "Game Over",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+            else {
+                JOptionPane.showMessageDialog(this,
+                        "Player " + (winner.getTurn() + 1) + " wins the round!"
+                                + "\nClick Next Round to continue.",
+                        "Round Over",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+        else if (!table.isRoundOver()) {
+            roundOverShown = false;
+        }
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
