@@ -7,8 +7,10 @@ import java.util.ArrayList;
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
- * @author Benjamin Kealey 101339153, Jayden Lin 101342813, Justin Sy 101265596
- * @version October 31 2026
+ * @author Benjamin Kealey 101339153,
+ * @author Jayden Lin 101342813,
+ * @author Justin Sy 101265596
+ * @version November 16, 2026
  */
 
 public class Table{
@@ -27,6 +29,10 @@ public class Table{
 
     boolean called_uno;
 
+    /**
+     * Constructor
+     * @param playerCount the number of players to create around the table
+     */
     public Table(int playerCount){
         this.players = new ArrayList<>();
         this.playerCount = playerCount;
@@ -37,6 +43,9 @@ public class Table{
         init();
     }
 
+    /**
+     * Setup for the table that didn't make sense to place in the constructor
+     */
     public void init(){
         deck = new Deck();
         direction = 1;
@@ -66,12 +75,19 @@ public class Table{
         lastTurn = "";
     }
 
+    /**
+     * Moves the turn on to the next player's
+     */
     private void advanceTurn() {
         currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
 
         called_uno = false;
     }
 
+    /**
+     * Used when a player calls UNO
+     * @return a boolean, true if the method runs successfully, false otherwise
+     */
     public boolean callUno() {
         if (isRoundOver() || isGameOver()) {
             return false;
@@ -88,6 +104,9 @@ public class Table{
         return true;
     }
 
+    /**
+     * Called when a player draws a card on their turn instead of playing one
+     */
     public void drawForTurn() {
         if (isRoundOver() || isGameOver()) {
             return;
@@ -99,6 +118,13 @@ public class Table{
         notifyViews();
     }
 
+    /**
+     * Plays a card from the current player's hand
+     * @param cardIndex the index in the hand of the current player of the card to be played
+     * @param colour the colour of the card being played -> can we remove this??
+     * @param wildColour if the card being played is a wild card, this is the colour that the player wishes it to become
+     * @return a boolean, true if the method runs successfully, false otherwise
+     */
     public boolean playCard(int cardIndex, Card.Colour colour, Card.Colour wildColour) {
         if (isRoundOver() || isGameOver()) {
             return false;
@@ -161,6 +187,11 @@ public class Table{
         return true;
     }
 
+    /**
+     * Draws a given number of cards into the given player's hand
+     * @param player the player to whose hand we wish to add cards
+     * @param numCards the number of cards we want to add
+     */
     private void drawCards(Player player, int numCards) {
         for(int i = 0; i < numCards; i++) {
             Card drawnCard = deck.drawCard();
@@ -171,6 +202,9 @@ public class Table{
 
     }
 
+    /**
+     * Starts the next round of the game
+     */
     public void startNextRound() {
         if (!isRoundOver() || isGameOver()) {
             return;
@@ -182,6 +216,10 @@ public class Table{
 
     }
 
+    /**
+     * Manages the effects of the given card being played. It was too messy to place this in play()
+     * @param card the card whose effects we want to handle
+     */
     public void handleCard(Card card){
         switch (card.getType()){
             case SKIP:
@@ -251,6 +289,10 @@ public class Table{
         ask to play again?
     */
 
+    /**
+     * Checks if the round is over
+     * @return a boolean, true if the round is over, false otherwise
+     */
     public boolean isRoundOver(){
         for (Player player : players){
             if (player.getHand().isEmpty()){
@@ -260,6 +302,10 @@ public class Table{
         return false;
     }
 
+    /**
+     * Checks if the entire game is over
+     * @return a boolean, true if the game is over, false otherwise
+     */
     public boolean isGameOver(){
         for (Player player : players){
             if (player.getPoints() >= WINNING_SCORE){
@@ -269,10 +315,17 @@ public class Table{
         return false;
     }
 
+    /**
+     * Adds the given view
+     * @param view the view to be added
+     */
     public void addUnoView(UnoView view) {
         views.add(view);
     }
 
+    /**
+     * Calls status update handling on all views
+     */
     private void notifyViews() {
         for (UnoView view : views) {
             view.handleStatusUpdate(this);
@@ -283,6 +336,10 @@ public class Table{
         return deck.getDiscard().getLast().getColour();
     }
 
+    /**
+     * Counts the points to be given to the victorious player at the end of the round
+     * @param winner
+     */
     public void countPoints(Player winner){
         int points = 0;
         for (Player player : players){
@@ -314,16 +371,27 @@ public class Table{
         winner.addPoint(points);
     }
 
+    /**
+     * A getter for the current player
+     * @return a player: the current player
+     */
     public Player getCurrentPlayer(){
         return currentPlayer;
     }
 
+    /**
+     * Gets the top card of the deck
+     * @return a card: the top card of the deck
+     */
     public Card getTopCard() {
         return deck.getDiscard().getLast();
     }
 
+    /**
+     * Gets all the players in the game
+     * @return a list of all the players in the game
+     */
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
     }
-
 }

@@ -9,6 +9,7 @@ import java.util.List;
  * actions to a controller; it does not change the model directly.
  *
  * @author Noah Bruce 101352106
+ * @author Benjamin Kealey 101339153 (but mostly Noah, like really mostly him)
  * @version November 15 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
@@ -27,6 +28,9 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JTextArea scoreboard;
     private ActionListener controller;
 
+    /**
+     * Constructor
+     */
     public UnoFrame() {
         super("Uno Flip");
         this.cardsList = new ArrayList<>();
@@ -166,6 +170,11 @@ public class UnoFrame extends JFrame implements UnoView {
         cardsPanel.repaint();
     }
 
+    /**
+     * Creates and formats a Card button
+     * @param card the card that the button will represent
+     * @return the button
+     */
     private JButton formatButton(Card card) {
         JButton button = new JButton("<html><center>" + card.toString().replace("_", " ") + "</center></html>");
         button.setOpaque(true);
@@ -181,7 +190,9 @@ public class UnoFrame extends JFrame implements UnoView {
         return button;
     }
 
-    /** Refreshes the parts of the view for which the controller has data. */
+    /**
+     * Refreshes the parts of the view for which the controller has data.
+     */
     public void showGameState(Player player, Card topCard, List<Player> players, String status) {
         currentPlayerLabel.setText("Current Player: " + (player == null ? "-" : (player.getTurn() + 1)));
         topCardLabel.setText(topCard == null ? "No discard card" : topCard.toString().replace("_", " "));

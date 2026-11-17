@@ -3,17 +3,32 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * The controller for the Uno game
+ * @author Justin Sy 101265596
+ * @author Benjamin Kealey 101339153
+ * @version November 16, 2026
+ */
 public class UnoController implements ActionListener {
     Table table;
 
     // To give access to the GUI (including the colour dropdown)
     private UnoFrame view;
 
+    /**
+     * Constructor
+     * @param table the table/model
+     * @param view the view
+     */
     public UnoController(Table table, UnoFrame view){
         this.table = table;
         this.view = view;
     }
 
+    /**
+     * Called whenever a button is pressed
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();

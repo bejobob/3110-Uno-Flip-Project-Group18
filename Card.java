@@ -2,16 +2,19 @@ import java.awt.*;
 
 /**
  * Represents a playing card in the Uno game.
- * @author Benjamin Kealey 101339153
- * @version November 14, 2026
+ * @author Benjamin Kealey 101339153,
+ * @author Jayden Lin 101342813
+ * @version November 16, 2026
  */
 public class Card{
+
     /**
      * Represents the colour of the card.
      */
     public enum Colour{
         RED, GREEN, BLUE, YELLOW, WILD
     }
+
     /**
      * Represents the type of the card.
      */
@@ -79,6 +82,11 @@ public class Card{
         return colour == card.colour && type == card.type && number == card.number;
     }
 
+    /**
+     * Determines if this card can be played on another given card
+     * @param otherCard the card we want to play this card on
+     * @return a boolean, true if we can play, false otherwise
+     */
     public boolean isPlayableOn(Card otherCard){
         // Check to make sure there is a comparable playable card
         if (otherCard == null) {
