@@ -4,14 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
+    <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="Added message for invalid card, commented redundant test, finished README">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/UnoFrame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/CardTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/CardTest.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/CardTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/CardTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoView.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,6 +25,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -67,7 +70,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Quick-Fixes-For-Frame-And-Test",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
     "node.js.detected.package.jshint": "true",
@@ -153,7 +156,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794776705092</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Added message for invalid card, commented redundant test, finished README">
+      <option name="closed" value="true" />
+      <created>1794780076822</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1794780076822</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -172,6 +183,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="ignore" />
-    <option name="LAST_COMMIT_MESSAGE" value="ignore" />
+    <MESSAGE value="Added message for invalid card, commented redundant test, finished README" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added message for invalid card, commented redundant test, finished README" />
   </component>
 </project>
