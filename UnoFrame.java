@@ -262,6 +262,16 @@ public class UnoFrame extends JFrame implements UnoView {
 
         updateCardDisplay(hand);
 
+        if (table.isGameOver()) {
+            setStatusMessage("Game Over!");
+        }
+        else if (table.isRoundOver()) {
+            setStatusMessage("Round Over!");
+        }
+        else {
+            setStatusMessage("Ready");
+        }
+
         // Check whether the round or game has ended
         if (table.isRoundOver() && !roundOverShown) {
             roundOverShown = true;
