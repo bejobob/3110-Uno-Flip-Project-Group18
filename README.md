@@ -139,7 +139,7 @@ There are no known issues at the moment or failing tests
 
 ## Deliverables
 
-The Milestone 2 submission includes:
+The Milestone 2 submission includes:~~~~
 
 - Java files for the game logic, GUI, controller, and supporting interfaces
 - JUnit test files
