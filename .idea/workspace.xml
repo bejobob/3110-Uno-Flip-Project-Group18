@@ -11,37 +11,6 @@
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3110-Uno-Flip-Project.iml" beforeDir="false" afterPath="$PROJECT_DIR$/3110-Uno-Flip-Project.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Card.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Deck.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Milestone2UML.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Player.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Sequence Diagram - Call UNO.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Sequence Diagram - Draw Card.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SequenceDiagram EndOfRound.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/SequenceDiagram StartGame.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Table.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UML.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UML.violet" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoFrame.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnoView.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/manifest.mf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Colour.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Colour.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Type.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Type.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Deck.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Deck.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Player.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Player.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/manifest.mf" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/manifest.mf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/output/stuff.puml" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
