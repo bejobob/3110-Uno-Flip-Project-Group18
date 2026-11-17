@@ -132,7 +132,6 @@ A brief lists of their contributions are as follows:
 - Noah: UnoFrame file, README file, GuiTest file (For personal testing, not submission)
 - Benjamin: Created Frame, Controller, and View files. Worked on many features. Managed most of the bugs that came from putting all the work from different group members together. Also made sure the JavaDoc was in order.
 - Justin: Improved GUI, implemented button actions, integrated MVC, added some popups
-- Benjamin: Created Frame, Controller, and View files. Worked on many features. Managed most of the bugs that came from putting all the work from different group members together.
 - Jayden:
 
 ## Known Issues and Failing Tests
