@@ -2,29 +2,14 @@ import java.awt.*;
 
 /**
  * Represents a playing card in the Uno game.
- * @author Benjamin Kealey 101339153,
- * @author Jayden Lin 101342813
- * @version November 16, 2026
+ * @author Benjamin Kealey 101339153
+ * @version November 14, 2026
  */
 public class Card{
-
-    /**
-     * Represents the colour of the card.
-     */
-    public enum Colour{
-        RED, GREEN, BLUE, YELLOW, WILD
-    }
-
-    /**
-     * Represents the type of the card.
-     */
-    public enum Type{
-        SKIP, REVERSE, DRAW_ONE, WILD, WILD_DRAW_TWO, NUMBER
-    }
-
-    private Colour colour;
-    private Type type;
-    private int number;
+    
+    private Face normalFace;
+    private Face flipFace;
+    private Face currentFace;
 
     /**
      * Constructor for a Card object.
@@ -32,28 +17,39 @@ public class Card{
      * @param type the card type
      * @param number the number on the card. this is only used if the card type is a NUMBER
      */
-    public Card(Colour colour, Type type, int number){
-        this.colour = colour;
-        this.type = type;
-        if (type == Type.NUMBER){
-            this.number = number;
-        } else {
-            this.number = -1; // if the card doesn't have a number, we just set it to -1
-        }
+    public Card(Face normalFace, Face flipFace){
+        this.normalFace = normalFace;
+        this.flipFace = flipFace;
+        this.currentFace = normalFace;
     }
 
     /**
      * Getters for the card's properties
      */
-    public Colour getColour(){
-        return colour;
+    public Face.Colour getColour(){
+        return currentFace.getColour();
     }
-    public Type getType(){
-        return type;
+    public Face.Type getType(){
+        return currentFace.getType();
     }
     public int getNumber(){
-        return number;
+        return currentFace.getNumber();
     }
+
+    public Face getNormalFace(){
+        return this.normalFace;
+    }
+    public Face getFlipFace(){
+        return this.flipFace;
+    }
+    public void flipCard(){
+        if (currentFace == normalFace){
+            currentFace = flipFace;
+        } else {
+            currentFace = normalFace;
+        }
+    }
+
 
     /**    (non-Javadoc)
      * 
@@ -61,14 +57,7 @@ public class Card{
      */
     @Override
     public String toString(){
-        if (type == Type.NUMBER){
-            return colour + " " + number;
-        } else {
-            if(colour == Colour.WILD){
-                return type.toString();
-            }
-            return colour + " " + type;
-        }
+        return currentFace.toString();
     }
 
     /**    (non-Javadoc)
@@ -79,26 +68,20 @@ public class Card{
     public boolean equals(Object obj){
         if (this == obj) return true;
         if (obj == null || !(obj instanceof Card card)) return false;
-        return colour == card.colour && type == card.type && number == card.number;
+        return normalFace.equals(card.normalFace) && flipFace.equals(card.flipFace);
     }
 
-    /**
-     * Determines if this card can be played on another given card
-     * @param otherCard the card we want to play this card on
-     * @return a boolean, true if we can play, false otherwise
-     */
     public boolean isPlayableOn(Card otherCard){
         // Check to make sure there is a comparable playable card
         if (otherCard == null) {
             return false;
         }
 
-        if (this.type == Type.NUMBER){
-            System.out.println(otherCard.colour + " "+(this.colour == otherCard.colour || this.number == otherCard.number));
-            return this.colour == otherCard.colour || this.number == otherCard.number;
+        if (this.currentFace.getType() == Face.Type.NUMBER){
+            System.out.println(otherCard.currentFace.getColour() + " "+(this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getNumber() == otherCard.currentFace.getNumber()));
+            return this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getNumber() == otherCard.currentFace.getNumber();
         } else {
-            System.out.println("hh");
-            return this.colour == otherCard.colour || this.type == otherCard.type || this.colour == Colour.WILD;
+            return this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getType() == otherCard.currentFace.getType() || this.currentFace.getColour() == Face.Colour.WILD;
         }
     }
 
@@ -106,18 +89,30 @@ public class Card{
      * Sets the colour of the card. This is really only used when a player plays a wild card and needs to choose which colour it represents.
      * @param colour is the preferred card colour
      */
-    public void setColour(Colour colour){
-        this.colour = colour;
+    public void setColour(Face.Colour colour){
+        this.normalFace.setColour(colour);
+        this.flipFace.setColour(colour);
     }
 
     public Color getAWTColour(){
-        return switch (this.colour) {
+        if (currentFace == normalFace){
+            return switch (this.normalFace.getColour()) {
             case RED -> Color.RED;
             case BLUE -> Color.BLUE;
             case GREEN -> Color.GREEN;
             case YELLOW -> Color.YELLOW;
-            case WILD -> Color.WHITE;
+            default -> Color.WHITE;
+        };
+        } else {
+            return switch (this.flipFace.getColour()) {
+            case PINK -> Color.PINK;
+            case ORANGE -> Color.ORANGE;
+            case TEAL -> Color.CYAN;
+            case PURPLE -> Color.MAGENTA;
             default -> Color.BLACK;
         };
+        }
+        
+            
     }
 }

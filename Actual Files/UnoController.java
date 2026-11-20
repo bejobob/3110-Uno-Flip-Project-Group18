@@ -69,11 +69,12 @@ public class UnoController implements ActionListener {
                 int index = Integer.parseInt(a[1]);
 
                 Card selectedCard = table.getCurrentPlayer().getHand().get(index);
-                Card.Colour chosenColour = selectedCard.getColour();
+                Face.Colour chosenColour = selectedCard.getColour();
 
                 // Check to see if played card is a WILD card
-                if (selectedCard.getType() == Card.Type.WILD ||
-                    selectedCard.getType() == Card.Type.WILD_DRAW_TWO) {
+                if (selectedCard.getType() == Face.Type.WILD ||
+                    selectedCard.getType() == Face.Type.WILD_DRAW_TWO ||
+                    selectedCard.getType() == Face.Type.DRAW_COLOUR) {
                     chosenColour = view.chooseWildColour();
 
                     if (chosenColour == null) {

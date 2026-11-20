@@ -110,7 +110,7 @@ public class UnoFrame extends JFrame implements UnoView {
 
         // Display player's initial hand
         handleStatusUpdate(model);
-        if (model.getTopCard().getType() == Card.Type.WILD || model.getTopCard().getType() == Card.Type.WILD_DRAW_TWO){
+        if (model.getTopCard().getType() == Face.Type.WILD || model.getTopCard().getType() == Face.Type.WILD_DRAW_TWO){
             model.getTopCard().setColour(chooseWildColour());
         }
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -151,8 +151,6 @@ public class UnoFrame extends JFrame implements UnoView {
                 button.addActionListener(e -> {
                     Card topCard = model.getTopCard();
                     if (topCard != null && !selectedCard.isPlayableOn(topCard)) {
-                        //statusLabel.setForeground(Color.RED);
-                        //setStatusMessage("Invalid move! Choose a card matching the colour, number, or type.");
                         JOptionPane.showMessageDialog(this,
                                 "You cannot play " + selectedCard + " on " + topCard + ".",
                                 "Invalid Card", JOptionPane.WARNING_MESSAGE);
@@ -180,8 +178,7 @@ public class UnoFrame extends JFrame implements UnoView {
         button.setOpaque(true);
         button.setContentAreaFilled(true);
         button.setBackground(card.getAWTColour());
-        button.setForeground(card.getColour() == Card.Colour.BLUE || card.getColour() == Card.Colour.RED
-                ? Color.WHITE : Color.BLACK);
+        button.setForeground(card.getColour() == Face.Colour.BLUE || card.getColour() == Face.Colour.RED || (card.getColour() == Face.Colour.WILD && model.getFlipValue()) ? Color.WHITE : Color.BLACK);
         button.setFont(button.getFont().deriveFont(Font.BOLD, 16f));
         button.setPreferredSize(cardDimension);
         button.setMinimumSize(cardDimension);
@@ -217,8 +214,13 @@ public class UnoFrame extends JFrame implements UnoView {
      * The controller must apply the returned colour to the model.
      * @return chosen colour, or null if selection was cancelled
      */
-    public Card.Colour chooseWildColour() {
-        String[] choices = {"RED", "GREEN", "BLUE", "YELLOW"};
+    public Face.Colour chooseWildColour() {
+        String[] choices;
+        if (model.getFlipValue()){
+            choices = new String[]{"PINK", "TEAL", "ORANGE", "PURPLE"};
+        } else {
+            choices = new String[]{"RED", "GREEN", "BLUE", "YELLOW"};
+        }
         Object choice = JOptionPane.showInputDialog(
                 this,
                 "Choose a colour for the WILD CARD:",
@@ -227,7 +229,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 null,
                 choices,
                 choices[0]);
-        return choice == null ? null : Card.Colour.valueOf(choice.toString());
+        return choice == null ? null : Face.Colour.valueOf(choice.toString());
     }
 
     /**

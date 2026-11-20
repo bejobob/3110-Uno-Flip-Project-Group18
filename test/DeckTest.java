@@ -1,4 +1,8 @@
 import org.junit.Test;
+
+import stuff.Card;
+import stuff.Deck;
+
 import static org.junit.Assert.*;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +48,7 @@ public class DeckTest {
 
         for (int i = 0; i < 108; i++) {
             Card card = deck.drawCard();
-            String key = card.getColour() + ":" + card.getType() + ":" + card.getNumber();
+            String key = card.getNormalColour() + ":" + card.getNormalType() + ":" + card.getNumber();
             counts.put(key, counts.containsKey(key) ? counts.get(key) + 1 : 1);
         }
 

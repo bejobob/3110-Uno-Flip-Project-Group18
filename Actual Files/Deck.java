@@ -19,30 +19,30 @@ public class Deck{
         cardsInDeck = new ArrayList<>();
         discardedCards = new ArrayList<>();
 
-        for (Card.Colour colour : Card.Colour.values()){
+        for (Face.Colour colour : new Face.Colour[]{Face.Colour.RED, Face.Colour.YELLOW, Face.Colour.GREEN, Face.Colour.BLUE, Face.Colour.WILD}) {
 
             // if colour is WILD then generate wild cards instead
-            if(colour == Card.Colour.WILD) {
+            if(colour == Face.Colour.WILD) {
                 for (int i = 0; i < 4; i++){
-                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD, -1)); // adds four wild cards to the deck
-                    cardsInDeck.add(new Card(Card.Colour.WILD, Card.Type.WILD_DRAW_TWO, -1)); // adds for wild_draw_four cards to the deck
-
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.WILD, -1), new Face(colour, Face.Type.WILD, -1))); // adds four wild cards to the deck
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.WILD_DRAW_TWO, -1), new Face(colour, Face.Type.DRAW_COLOUR, -1))); // adds four wild_draw_four cards to the deck
                 }
             }
             else {
-                cardsInDeck.add(new Card(colour, Card.Type.NUMBER, 0)); // adds one 0 of each colour to the deck
+                cardsInDeck.add(new Card(new Face(colour, Face.Type.NUMBER, 0), new Face(Face.getOtherColour(colour), Face.Type.NUMBER, 0))); // adds one 0 of each colour to the deck
                 for (int i = 1; i <= 9; i++){
-                    cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i));
-                    cardsInDeck.add(new Card(colour, Card.Type.NUMBER, i)); // adds two of each number from 1 to 9 of each colour to the deck
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.NUMBER, i), new Face(Face.getOtherColour(colour), Face.Type.NUMBER, i)));
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.NUMBER, i), new Face(Face.getOtherColour(colour), Face.Type.NUMBER, i))); // adds two of each number from 1 to 9 of each colour to the deck
                 }
                 for (int i = 0; i < 2; i++){
-                    cardsInDeck.add(new Card(colour, Card.Type.SKIP, -1));
-                    cardsInDeck.add(new Card(colour, Card.Type.REVERSE, -1));
-                    cardsInDeck.add(new Card(colour, Card.Type.DRAW_ONE, -1)); // adds two action cards of each type and colour to the deck
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.SKIP, -1), new Face(Face.getOtherColour(colour), Face.Type.SKIP_ALL, -1)));
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.DRAW_ONE, -1), new Face(Face.getOtherColour(colour), Face.Type.DRAW_FIVE, -1)));
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.REVERSE, -1), new Face(Face.getOtherColour(colour), Face.Type.REVERSE, -1))); // adds two action cards of each type and colour to the deck
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.REVERSE, -1), new Face(Face.getOtherColour(colour), Face.Type.REVERSE, -1))); // adds two action cards of each type and colour to the deck
+                    cardsInDeck.add(new Card(new Face(colour, Face.Type.FLIP, -1), new Face(Face.getOtherColour(colour), Face.Type.FLIP, -1))); // adds two action cards of each type and colour to the deck
                 }
             }
         }
-
         shuffle();
     }
 
@@ -86,9 +86,9 @@ public class Deck{
 
         // Reset wild cards to their original colour
         for (Card card : discardedCards) {
-            if (card.getType() == Card.Type.WILD ||
-                    card.getType() == Card.Type.WILD_DRAW_TWO) {
-                card.setColour(Card.Colour.WILD);
+            if (card.getNormalFace().getType() == Face.Type.WILD ||
+                    card.getNormalFace().getType() == Face.Type.WILD_DRAW_TWO) {
+                card.setColour(Face.Colour.WILD);
             }
         }
 
@@ -118,6 +118,15 @@ public class Deck{
         Collections.shuffle(cardsInDeck);
     }
 
+    public void flipDeck(){
+        for (Card card : cardsInDeck) {
+            card.flipCard();
+        }
+        for (Card card : discardedCards) {
+            card.flipCard();
+        }
+    }
+
     /**
      * Gets the discard pile
      * @return a List of cards: the discard pile
@@ -131,7 +140,7 @@ public class Deck{
      * be drawn next.
      * @param type The type of card you want to draw
      */
-    public void forceTopCard(Card.Type type) {
+    public void forceTopCard(Face.Type type) {
         for (int i = 0; i < cardsInDeck.size(); i++) {
             if (cardsInDeck.get(i).getType() == type) {
                 Card card = cardsInDeck.remove(i);

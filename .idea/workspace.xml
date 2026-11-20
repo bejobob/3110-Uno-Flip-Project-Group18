@@ -11,6 +11,16 @@
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Actual Files/Card.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Card.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Actual Files/Deck.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Deck.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Actual Files/Table.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Table.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Actual Files/UnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/UnoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Actual Files/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/UnoFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/CardTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/CardTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/DeckTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DeckTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/GuiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/GuiTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/PlayerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/PlayerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/TableTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/TableTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,7 +77,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "FlipCards",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
     "node.js.detected.package.jshint": "true",
@@ -80,6 +90,11 @@
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\benja\Downloads\3110\3110-Uno-Flip-Project" />
+    </key>
+  </component>
   <component name="RunManager" selected="Application.UnoFrame">
     <configuration name="GuiTest" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="GuiTest" />
