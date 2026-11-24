@@ -1,18 +1,34 @@
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * The controller for the Uno game
+ * @author Justin Sy 101265596
+ * @author Benjamin Kealey 101339153
+ * @version November 16, 2026
+ */
 public class UnoController implements ActionListener {
     Table table;
 
     // To give access to the GUI (including the colour dropdown)
     private UnoFrame view;
 
+    /**
+     * Constructor
+     * @param table the table/model
+     * @param view the view
+     */
     public UnoController(Table table, UnoFrame view){
         this.table = table;
         this.view = view;
     }
 
+    /**
+     * Called whenever a button is pressed
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
@@ -27,19 +43,24 @@ public class UnoController implements ActionListener {
                     System.out.println("UNO!");
                 }
                 else {
-                    System.out.println("Cannot call UNO right now!");
+                    JOptionPane.showMessageDialog(view, "You can only call UNO when you have 2 cards remaining!",
+                            "Invalid action",
+                            JOptionPane.WARNING_MESSAGE);
                 }
                 break;
             case "NEXT":
                 if (table.isGameOver()) {
-                    System.out.println("Game Over!");
+                    JOptionPane.showMessageDialog(view, "Game Over!", "Game Over",
+                            JOptionPane.INFORMATION_MESSAGE);
                 }
                 else if (table.isRoundOver()) {
                     table.startNextRound();
                     System.out.println("Starting next round...");
                 }
                 else {
-                    System.out.println("Round still in progress...");
+                    JOptionPane.showMessageDialog(view, "Round still in progress...",
+                            "Invalid Action",
+                            JOptionPane.WARNING_MESSAGE);
                 }
                 break;
             case "PLAY":
@@ -48,11 +69,12 @@ public class UnoController implements ActionListener {
                 int index = Integer.parseInt(a[1]);
 
                 Card selectedCard = table.getCurrentPlayer().getHand().get(index);
-                Card.Colour chosenColour = selectedCard.getColour();
+                Face.Colour chosenColour = selectedCard.getColour();
 
                 // Check to see if played card is a WILD card
-                if (selectedCard.getType() == Card.Type.WILD ||
-                    selectedCard.getType() == Card.Type.WILD_DRAW_TWO) {
+                if (selectedCard.getType() == Face.Type.WILD ||
+                    selectedCard.getType() == Face.Type.WILD_DRAW_TWO ||
+                    selectedCard.getType() == Face.Type.DRAW_COLOUR) {
                     chosenColour = view.chooseWildColour();
 
                     if (chosenColour == null) {

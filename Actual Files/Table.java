@@ -7,8 +7,10 @@ import java.util.ArrayList;
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
- * @author Benjamin Kealey 101339153, Jayden Lin 101342813, Justin Sy 101265596
- * @version October 31 2026
+ * @author Benjamin Kealey 101339153,
+ * @author Jayden Lin 101342813,
+ * @author Justin Sy 101265596
+ * @version November 16, 2026
  */
 
 public class Table{
@@ -19,7 +21,7 @@ public class Table{
     private int playerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
-
+    private boolean flipped = false;
     String lastTurn;
 
     final int INITIAL_CARDS = 7;
@@ -27,6 +29,10 @@ public class Table{
 
     boolean called_uno;
 
+    /**
+     * Constructor
+     * @param playerCount the number of players to create around the table
+     */
     public Table(int playerCount){
         this.players = new ArrayList<>();
         this.playerCount = playerCount;
@@ -37,6 +43,9 @@ public class Table{
         init();
     }
 
+    /**
+     * Setup for the table that didn't make sense to place in the constructor
+     */
     public void init(){
         deck = new Deck();
         direction = 1;
@@ -52,26 +61,33 @@ public class Table{
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.getFirst(); // the first player is the starting player
 
-        if (deck.getDiscard().getLast().getType() == Card.Type.DRAW_ONE || deck.getDiscard().getLast().getType() == Card.Type.REVERSE || deck.getDiscard().getLast().getType() == Card.Type.SKIP){
+        if (deck.getDiscard().getLast().getType() == Face.Type.DRAW_ONE || deck.getDiscard().getLast().getType() == Face.Type.REVERSE || deck.getDiscard().getLast().getType() == Face.Type.SKIP || deck.getDiscard().getLast().getType() == Face.Type.FLIP) {
             handleCard(deck.getDiscard().getLast()); // the rules state that if the first card to be turned over is an action card, it still takes effect
         }
 
         // for if wild_draw_four comes first
-        while(deck.getDiscard().getLast().getType() == Card.Type.WILD_DRAW_TWO) {
+        while(deck.getDiscard().getLast().getType() == Face.Type.WILD_DRAW_TWO) {
             deck.discardCard(deck.drawCard());
-            if (deck.getDiscard().getLast().getType() != Card.Type.WILD_DRAW_TWO){
+            if (deck.getDiscard().getLast().getType() != Face.Type.WILD_DRAW_TWO){
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
         lastTurn = "";
     }
 
+    /**
+     * Moves the turn on to the next player's
+     */
     private void advanceTurn() {
         currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
 
         called_uno = false;
     }
 
+    /**
+     * Used when a player calls UNO
+     * @return a boolean, true if the method runs successfully, false otherwise
+     */
     public boolean callUno() {
         if (isRoundOver() || isGameOver()) {
             return false;
@@ -88,6 +104,9 @@ public class Table{
         return true;
     }
 
+    /**
+     * Called when a player draws a card on their turn instead of playing one
+     */
     public void drawForTurn() {
         if (isRoundOver() || isGameOver()) {
             return;
@@ -99,7 +118,14 @@ public class Table{
         notifyViews();
     }
 
-    public boolean playCard(int cardIndex, Card.Colour colour, Card.Colour wildColour) {
+    /**
+     * Plays a card from the current player's hand
+     * @param cardIndex the index in the hand of the current player of the card to be played
+     * @param colour the colour of the card being played -> can we remove this??
+     * @param wildColour if the card being played is a wild card, this is the colour that the player wishes it to become
+     * @return a boolean, true if the method runs successfully, false otherwise
+     */
+    public boolean playCard(int cardIndex, Face.Colour colour, Face.Colour wildColour) {
         if (isRoundOver() || isGameOver()) {
             return false;
         }
@@ -117,13 +143,17 @@ public class Table{
         }
 
         // Wild Cards shouldn't be wild coloured.
-        if (playedCard.getType() == Card.Type.WILD || playedCard.getType() == Card.Type.WILD_DRAW_TWO) {
+        if (playedCard.getType() == Face.Type.WILD || playedCard.getType() == Face.Type.WILD_DRAW_TWO || playedCard.getType() == Face.Type.DRAW_COLOUR) {
 
             switch(wildColour) {
                 case RED:
                 case BLUE:
                 case GREEN:
                 case YELLOW:
+                case PINK:
+                case TEAL:
+                case ORANGE:
+                case PURPLE:
                     playedCard.setColour(wildColour);
                     break;
                 default:
@@ -161,16 +191,25 @@ public class Table{
         return true;
     }
 
-    private void drawCards(Player player, int numCards) {
+    /**
+     * Draws a given number of cards into the given player's hand
+     * @param player the player to whose hand we wish to add cards
+     * @param numCards the number of cards we want to add
+     */
+    private Face.Colour drawCards(Player player, int numCards) {
+        Card drawnCard = null;
         for(int i = 0; i < numCards; i++) {
-            Card drawnCard = deck.drawCard();
+            drawnCard = deck.drawCard();
             player.addCardToHand(drawnCard);
         }
 
         lastTurn = "LAST TURN: " + player.getName().toUpperCase() + " DREW A CARD.\n";
-
+        return drawnCard.getColour();
     }
 
+    /**
+     * Starts the next round of the game
+     */
     public void startNextRound() {
         if (!isRoundOver() || isGameOver()) {
             return;
@@ -182,36 +221,51 @@ public class Table{
         notifyViews();
     }
 
-    public void handleCard(Card card){
+    /**
+     * Manages the effects of the given card being played. It was too messy to place this in play()
+     * @param card the card whose effects we want to handle
+     */
+    public void handleCard(Card card) {
         switch (card.getType()){
             case SKIP:
                 currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + 2 * direction, playerCount));
                 break;
+
             case REVERSE:
                 direction *= -1;
                 // If there are only 2 players, Reverse acts as a skip
                 if (playerCount == 2) {
                     break;
                 }
-
                 currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                 break;
+            case FLIP:
+                flipped = !flipped;
+                deck.flipDeck();
+                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
+                for (Player player : players) {
+                    for (Card c : player.getHand()) {
+                        c.flipCard();
+                    }
+                }
+                break;
+
             case DRAW_ONE: {
                 int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
 
                 Player nextPlayer = players.get(nextPlayerIndex);
-
                 // Draw one card
                 drawCards(nextPlayer, 1);
-
                 // Skip the next players turn and gives turn to player who is allowed
                 int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
                 currentPlayer = players.get(followingPlayerIndex);
                 break;
             }
+
             case WILD:
                 currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                 break;
+
             case WILD_DRAW_TWO: {
                 int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
 
@@ -222,11 +276,37 @@ public class Table{
                 int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
 
                 currentPlayer = players.get(followingPlayerIndex);
-
-                break;}
+                break;
+            }
             case NUMBER:
                 currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
                 break;
+
+            case DRAW_FIVE: {
+                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+
+                Player nextPlayer = players.get(nextPlayerIndex);
+
+                drawCards(nextPlayer, 5);
+
+                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
+
+                currentPlayer = players.get(followingPlayerIndex);
+                break;
+            }
+            case SKIP_ALL:
+                // we don't need to do anything. By not changing the player index, the current player just gets to go again
+                break;
+            case DRAW_COLOUR: {
+                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+                Face.Colour drawnColour = drawCards(players.get(nextPlayerIndex), 1);
+                while (drawnColour != card.getColour()) {
+                    drawnColour = drawCards(players.get(nextPlayerIndex), 1);
+                }
+                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
+                currentPlayer = players.get(followingPlayerIndex);
+                break;
+            }
             default:
                 throw new IllegalStateException("Unexpected value: " + card.getType());
         }
@@ -251,6 +331,10 @@ public class Table{
         ask to play again?
     */
 
+    /**
+     * Checks if the round is over
+     * @return a boolean, true if the round is over, false otherwise
+     */
     public boolean isRoundOver(){
         for (Player player : players){
             if (player.getHand().isEmpty()){
@@ -260,6 +344,10 @@ public class Table{
         return false;
     }
 
+    /**
+     * Checks if the entire game is over
+     * @return a boolean, true if the game is over, false otherwise
+     */
     public boolean isGameOver(){
         for (Player player : players){
             if (player.getPoints() >= WINNING_SCORE){
@@ -269,20 +357,35 @@ public class Table{
         return false;
     }
 
+    /**
+     * Adds the given view
+     * @param view the view to be added
+     */
     public void addUnoView(UnoView view) {
         views.add(view);
     }
 
+    /**
+     * Calls status update handling on all views
+     */
     private void notifyViews() {
         for (UnoView view : views) {
-            view.handleStatusUpdate(this, -1);
+            view.handleStatusUpdate(this);
         }
     }
 
-    public Card.Colour getActiveColour() {
+    public Face.Colour getActiveColour() {
         return deck.getDiscard().getLast().getColour();
     }
 
+    public boolean getFlipValue() {
+        return flipped;
+    }
+
+    /**
+     * Counts the points to be given to the victorious player at the end of the round
+     * @param winner
+     */
     public void countPoints(Player winner){
         int points = 0;
         for (Player player : players){
@@ -307,6 +410,20 @@ public class Table{
                         case WILD_DRAW_TWO:
                             points += 50;
                             break;
+                        case DRAW_FIVE:
+                            points += 20;
+                            break;
+                        case SKIP_ALL:
+                            points += 30;
+                            break;
+                        case DRAW_COLOUR:
+                            points += 60;
+                            break;
+                        case FLIP:
+                            points += 20;
+                            break;
+                        default:
+                            throw new IllegalStateException("Unexpected value: " + card.getType());
                     }
                 }
             }
@@ -314,16 +431,27 @@ public class Table{
         winner.addPoint(points);
     }
 
+    /**
+     * A getter for the current player
+     * @return a player: the current player
+     */
     public Player getCurrentPlayer(){
         return currentPlayer;
     }
 
+    /**
+     * Gets the top card of the deck
+     * @return a card: the top card of the deck
+     */
     public Card getTopCard() {
         return deck.getDiscard().getLast();
     }
 
+    /**
+     * Gets all the players in the game
+     * @return a list of all the players in the game
+     */
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
     }
-
 }

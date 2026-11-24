@@ -1,171 +1,149 @@
-UNO Card Game - SYSC 3110
+# UNO Card Game - SYSC 3110
 
-############ Project summary: ############
+
+
+## Project Summary
 
 This project is a Java implementation of the classic version of the card game UNO.
-
-The game allows multiple players to play UNO at the same time, using a standard deck. Players take turns matching cards by colour, or number/symbol while using special action cards to affect gameplay.
-The objective of the game is to be the first player to get rid of all of their cards, with an added rule of declaring UNO once a player has only 1 card left.
-
-The project focuses on object-oriented programming principles, including classes, object interaction, encapsulation, and modular design. 
-It also uses JUnit tests to verify the functionality of the individual components, making trouble shooting and modulation much easier.
+The game allows multiple players to play UNO at the same time, using a standard deck. Players take turns matching cards by colour, or number/symbol while using special action cards to affect gameplay. The objective of the game is to be the first player to get rid of all of their cards, with an added rule of declaring UNO once a player has only 1 card left.
+The project focuses on object-oriented programming principles, including classes, object interaction, encapsulation, and modular design. It also uses JUnit tests to verify the functionality of the individual components, making troubleshooting and modification much easier.
+For Milestone 2, we are changing the game from console-based input to a graphical interface using Java Swing and a `JFrame`. We are also using the Model-View-Controller (MVC) pattern and Java Event Model so players can use the mouse to play the game.
 
 
-############ Game Features: ############
 
-The current (Milestone 1) implementation includes:
-  -Player creation and hand management
-  -A standard UNO deck containing 108 cards (Including duplicates)
-  -Card colours: Red, Green, Yellow, Blue
-  -Number cards from 0 to 9
-  -Special action cards:
-    -Skip: Skips next player's turn  
-    -Reverse: Reverses rotation of players turns
-    -Draw Two: Forces the next player to draw two cards and skips turn
-    -Wild: Allows the player to set the next cards colour, from any previous colour
-    -Wild Draw Four: Allows the player to choose the next cards colour and forces the next player to draw four cards, skipping their turn
-  -Card matching: by colour, number, or type
-  -Drawing cards when a player cannot or chooses not to play
-  -Discard pile management and deck reshuffling
-  -Detection of when a player has emptied their hand
+## Game Features
+
+The original Milestone 1 implementation includes:
+
+- Player creation and hand management
+- A standard UNO deck containing 108 cards (including duplicates)
+- Card colours: Red, Green, Yellow, Blue
+- Number cards from 0 to 9
+- Special action cards:
+  - Skip: Skips the next player's turn
+  - Reverse: Reverses rotation of players' turns
+  - Draw Two: Forces the next player to draw two cards and skips their turn
+  - Wild: Allows the player to set the next card's colour, regardless of the previous colour
+  - Wild Draw Four: Allows the player to choose the next card's colour and forces the next player to draw four cards, skipping their turn
+- Card matching by colour, number, or type
+- Drawing cards when a player cannot or chooses not to play
+- Discard pile management and deck reshuffling
+- Detection of when a player has emptied their hand
+
+For Milestone 2, the interface adds:
+
+- A `JFrame` displaying the current player's hand and the top card of the discard pile
+- Buttons to play a card, draw a card, call UNO, and move to the next player
+- A popup to select a colour when playing a Wild card
+- Visual feedback when a player tries to play an invalid card
+- A display for the current player, game status, and scores
 
 
-############ How to play: ############
 
-The objective of the game is to get rid of every card in your hand, first.
+## How to Play
 
-Starting the game:
-  1. Start program
-  2. Enter player names
-  3. Cards are dealt
-  4. Starting card is placed
-  5. Turn begins!
+The objective of the game is to get rid of every card in your hand first.
 
-Taking a turn:
-Each turn, you are shown the top card of the discard pile, and your hand, there are 2 actions available:
-  1. Enter "uno" if you will have 1 card left after playing.
-  2. Play a card (By entering its index)
-  3. Draw a card (By entering "0")
+### Starting the Game
 
-Only valid cards can be played, and to be valid a card must match the top card's colour or number/symbol. Unless you're playing a Wild card, which can be played on any card.
+1. Start the program.
+2. Select the number of players and enter player names, where prompted.
+3. Cards are dealt.
+4. A starting card is placed on the discard pile.
+5. The first turn begins!
 
+### Taking a Turn
+
+Each turn, you are shown the top card of the discard pile and your hand. You can:
+
+1. Call UNO if you will have 1 card left after playing.
+2. Play a card by clicking on it.
+3. Draw a card using the Draw Card button.
+4. Use Next Player to continue after your turn.
+
+Only valid cards can be played. A card must match the top card's colour or number/symbol, unless you're playing a Wild card. When a Wild card is played, you can choose a colour from the popup.
 The game is over once a player has completed the objective!
 
 
-############ Project Structure/Design Decisions: ############
 
-The project uses Java objects, enums, and collection data structures to represent and manage the different components of UNO. 
-The choices were made to make card management flexible, simplify common game operations, and keep the implementation modular.
+## Project Structure / Design Decisions
 
-------Card Class------
+The project uses Java objects, enums, and collection data structures to represent and manage the different components of UNO. The choices were made to make card management flexible, simplify common game operations, and keep the implementation modular.
 
-The Card class represents an individual UNO card. Each card stores its colour, type, and numerical value where applicable.
-The class uses Java enums to represent card colours and types. Enums restrict these properties to a predefined set of valid values, rather than relying on strings or arbitrary numbers. 
-For example, a card's colour must be one of Red, Green, Blue, Yellow, or Wild.
+### Card Class
 
-Relevant operations include:
-  -Getters: Retrieve the card's colour, type, and number.
-  -setColour(): Changes the colour of a Wild card after a player selects a colour.
-  -toString(): Returns a readable representation of the card for display.
-  -equals(): Compares two cards based on their attributes rather than whether they are the exact same object.
-  -isPlayableOn(): Determines whether a card can legally be played on top of another card by comparing their colours, numbers, or types.
+The `Card` class represents an individual UNO card. Each card stores its colour, type, and numerical value where applicable. It uses Java enums to represent card colours and types, which restricts these properties to predefined valid values rather than arbitrary strings or numbers.
+Relevant operations include `getColour()`, `getType()`, `getNumber()`, `setColour()`, `toString()`, `equals()`, and `isPlayableOn()`. Using a separate object for every card keeps card-related logic inside the `Card` class instead of spreading it throughout the game.
 
-Using a separate object for every card allows each card to maintain its own attributes and behaviour. It also keeps card-related logic inside the Card class instead of spreading it throughout the game.
+### Deck Class
 
-------Deck Class------
+The `Deck` class uses two `List<Card>` collections: `cardsInDeck` for cards available to draw, and `discardedCards` for cards that have already been played.
+Lists were chosen because the number of cards changes throughout the game. Relevant operations include adding and removing cards, `drawCard()`, `discardCard()`, `shuffle()`, `reshuffleDeck()`, and `getSize()`. When the draw deck becomes empty, the other discarded cards can be shuffled back into the deck while keeping the top discard card in place.
 
-The Deck class uses two List<Card> collections to manage cards:
-cardsInDeck: Stores all cards currently available to be drawn.
-discardedCards: Stores cards that have already been played.
-A list was chosen because the number of cards in each collection changes throughout the game. Cards are frequently added, removed, shuffled, and transferred between collections. 
-A fixed-size array would require additional management whenever the number of cards changed.
+### Player Class
 
-Relevant operations include:
--add(): Adds cards to the deck or discard pile.
--remove(): Removes a card when it is drawn or transferred.
--shuffle(): Randomizes the order of cards in the deck.
--drawCard(): Removes and returns a card from the available deck.
--discardCard(): Adds a played card to the discard pile.
--reshuffleDeck(): Returns eligible discarded cards to the deck and shuffles them.
--getSize(): Returns the number of cards remaining in the draw deck.
+The `Player` class represents an individual player and uses a `List<Card>` to store their hand. Each player maintains their name, position in the turn order, and current cards.
+A list is useful because players gain cards when drawing and lose cards when playing them. It also allows cards to be selected by index. Relevant operations include `addCardToHand()`, `playCard(index)`, `getHand()`, `printHand()`, `getName()`, and `getTurn()`.
 
-The use of two separate lists makes it easy to distinguish between cards available to draw and cards that have already been played.
-When the draw deck becomes empty, the discard pile can be recycled into the deck. 
-The top discard card is preserved so that the current game state is not lost, while the other discarded cards are shuffled back into the draw pile.
+### Table Class
 
-------Player Class------
+The `Table` class coordinates the overall game and connects the other classes together. It handles player setup, dealing cards, the turn order, card placement, special card effects, scoring, and game-ending conditions.
+For Milestone 2, the game logic needs to work with the controller rather than relying on console input. This allows the GUI to send player actions to the game without putting all of the game rules inside the frame.
 
-The Player class represents an individual player and uses a List<Card> collection to store their hand.
+### GUI, MVC, and Java Event Model
 
-Each player maintains:
-  -Their name.
-  -Their position in the turn order.
-  -Their current hand of cards.
+Milestone 2 adds the View and Controller to the existing game Model:
 
-A list is appropriate for a player's hand because the number of cards is not fixed. Players gain cards when drawing and lose cards when playing them. 
-The list also provides convenient index-based access, which allows players to select cards through the console interface.
+- Model: `Card`, `Deck`, `Player`, and `Table` manage the cards, players, and game logic.
+- View: `UnoFrame` displays the game using Swing buttons, panels, labels, and popups. `UnoView` provides the view update interface.
+- Controller: `UnoController` handles button clicks and communicates with the model.
 
-Relevant operations include:
-  -addCardToHand(): Adds a drawn card to the player's hand.
-  -playCard(index): Removes and returns the card at the selected index.
-  -getHand(): Provides access to the player's current hand.
-  -printHand(): Displays the player's cards.
-  -getName(): Returns the player's name.
-  -getTurn(): Returns the player's turn-order value.
+The Java Event Model uses `ActionListener` and `ActionEvent` to respond to mouse clicks. For example, card buttons use commands such as `PLAY 0`, `PLAY 1`, etc., while the other buttons use `DRAW`, `UNO`, and `NEXT`. After the game state changes, the view needs to update so that the cards, current player, and scores stay consistent.
+This separation keeps the project modular and makes troubleshooting and testing much easier.
 
-Using a separate list for each player keeps their cards independent from the draw and discard piles. 
-It also makes it straightforward to determine whether a player has emptied their hand.
+### Changes From Milestone 1
 
-------Table Class------
-
-The Table class coordinates the overall game and connects the other classes together.
-It is responsible for:
-  -Initializing players and dealing cards.
-  -Managing the current game state.
-  -Controlling the order and direction of turns.
-  -Managing card placement.
-  -Checking whether cards can legally be played.
-  -Applying special-card effects.
-  -Detecting when a player has emptied their hand.
-
-The class uses collections to manage groups of players and cards, while the Player, Deck, and Card classes manage their own individual responsibilities.
-
-------Overall Design Rationale------
-
-The project uses object-oriented design to separate responsibilities between the main components.
-  -Encapsulation: Each class manages its own data and provides methods for interacting with it.
-  -Modularity: Cards, decks, players, and game management are implemented separately.  
-  -Reusability: Card and player objects can be created and used throughout the game.
-  -Maintainability: Changes to card behaviour or deck operations can be made without rewriting the entire game.
-  -Testability: Separating the main components allows individual classes and methods to be tested independently using JUnit.
+The main card and player lists are still useful, so we did not need to replace them just because we added a GUI. The main data structure change is that the frame now keeps a list of `JButton` objects to display the cards in a player's hand. Each button is connected to a card index and sends an action to the controller when clicked.
+The UML class diagram also needs to show the new `UnoFrame`, `UnoController`, and `UnoView` components, along with their fields, methods, interfaces, and relationships to the existing model. This reflects the change from the original game logic to the MVC design.
 
 
-############ Development and Contributions: ############
+
+## Development and Contributions
 
 This project was made by a team of four members:
-Noah Bruce (101352106)
-Sy Justin (101265596)
-Benjamin Kealy (101339153)
-Jayden Lin (101342813)
+
+- Noah Bruce (101352106)
+- Sy Justin (101265596)
+- Benjamin Kealy (101339153)
+- Jayden Lin (101342813)
+
 
 A brief lists of their contributions are as follows:
-  -Noah: Development, README file, test files
-  -Justin: Development, Table.java, debugging, testing handleCard functionalities
-  -Benjamin: Development, initialized starting code files, made sequence diagrams, Player.java
-  -Jayden: Development, made UML diagram, Deck.java and Table.java, tried their best
 
-As of now, there are no known issues with the project except:
-  -The test case equalCardsAreEqualAndHaveSameHashIndependentOfIdentity() does not pass consistently
-    -This test verifies that two equal cards have the same hash independent of identity, and no corresponding gameplay issue has been identified.
-  
+### Milestone 1
 
-Deliverables include:
-  -4 java files managing the project
-  -4 test files
-  -UML diagrams
-  -README (The one you're reading right now)
-  -Sequence diagrams
+- Noah: Development, README file, test files
+- Justin: Development, Table.java, debugging, testing handleCard functionalities
+- Benjamin: Development, initialized starting code files, made sequence diagrams, Player.java
+- Jayden: Development, made UML diagram, Deck.java and Table.java, tried their best
 
+### Milestone 2
 
+- Noah: UnoFrame file, README file, GuiTest file (For personal testing, not submission)
+- Benjamin: Created Frame, Controller, and View files. Worked on many features. Managed most of the bugs that came from putting all the work from different group members together. Also made sure the JavaDoc was in order.
+- Justin: Improved GUI, implemented button actions, integrated MVC, added some popups
+- Jayden: Modified Table.java to be compatible with MVC format, created Sequence Diagrams
 
-  
+## Known Issues and Failing Tests
+There are no known issues at the moment or failing tests
+
+## Deliverables
+
+The Milestone 2 submission includes:~~~~
+
+- Java files for the game logic, GUI, controller, and supporting interfaces
+- JUnit test files
+- UML class diagram
+- Sequence diagrams
+- README (the one you're reading right now)
+- Runnable `.jar` file containing the application and test code
