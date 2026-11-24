@@ -8,14 +8,14 @@ import java.util.Collections;
  * Jayden Lin 101342813
  * @version November 16 2026
  */
-public class Deck{
+public class Deck {
     private List<Card> cardsInDeck;
     private List<Card> discardedCards;
 
     /**
      * Constructor for the Deck() class
      */
-    public Deck(){
+    public Deck() {
         cardsInDeck = new ArrayList<>();
         discardedCards = new ArrayList<>();
 
@@ -122,9 +122,11 @@ public class Deck{
         for (Card card : cardsInDeck) {
             card.flipCard();
         }
+        Collections.reverse(cardsInDeck);
         for (Card card : discardedCards) {
             card.flipCard();
         }
+        Collections.reverse(discardedCards);
     }
 
     /**
