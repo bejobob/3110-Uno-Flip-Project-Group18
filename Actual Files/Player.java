@@ -22,6 +22,7 @@ public class Player {
         this.name = name;
         this.turnOrder = turnOrder;
         this.hand = new ArrayList<>();
+        points = 0;
     }
 
     /**
