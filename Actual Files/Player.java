@@ -8,10 +8,10 @@ import java.util.ArrayList;
  */
 
 public class Player {
-    private String name;
-    private int turnOrder;
-    private List<Card> hand;
-    private int points;
+    protected String name;
+    protected int turnOrder;
+    protected List<Card> hand;
+    protected int points;
 
     /**
      * Constructor
