@@ -109,14 +109,16 @@ public class Table{
                 drawForTurn();
                 return;
             }
+            if (ai.getHand().size() == 2) {
+                callUno();
+            }
             if (ai.getHand().get(index).getType() == Face.Type.WILD || ai.getHand().get(index).getType() == Face.Type.WILD_DRAW_TWO || ai.getHand().get(index).getType() == Face.Type.DRAW_COLOUR) {
                 Face.Colour chosenColour = ai.getStrategy().chooseWildColour((ArrayList<Card>)ai.getHand());
                 playCard(index, ai.getHand().get(index).getColour(), chosenColour);
-            }
-            else {
+            } else {
                 playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
             }
-            playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
+            //playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
         }
         
             

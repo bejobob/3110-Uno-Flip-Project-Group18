@@ -244,7 +244,10 @@ public class UnoFrame extends JFrame implements UnoView {
         } else {
             choices = new String[]{"RED", "GREEN", "BLUE", "YELLOW"};
         }
-        Object choice = JOptionPane.showInputDialog(
+        Object choice = null;
+        
+        while (choice == null){
+            choice = JOptionPane.showInputDialog(
                 this,
                 "Choose a colour for the WILD CARD:",
                 "WILD Colour Selection",
@@ -252,6 +255,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 null,
                 choices,
                 choices[0]);
+        }
         return choice == null ? null : Face.Colour.valueOf(choice.toString());
     }
 
