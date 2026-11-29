@@ -6,7 +6,7 @@
 public interface UnoView {
     /**
      * Handles status updates
-     * @param table the model
+     * @param event the UnoEvent to process
      */
-    public void handleStatusUpdate(Table table);
+    public void handleStatusUpdate(UnoEvent event);
 }

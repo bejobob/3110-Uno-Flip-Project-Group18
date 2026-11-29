@@ -118,9 +118,7 @@ public class UnoFrame extends JFrame implements UnoView {
 
         // Register GUI to receive updates from the model
         model.addUnoView(this);
-
-        // Display player's initial hand
-        handleStatusUpdate(model);
+        
         if (model.getTopCard().getType() == Face.Type.WILD || model.getTopCard().getType() == Face.Type.WILD_DRAW_TWO){
             model.getTopCard().setColour(chooseWildColour());
         }
@@ -249,24 +247,24 @@ public class UnoFrame extends JFrame implements UnoView {
      * Once the model is refactored, call showGameState(...) with its state.
      */
     @Override
-    public void handleStatusUpdate(Table table) {
+    public void handleStatusUpdate(UnoEvent event) {
         //this.model = table;
         // The controller/model must supply the current player, discard and scores.
-        Player player = table.getCurrentPlayer();
+        Player player = event.getCurrentPlayer();
         ArrayList<Card> hand = new ArrayList<>(player.getHand());
 
         // Update the current player label
         currentPlayerLabel.setText("Current Player: " + (player.getTurn() + 1));
 
         // Update discard card
-        Card topCard = table.getTopCard();
+        Card topCard = event.getTopCard();
         topCardLabel.setText("Top Card: " + topCard.toString());
         topCardLabel.setForeground(topCard.getAWTColour());
 
         // Update Scoreboard
         StringBuilder scores = new StringBuilder();
 
-        for (Player p : table.getPlayers()) {
+        for (Player p : event.getPlayers()) {
             scores.append("Player ").append(p.getTurn() + 1).append(": ");
             scores.append(p.getPoints()).append(" points\n");
         }
@@ -275,10 +273,10 @@ public class UnoFrame extends JFrame implements UnoView {
 
         updateCardDisplay(hand);
 
-        if (table.isGameOver()) {
+        if (event.isGameOver()) {
             setStatusMessage("Game Over!");
         }
-        else if (table.isRoundOver()) {
+        else if (event.isRoundOver()) {
             setStatusMessage("Round Over!");
         }
         else {
@@ -286,18 +284,18 @@ public class UnoFrame extends JFrame implements UnoView {
         }
 
         // Check whether the round or game has ended
-        if (table.isRoundOver() && !roundOverShown) {
+        if (event.isRoundOver() && !roundOverShown) {
             roundOverShown = true;
             Player winner = null;
 
-            for (Player p : table.getPlayers()) {
+            for (Player p : event.getPlayers()) {
                 if (p.getHand().isEmpty()) {
                     winner = p;
                     break;
                 }
             }
 
-            if (table.isGameOver()) {
+            if (event.isGameOver()) {
                 JOptionPane.showMessageDialog(this,
                         "Player " + (winner.getTurn() + 1) + " wins the game!"
                                 + "\nFinal Score: " + winner.getPoints() + " points",
@@ -312,7 +310,7 @@ public class UnoFrame extends JFrame implements UnoView {
                         JOptionPane.INFORMATION_MESSAGE);
             }
         }
-        else if (!table.isRoundOver()) {
+        else if (!event.isRoundOver()) {
             roundOverShown = false;
         }
     }

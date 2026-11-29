@@ -24,7 +24,7 @@ public class Table{
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
     private boolean flipped = false;
-    String lastTurn;
+
 
     final int INITIAL_CARDS = 7;
     final int WINNING_SCORE = 500;
@@ -74,7 +74,6 @@ public class Table{
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
-        lastTurn = "";
     }
 
     /**
@@ -185,7 +184,6 @@ public class Table{
         }
 
         // Penalty draws currently overwrite lastTurn, so set it afterward.
-        lastTurn = turnMessage;
         called_uno = false;
 
         notifyViews();
@@ -204,8 +202,6 @@ public class Table{
             drawnCard = deck.drawCard();
             player.addCardToHand(drawnCard);
         }
-
-        lastTurn = "LAST TURN: " + player.getName().toUpperCase() + " DREW A CARD.\n";
         return drawnCard.getColour();
     }
 
@@ -219,8 +215,8 @@ public class Table{
 
         called_uno = false;
         init();
-        notifyViews();
 
+        notifyViews();
     }
 
     /**
@@ -365,15 +361,28 @@ public class Table{
      */
     public void addUnoView(UnoView view) {
         views.add(view);
+        view.handleStatusUpdate(createEvent());
     }
 
     /**
      * Calls status update handling on all views
      */
     private void notifyViews() {
+        UnoEvent event = createEvent();
+
         for (UnoView view : views) {
-            view.handleStatusUpdate(this);
+            view.handleStatusUpdate(event);
         }
+    }
+
+    /**
+     * Create and return an event with all the parameters needed for UnoEvent
+     * @return new UnoEvent
+     */
+    private UnoEvent createEvent() {
+        return new UnoEvent(
+                this, currentPlayer, players, getTopCard(),
+                flipped, isRoundOver(), isGameOver());
     }
 
     public Face.Colour getActiveColour() {
