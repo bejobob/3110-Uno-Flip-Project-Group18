@@ -10,7 +10,7 @@ public abstract class Strategy {
     public abstract int pickCardToPlay(ArrayList<Card> hand);
 
     public Face.Colour chooseWildColour(ArrayList<Card> hand){
-        int[] colourCounts = new int[4]; // red, yellow, green, blue
+        int[] colourCounts = new int[8]; 
         for (Card card : hand){
             switch (card.getColour()){
                 case RED:
@@ -25,6 +25,20 @@ public abstract class Strategy {
                 case BLUE:
                     colourCounts[3]++;
                     break;
+                case PURPLE:
+                    colourCounts[4]++;
+                    break;
+                case TEAL:
+                    colourCounts[5]++;
+                    break;
+                case ORANGE:
+                    colourCounts[6]++;
+                    break;
+                case PINK:
+                    colourCounts[7]++;
+                    break;
+                default:
+                    break; // if the hand is only wild cards, then the first colour will be chosen.
             }
         }
         int max = 0;
