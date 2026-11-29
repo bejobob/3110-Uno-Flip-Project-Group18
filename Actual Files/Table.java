@@ -17,8 +17,10 @@ public class Table{
     private List<UnoView> views = new ArrayList<>();
 
     private List<Player> players;
+    private List<AIPlayer> aiPlayers;
     private Deck deck;
     private int playerCount;
+    private int aiPlayerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
     private boolean flipped = false;
@@ -33,7 +35,7 @@ public class Table{
      * Constructor
      * @param playerCount the number of players to create around the table
      */
-    public Table(int playerCount){
+    public Table(int playerCount, int aiPlayerCount){
         this.players = new ArrayList<>();
         this.playerCount = playerCount;
         called_uno = false;
@@ -391,39 +393,10 @@ public class Table{
         for (Player player : players){
             if (player != winner){
                 for (Card card : player.getHand()){
-                    switch (card.getType()){
-                        case NUMBER:
-                            points += card.getNumber();
-                            break;
-                        case SKIP:
-                            points += 20;
-                            break;
-                        case REVERSE:
-                            points += 20;
-                            break;
-                        case DRAW_ONE:
-                            points += 20;
-                            break;
-                        case WILD:
-                            points += 50;
-                            break;
-                        case WILD_DRAW_TWO:
-                            points += 50;
-                            break;
-                        case DRAW_FIVE:
-                            points += 20;
-                            break;
-                        case SKIP_ALL:
-                            points += 30;
-                            break;
-                        case DRAW_COLOUR:
-                            points += 60;
-                            break;
-                        case FLIP:
-                            points += 20;
-                            break;
-                        default:
-                            throw new IllegalStateException("Unexpected value: " + card.getType());
+                    if (card.getType() == Face.Type.NUMBER){
+                        points += card.getNumber();
+                    } else {
+                        points += card.getType().getValue();
                     }
                 }
             }
@@ -438,6 +411,8 @@ public class Table{
     public Player getCurrentPlayer(){
         return currentPlayer;
     }
+
+    public Player getNextPlayer() {return players.get((players.indexOf(currentPlayer) + 1)%players.size());}
 
     /**
      * Gets the top card of the deck

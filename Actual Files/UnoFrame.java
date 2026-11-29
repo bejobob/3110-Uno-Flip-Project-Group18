@@ -38,7 +38,17 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setLayout(new BorderLayout(8, 8));
         this.setMinimumSize(new Dimension(850, 600));
 
-        String selection = (String) JOptionPane.showInputDialog(
+        String aiCount = (String) JOptionPane.showInputDialog(
+                null,
+                "Select AI player count:",
+                "Select",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                new String[]{"0", "1", "2", "3", "4"},
+                "0"
+        );
+
+        String playerCount = (String) JOptionPane.showInputDialog(
                 null,
                 "Select player count:",
                 "Select",
@@ -46,10 +56,11 @@ public class UnoFrame extends JFrame implements UnoView {
                 null,
                 new String[]{"2", "3", "4"},
                 "2"
-        );
+        ); // TODO: make sure that the player + ai Player count does not exceed 4
 
-        int value = Integer.parseInt(selection);
-        this.model = new Table(value);
+        int playerValue = Integer.parseInt(playerCount);
+        int aiValue = Integer.parseInt(aiCount);
+        this.model = new Table(playerValue, aiValue);
 
         JPanel topPanel = new JPanel(new BorderLayout(5, 5));
         topPanel.setBorder(BorderFactory.createTitledBorder("Top Card"));
