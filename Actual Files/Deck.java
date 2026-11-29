@@ -56,6 +56,7 @@ public class Deck {
                 System.out.println("Shuffling cards...");
             } else {
                 System.out.println("Can't reshuffle! No cards in Draw or Discard.");
+                return null;
             }
         }
 

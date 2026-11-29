@@ -14,7 +14,10 @@ public class StrategyOne extends Strategy {
                 playableCards.add(card);
             }
         }
-        if (playableCards.isEmpty()) return -1; // we need to draw a card: there are no playable cards in our hand
+        if (playableCards.isEmpty()){
+            System.out.println("Drawing card: no playable cards in hand.");
+            return -1; // we need to draw a card: there are no playable cards in our hand
+        }
 
         // if winning card exists -> how to check this??
         

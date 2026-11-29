@@ -96,11 +96,11 @@ public class Table{
     /**
      * Moves the turn on to the next player's
      */
-    private void advanceTurn(int quant) {
+    private void advanceTurn(int quant, boolean skipPenalty) {
         currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction*quant, totalPlayerCount));
         called_uno = false;
 
-        if (currentPlayer instanceof AIPlayer) {
+        if (currentPlayer instanceof AIPlayer && !skipPenalty) {
             System.out.println("AI plyaer");
             AIPlayer ai = (AIPlayer) currentPlayer;
             int index = ai.getStrategy().pickCardToPlay((ArrayList<Card>)ai.getHand());
@@ -153,7 +153,7 @@ public class Table{
         }
 
         drawCards(currentPlayer, 1);
-        advanceTurn(1);
+        advanceTurn(1, false);
 
         notifyViews();
     }
@@ -238,9 +238,12 @@ public class Table{
         Card drawnCard = null;
         for(int i = 0; i < numCards; i++) {
             drawnCard = deck.drawCard();
+            if (drawnCard == null) {
+                break;
+            }
             player.addCardToHand(drawnCard);
         }
-        return drawnCard.getColour();
+        return drawnCard != null ? drawnCard.getColour() : null;
     }
 
     /**
@@ -264,7 +267,7 @@ public class Table{
     public void handleCard(Card card) {
         switch (card.getType()){
             case SKIP:
-                advanceTurn(2);
+                advanceTurn(2, false);
                 break;
 
             case REVERSE:
@@ -273,12 +276,12 @@ public class Table{
                 if (totalPlayerCount == 2) {
                     break;
                 }
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
             case FLIP:
                 flipped = !flipped;
                 deck.flipDeck();
-                advanceTurn(1);
+                advanceTurn(1, false);
                 for (Player player : players) {
                     for (Card c : player.getHand()) {
                         c.flipCard();
@@ -287,48 +290,48 @@ public class Table{
                 break;
 
             case DRAW_ONE: {
-                advanceTurn(1);
+                advanceTurn(1, true);
                 // Draw one card
                 drawCards(currentPlayer, 1);
                 // Skip the next players turn and gives turn to player who is allowed
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
             }
 
             case WILD:
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
 
             case WILD_DRAW_TWO: {
-                advanceTurn(1);
+                advanceTurn(1, true);
 
                 drawCards(currentPlayer, 2);
 
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
             }
             case NUMBER:
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
 
             case DRAW_FIVE: {
-                advanceTurn(1);
+                advanceTurn(1, true);
 
                 drawCards(currentPlayer, 5);
 
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
             }
             case SKIP_ALL:
                 // we don't need to do anything. By not changing the player index, the current player just gets to go again
                 break;
             case DRAW_COLOUR: {
-                advanceTurn(1);
+                advanceTurn(1, true);
                 Face.Colour drawnColour = drawCards(currentPlayer, 1);
                 while (drawnColour != card.getColour()) {
                     drawnColour = drawCards(currentPlayer, 1);
                 }
-                advanceTurn(1);
+                advanceTurn(1, false);
                 break;
             }
             default:
