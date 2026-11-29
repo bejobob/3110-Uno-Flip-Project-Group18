@@ -10,17 +10,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="00ef21b5-1a00-492e-b383-012b9bf52118" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/3110_Uno_Flip_Project_jar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/artifacts/3110_Uno_Flip_Project_jar.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Actual Files/Card.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Card.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Actual Files/Deck.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Deck.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Actual Files/Table.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/Table.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Actual Files/UnoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/UnoController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Actual Files/UnoFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/Actual Files/UnoFrame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/CardTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/CardTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/DeckTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/DeckTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/GuiTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/GuiTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/PlayerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/PlayerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/TableTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/TableTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/3110_Uno_Flip_Project_jar/3110-Uno-Flip-Project.jar" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/3110_Uno_Flip_Project_jar/3110-Uno-Flip-Project.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Colour.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card$Type.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Card.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Deck.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Deck.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/Table.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/3110-Uno-Flip-Project/UnoFrame.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,14 +80,14 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "FlipCards",
+    "git-widget-placeholder": "AddAI",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/benja/Downloads/3110/3110-Uno-Flip-Project",
     "node.js.detected.package.jshint": "true",
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
