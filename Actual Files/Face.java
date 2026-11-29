@@ -12,8 +12,17 @@ public class Face {
      * Represents the type of the card.
      */
     public enum Type{
-        SKIP, REVERSE, DRAW_ONE, WILD, WILD_DRAW_TWO, NUMBER,
-        DRAW_FIVE, SKIP_ALL, DRAW_COLOUR, FLIP
+        SKIP(2, 20), REVERSE(2, 20), DRAW_ONE(4, 20), WILD(0, 50), WILD_DRAW_TWO(7, 50), NUMBER(0, 0),
+        DRAW_FIVE(9, 20), SKIP_ALL(9, 30), DRAW_COLOUR(10, 60), FLIP(0, 20);
+        private final int offensiveScore;
+        private final int value;
+
+        Type(int offensiveScore, int value){
+            this.offensiveScore = offensiveScore;
+            this.value = value;
+        }
+        public int getOffensiveScore(){return this.offensiveScore;}
+        public int getValue(){return this.value;}
     }
 
     private Colour colour;
