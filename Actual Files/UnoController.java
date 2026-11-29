@@ -65,9 +65,7 @@ public class UnoController implements ActionListener {
                 break;
             case "PLAY":
                 //table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
-
                 int index = Integer.parseInt(a[1]);
-
                 Card selectedCard = table.getCurrentPlayer().getHand().get(index);
                 Face.Colour chosenColour = selectedCard.getColour();
 

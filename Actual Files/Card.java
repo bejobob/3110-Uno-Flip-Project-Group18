@@ -78,7 +78,6 @@ public class Card{
         }
 
         if (this.currentFace.getType() == Face.Type.NUMBER){
-            System.out.println(otherCard.currentFace.getColour() + " "+(this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getNumber() == otherCard.currentFace.getNumber()));
             return this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getNumber() == otherCard.currentFace.getNumber();
         } else {
             return this.currentFace.getColour() == otherCard.currentFace.getColour() || this.currentFace.getType() == otherCard.currentFace.getType() || this.currentFace.getColour() == Face.Colour.WILD;

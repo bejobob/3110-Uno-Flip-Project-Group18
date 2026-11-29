@@ -17,10 +17,11 @@ public class Table{
     private List<UnoView> views = new ArrayList<>();
 
     private List<Player> players;
-    private List<AIPlayer> aiPlayers;
+    //private List<AIPlayer> aiPlayers;
     private Deck deck;
-    private int playerCount;
-    private int aiPlayerCount;
+    //private int playerCount;
+    //private int aiPlayerCount;
+    private int totalPlayerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
     private boolean flipped = false;
@@ -34,14 +35,21 @@ public class Table{
     /**
      * Constructor
      * @param playerCount the number of players to create around the table
+     * @param aiPlayerCount the number of AI players to create around the table
      */
     public Table(int playerCount, int aiPlayerCount){
         this.players = new ArrayList<>();
-        this.playerCount = playerCount;
+        //this.playerCount = playerCount;
+        //this.aiPlayerCount = aiPlayerCount;
+        totalPlayerCount = playerCount + aiPlayerCount;
         called_uno = false;
         for (int i = 0; i < playerCount; i++) {
             players.add(new Player(Integer.toString(i), i));
         }
+        for (int i = 0; i < aiPlayerCount; i++) {
+            players.add(new AIPlayer("AI " + Integer.toString(i), playerCount + i, new StrategyOne(this)));
+        }
+        
         init();
     }
 
@@ -51,6 +59,7 @@ public class Table{
     public void init(){
         deck = new Deck();
         direction = 1;
+        flipped = false;
 
         for (Player player : players){
             player.clearHand();
@@ -63,8 +72,17 @@ public class Table{
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.getFirst(); // the first player is the starting player
 
-        if (deck.getDiscard().getLast().getType() == Face.Type.DRAW_ONE || deck.getDiscard().getLast().getType() == Face.Type.REVERSE || deck.getDiscard().getLast().getType() == Face.Type.SKIP || deck.getDiscard().getLast().getType() == Face.Type.FLIP) {
+        if (deck.getDiscard().getLast().getType() == Face.Type.DRAW_ONE || deck.getDiscard().getLast().getType() == Face.Type.REVERSE || deck.getDiscard().getLast().getType() == Face.Type.SKIP) {
             handleCard(deck.getDiscard().getLast()); // the rules state that if the first card to be turned over is an action card, it still takes effect
+        }
+        if (deck.getDiscard().getLast().getType() == Face.Type.FLIP) {
+            deck.flipDeck();
+            flipped = true;
+            for (Player player : players) {
+                for (Card c : player.getHand()) {
+                    c.flipCard();
+                }
+            }
         }
 
         // for if wild_draw_four comes first
@@ -79,10 +97,30 @@ public class Table{
     /**
      * Moves the turn on to the next player's
      */
-    private void advanceTurn() {
-        currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
-
+    private void advanceTurn(int quant) {
+        currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction*quant, totalPlayerCount));
         called_uno = false;
+
+        if (currentPlayer instanceof AIPlayer) {
+            System.out.println("AI plyaer");
+            AIPlayer ai = (AIPlayer) currentPlayer;
+            int index = ai.getStrategy().pickCardToPlay((ArrayList<Card>)ai.getHand());
+            if (index == -1) {
+                drawForTurn();
+                return;
+            }
+            if (ai.getHand().get(index).getType() == Face.Type.WILD || ai.getHand().get(index).getType() == Face.Type.WILD_DRAW_TWO || ai.getHand().get(index).getType() == Face.Type.DRAW_COLOUR) {
+                Face.Colour chosenColour = ai.getStrategy().chooseWildColour((ArrayList<Card>)ai.getHand());
+                playCard(index, ai.getHand().get(index).getColour(), chosenColour);
+            }
+            else {
+                playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
+            }
+            playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
+        }
+        
+            
+        
     }
 
     /**
@@ -114,7 +152,7 @@ public class Table{
         }
 
         drawCards(currentPlayer, 1);
-        advanceTurn();
+        advanceTurn(1);
 
         notifyViews();
     }
@@ -127,6 +165,7 @@ public class Table{
      * @return a boolean, true if the method runs successfully, false otherwise
      */
     public boolean playCard(int cardIndex, Face.Colour colour, Face.Colour wildColour) {
+        
         if (isRoundOver() || isGameOver()) {
             return false;
         }
@@ -168,9 +207,6 @@ public class Table{
         deck.discardCard(playedCard);
         actingPlayer.playCard(cardIndex);
 
-        String turnMessage =
-                "LAST TURN: " + actingPlayer.getName().toUpperCase() + " PLAYED " + playedCard + ".\n";
-
         if (actingPlayer.getHand().isEmpty()) {
             handleCard(playedCard);
             countPoints(actingPlayer);
@@ -182,6 +218,7 @@ public class Table{
 
             handleCard(playedCard);
         }
+        
 
         // Penalty draws currently overwrite lastTurn, so set it afterward.
         called_uno = false;
@@ -226,21 +263,21 @@ public class Table{
     public void handleCard(Card card) {
         switch (card.getType()){
             case SKIP:
-                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + 2 * direction, playerCount));
+                advanceTurn(2);
                 break;
 
             case REVERSE:
                 direction *= -1;
                 // If there are only 2 players, Reverse acts as a skip
-                if (playerCount == 2) {
+                if (totalPlayerCount == 2) {
                     break;
                 }
-                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
+                advanceTurn(1);
                 break;
             case FLIP:
                 flipped = !flipped;
                 deck.flipDeck();
-                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
+                advanceTurn(1);
                 for (Player player : players) {
                     for (Card c : player.getHand()) {
                         c.flipCard();
@@ -249,85 +286,54 @@ public class Table{
                 break;
 
             case DRAW_ONE: {
-                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
-
-                Player nextPlayer = players.get(nextPlayerIndex);
+                advanceTurn(1);
                 // Draw one card
-                drawCards(nextPlayer, 1);
+                drawCards(currentPlayer, 1);
                 // Skip the next players turn and gives turn to player who is allowed
-                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
-                currentPlayer = players.get(followingPlayerIndex);
+                advanceTurn(1);
                 break;
             }
 
             case WILD:
-                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
+                advanceTurn(1);
                 break;
 
             case WILD_DRAW_TWO: {
-                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+                advanceTurn(1);
 
-                Player nextPlayer = players.get(nextPlayerIndex);
+                drawCards(currentPlayer, 2);
 
-                drawCards(nextPlayer, 2);
-
-                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
-
-                currentPlayer = players.get(followingPlayerIndex);
+                advanceTurn(1);
                 break;
             }
             case NUMBER:
-                currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction, playerCount));
+                advanceTurn(1);
                 break;
 
             case DRAW_FIVE: {
-                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
+                advanceTurn(1);
 
-                Player nextPlayer = players.get(nextPlayerIndex);
+                drawCards(currentPlayer, 5);
 
-                drawCards(nextPlayer, 5);
-
-                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
-
-                currentPlayer = players.get(followingPlayerIndex);
+                advanceTurn(1);
                 break;
             }
             case SKIP_ALL:
                 // we don't need to do anything. By not changing the player index, the current player just gets to go again
                 break;
             case DRAW_COLOUR: {
-                int nextPlayerIndex = Math.floorMod(currentPlayer.getTurn() + direction, playerCount);
-                Face.Colour drawnColour = drawCards(players.get(nextPlayerIndex), 1);
+                advanceTurn(1);
+                Face.Colour drawnColour = drawCards(currentPlayer, 1);
                 while (drawnColour != card.getColour()) {
-                    drawnColour = drawCards(players.get(nextPlayerIndex), 1);
+                    drawnColour = drawCards(currentPlayer, 1);
                 }
-                int followingPlayerIndex = Math.floorMod(nextPlayerIndex + direction, playerCount);
-                currentPlayer = players.get(followingPlayerIndex);
+                advanceTurn(1);
                 break;
             }
             default:
                 throw new IllegalStateException("Unexpected value: " + card.getType());
         }
     }
-
-    /*
-    Start game:
-        get player count
-        deal cards
-        set starting player
-    
-    Turn:
-        get action from current player
-        validate action
-        perform action
-        check if player won
-        pass turn if game is not over, perform game end if game is over
-    
-    Game end:
-        count points
-        establish winner
-        ask to play again?
-    */
 
     /**
      * Checks if the round is over

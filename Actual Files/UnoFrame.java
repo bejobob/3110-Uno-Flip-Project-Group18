@@ -37,17 +37,6 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout(8, 8));
         this.setMinimumSize(new Dimension(850, 600));
-
-        String aiCount = (String) JOptionPane.showInputDialog(
-                null,
-                "Select AI player count:",
-                "Select",
-                JOptionPane.PLAIN_MESSAGE,
-                null,
-                new String[]{"0", "1", "2", "3", "4"},
-                "0"
-        );
-
         String playerCount = (String) JOptionPane.showInputDialog(
                 null,
                 "Select player count:",
@@ -56,9 +45,34 @@ public class UnoFrame extends JFrame implements UnoView {
                 null,
                 new String[]{"2", "3", "4"},
                 "2"
-        ); // TODO: make sure that the player + ai Player count does not exceed 4
+        );
+
+        if (playerCount == null) {
+            JOptionPane.showMessageDialog(this, "Game cancelled.", "Cancelled", JOptionPane.INFORMATION_MESSAGE);
+            System.exit(0);
+        }
 
         int playerValue = Integer.parseInt(playerCount);
+        String[] aiOptions = new String[5 - playerValue];
+        for (int i = 0; i < aiOptions.length; i++) {
+            aiOptions[i] = String.valueOf(i);
+        }
+
+        String aiCount = (String) JOptionPane.showInputDialog(
+                null,
+                "Select AI player count:",
+                "Select",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                aiOptions,
+                "0"
+        );
+        
+        if (aiCount == null) {
+            JOptionPane.showMessageDialog(this, "Game cancelled.", "Cancelled", JOptionPane.INFORMATION_MESSAGE);
+            System.exit(0);
+        }
+        
         int aiValue = Integer.parseInt(aiCount);
         this.model = new Table(playerValue, aiValue);
 
