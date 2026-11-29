@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 /**
  * The controller for the Uno game
@@ -31,9 +30,7 @@ public class UnoController implements ActionListener {
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        Object source = e.getSource();
         String[] a = e.getActionCommand().split(" ");
-        ArrayList<Card> hand = new ArrayList<>(table.getCurrentPlayer().getHand());
         switch(a[0]){
             case "DRAW":
                 table.drawForTurn();

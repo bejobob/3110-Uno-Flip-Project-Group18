@@ -17,11 +17,9 @@ public class StrategyOne extends Strategy {
         if (playableCards.isEmpty()) return -1; // we need to draw a card: there are no playable cards in our hand
 
         // if winning card exists -> how to check this??
-        if (false){
-            return 0;
-        }
+        
             // if next player has 2-3 cards, play action card
-        else if (table.getNextPlayer().getHand().size() < 3){
+        if (table.getNextPlayer().getHand().size() < 3){
             for (Card card : playableCards){
                 if (card.getType().getOffensiveScore() > playableCards.get(indexToPlay).getType().getOffensiveScore()){
                     indexToPlay = playableCards.indexOf(card);
