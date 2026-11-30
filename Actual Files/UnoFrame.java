@@ -332,7 +332,13 @@ public class UnoFrame extends JFrame implements UnoView {
         StringBuilder scores = new StringBuilder();
 
         for (Player p : event.getPlayers()) {
-            scores.append("Player ").append(p.getTurn() + 1).append(": ");
+            // Distinguish AI players from Human players
+            if (p instanceof AIPlayer) {
+                scores.append(p.getName()).append(": ");
+            }
+            else {
+                scores.append("Player ").append(p.getTurn() + 1).append(": ");
+            }
             scores.append(p.getPoints()).append(" points\n");
         }
 
