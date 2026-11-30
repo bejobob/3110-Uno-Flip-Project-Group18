@@ -7,8 +7,8 @@ public class UnoEvent extends EventObject {
 
     private Card topCard;
 
-    private boolean flipped = false;
-    private boolean gameOver = false;
+    private boolean flipped;
+    private boolean gameOver;
     private boolean roundOver;
 
     /**
