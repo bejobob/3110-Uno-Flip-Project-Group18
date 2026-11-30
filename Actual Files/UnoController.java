@@ -5,8 +5,9 @@ import java.awt.event.ActionListener;
 /**
  * The controller for the Uno game
  * @author Justin Sy 101265596
+ * @author Noah Bruce 101352106
  * @author Benjamin Kealey 101339153
- * @version November 16, 2026
+ * @version November 30, 2026
  */
 public class UnoController implements ActionListener {
     Table table;
@@ -32,6 +33,9 @@ public class UnoController implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String[] a = e.getActionCommand().split(" ");
         switch(a[0]){
+            case "AI_TURN":
+                table.playAITurn();
+                break;
             case "DRAW":
                 table.drawForTurn();
                 break;
@@ -68,8 +72,8 @@ public class UnoController implements ActionListener {
 
                 // Check to see if played card is a WILD card
                 if (selectedCard.getType() == Face.Type.WILD ||
-                    selectedCard.getType() == Face.Type.WILD_DRAW_TWO ||
-                    selectedCard.getType() == Face.Type.DRAW_COLOUR) {
+                        selectedCard.getType() == Face.Type.WILD_DRAW_TWO ||
+                        selectedCard.getType() == Face.Type.DRAW_COLOUR) {
                     chosenColour = view.chooseWildColour();
 
                     if (chosenColour == null) {
@@ -87,7 +91,7 @@ public class UnoController implements ActionListener {
      * Passes the selected starting Wild card colour to the model
      *
      * @param colour the colour selected by the player
-    * */
+     * */
     public void setStartingWildColour(Face.Colour colour) {
         table.setStartingWildColour(colour);
     }
