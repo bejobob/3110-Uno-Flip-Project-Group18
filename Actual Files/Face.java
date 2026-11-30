@@ -10,8 +10,15 @@ public class Face {
      * Represents the type of the card.
      */
     public enum Type{
-        SKIP(2, 20), REVERSE(2, 20), DRAW_ONE(4, 20), WILD(0, 50), WILD_DRAW_TWO(7, 50), NUMBER(0, 0),
-        DRAW_FIVE(9, 20), SKIP_ALL(9, 30), DRAW_COLOUR(10, 60), FLIP(0, 20);
+        SKIP(2, 20),
+        REVERSE(2, 20),
+        DRAW_ONE(4, 10),
+        WILD(0, 40), WILD_DRAW_TWO(7, 50), NUMBER(0, 0),
+
+        DRAW_FIVE(9, 20),
+        SKIP_ALL(9, 30),
+        DRAW_COLOUR(10, 60), FLIP(0, 20);
+
         private final int offensiveScore;
         private final int value;
 
