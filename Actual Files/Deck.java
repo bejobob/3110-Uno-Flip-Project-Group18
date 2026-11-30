@@ -38,7 +38,6 @@ public class Deck {
                     cardsInDeck.add(new Card(new Face(colour, Face.Type.SKIP, -1), new Face(Face.getOtherColour(colour), Face.Type.SKIP_ALL, -1)));
                     cardsInDeck.add(new Card(new Face(colour, Face.Type.DRAW_ONE, -1), new Face(Face.getOtherColour(colour), Face.Type.DRAW_FIVE, -1)));
                     cardsInDeck.add(new Card(new Face(colour, Face.Type.REVERSE, -1), new Face(Face.getOtherColour(colour), Face.Type.REVERSE, -1))); // adds two action cards of each type and colour to the deck
-                    cardsInDeck.add(new Card(new Face(colour, Face.Type.REVERSE, -1), new Face(Face.getOtherColour(colour), Face.Type.REVERSE, -1))); // adds two action cards of each type and colour to the deck
                     cardsInDeck.add(new Card(new Face(colour, Face.Type.FLIP, -1), new Face(Face.getOtherColour(colour), Face.Type.FLIP, -1))); // adds two action cards of each type and colour to the deck
                 }
             }
