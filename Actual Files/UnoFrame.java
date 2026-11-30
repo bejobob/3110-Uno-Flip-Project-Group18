@@ -20,6 +20,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final Dimension cardDimension = new Dimension(200, 280);
     Table model;
     private boolean roundOverShown = false;
+    private boolean flipped = false;
 
     private final JPanel cardsPanel;
     private final JLabel topCardLabel;
@@ -198,15 +199,22 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     private JButton formatButton(Card card) {
         JButton button = new JButton("<html><center>" + card.toString().replace("_", " ") + "</center></html>");
+
         button.setOpaque(true);
         button.setContentAreaFilled(true);
+
         button.setBackground(card.getAWTColour());
-        button.setForeground(card.getColour() == Face.Colour.BLUE || card.getColour() == Face.Colour.RED || (card.getColour() == Face.Colour.WILD && model.getFlipValue()) ? Color.WHITE : Color.BLACK);
+        button.setForeground(card.getColour() == Face.Colour.BLUE ||
+                card.getColour() == Face.Colour.RED ||
+                (card.getColour() == Face.Colour.WILD && flipped)
+                ? Color.WHITE : Color.BLACK);
         button.setFont(button.getFont().deriveFont(Font.BOLD, 16f));
+
         button.setPreferredSize(cardDimension);
         button.setMinimumSize(cardDimension);
         button.setMaximumSize(cardDimension);
         button.setFocusPainted(false);
+
         return button;
     }
 
@@ -239,7 +247,7 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     public Face.Colour chooseWildColour() {
         String[] choices;
-        if (model.getFlipValue()){
+        if (flipped){
             choices = new String[]{"PINK", "TEAL", "ORANGE", "PURPLE"};
         } else {
             choices = new String[]{"RED", "GREEN", "BLUE", "YELLOW"};
@@ -266,6 +274,8 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     @Override
     public void handleStatusUpdate(UnoEvent event) {
+        this.flipped = event.isFlipped();
+
         //this.model = table;
         // The controller/model must supply the current player, discard and scores.
         Player player = event.getCurrentPlayer();
