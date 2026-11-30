@@ -135,7 +135,8 @@ public class UnoFrame extends JFrame implements UnoView {
         model.addUnoView(this);
         
         if (model.getTopCard().getType() == Face.Type.WILD || model.getTopCard().getType() == Face.Type.WILD_DRAW_TWO){
-            model.getTopCard().setColour(chooseWildColour());
+            // Pass the selected Wild card colour to the controller
+            ((UnoController) controller).setStartingWildColour(chooseWildColour());
         }
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);

@@ -82,4 +82,13 @@ public class UnoController implements ActionListener {
                 break;
         }
     }
+
+    /**
+     * Passes the selected starting Wild card colour to the model
+     *
+     * @param colour the colour selected by the player
+    * */
+    public void setStartingWildColour(Face.Colour colour) {
+        table.setStartingWildColour(colour);
+    }
 }

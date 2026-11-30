@@ -424,6 +424,24 @@ public class Table{
     }
 
     /**
+     * Sets the colour of the starting Wild card and notifies the
+     * registered views of the updated game state
+     *
+     * @param colour the colour selected by the player
+     * */
+    public void setStartingWildColour(Face.Colour colour) {
+        if (colour == null) {
+            return;
+        }
+        Card topCard = getTopCard();
+
+        if (topCard.getType() == Face.Type.WILD || topCard.getType() == Face.Type.WILD_DRAW_TWO) {
+            topCard.setColour(colour);
+            notifyViews();
+        }
+    }
+
+    /**
      * A getter for the current player
      * @return a player: the current player
      */
