@@ -1,4 +1,8 @@
 import javax.swing.*;
+
+import stuff.Card;
+import stuff.UnoFrame;
+
 import java.util.ArrayList;
 
 /**

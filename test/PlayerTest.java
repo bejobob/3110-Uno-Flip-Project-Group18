@@ -1,4 +1,8 @@
 import org.junit.Test;
+
+import stuff.Card;
+import stuff.Player;
+
 import static org.junit.Assert.*;
 
 /**
