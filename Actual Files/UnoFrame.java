@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author Noah Bruce 101352106
  * @author Benjamin Kealey 101339153 (but mostly Noah, like really mostly him)
- * @version November 15 2026
+ * @version November 30 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
     private final List<JButton> cardsList;
@@ -21,6 +21,22 @@ public class UnoFrame extends JFrame implements UnoView {
     Table model;
     private boolean roundOverShown = false;
     private boolean flipped = false;
+    private boolean darkMode = false;
+    private final JCheckBox themeSwitch = new JCheckBox("Dark Mode");
+    private Player actingAI;
+    private Card previousDiscard;
+    private final java.util.IdentityHashMap<Card, String> aiCardNames = new java.util.IdentityHashMap<>();
+    private final Timer aiTimer = new Timer(1000, e -> {
+        if (this.controller == null || !(model.getCurrentPlayer() instanceof AIPlayer)) return;
+        actingAI = model.getCurrentPlayer();
+        previousDiscard = model.getTopCard();
+        aiCardNames.clear();
+        for (Card card : actingAI.getHand()) aiCardNames.put(card, card.toString());
+        this.controller.actionPerformed(new java.awt.event.ActionEvent(this, 0, "AI_TURN"));
+        actingAI = null;
+        aiCardNames.clear();
+    });
+    private boolean settingUp = true;
 
     private final JPanel cardsPanel;
     private final JLabel topCardLabel;
@@ -44,7 +60,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 "Select",
                 JOptionPane.PLAIN_MESSAGE,
                 null,
-                new String[]{"2", "3", "4"},
+                new String[]{"1", "2", "3", "4"},
                 "2"
         );
 
@@ -54,9 +70,10 @@ public class UnoFrame extends JFrame implements UnoView {
         }
 
         int playerValue = Integer.parseInt(playerCount);
-        String[] aiOptions = new String[5 - playerValue];
+        int minAI = playerValue == 1 ? 1 : 0;
+        String[] aiOptions = new String[5 - playerValue - minAI];
         for (int i = 0; i < aiOptions.length; i++) {
-            aiOptions[i] = String.valueOf(i);
+            aiOptions[i] = String.valueOf(i + minAI);
         }
 
         String aiCount = (String) JOptionPane.showInputDialog(
@@ -66,16 +83,26 @@ public class UnoFrame extends JFrame implements UnoView {
                 JOptionPane.PLAIN_MESSAGE,
                 null,
                 aiOptions,
-                "0"
+                aiOptions[0]
         );
-        
+
         if (aiCount == null) {
             JOptionPane.showMessageDialog(this, "Game cancelled.", "Cancelled", JOptionPane.INFORMATION_MESSAGE);
             System.exit(0);
         }
-        
+
         int aiValue = Integer.parseInt(aiCount);
-        this.model = new Table(playerValue, aiValue);
+        String[] strategies = new String[aiValue];
+        for (int i = 0; i < aiValue; i++) {
+            strategies[i] = (String) JOptionPane.showInputDialog(this,
+                    "Select strategy for AI Player " + (i + 1), "AI Strategy",
+                    JOptionPane.QUESTION_MESSAGE, null,
+                    new String[]{"Priority", "Random"}, "Priority");
+            if (strategies[i] == null) {
+                System.exit(0);
+            }
+        }
+        this.model = new Table(playerValue, aiValue, strategies);
 
         JPanel topPanel = new JPanel(new BorderLayout(5, 5));
         topPanel.setBorder(BorderFactory.createTitledBorder("Top Card"));
@@ -92,6 +119,13 @@ public class UnoFrame extends JFrame implements UnoView {
         infoPanel.add(statusLabel);
 
         JPanel northPanel = new JPanel(new BorderLayout());
+        JPanel themePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        themePanel.add(themeSwitch);
+        northPanel.add(themePanel, BorderLayout.NORTH);
+        themeSwitch.addActionListener(e -> {
+            darkMode = themeSwitch.isSelected();
+            applyTheme();
+        });
         northPanel.add(topPanel, BorderLayout.CENTER);
         northPanel.add(infoPanel, BorderLayout.SOUTH);
         this.add(northPanel, BorderLayout.NORTH);
@@ -132,20 +166,19 @@ public class UnoFrame extends JFrame implements UnoView {
         this.setController(new UnoController(model, this));
 
         // Register GUI to receive updates from the model
+        aiTimer.setRepeats(false);
         model.addUnoView(this);
-        
+
         if (model.getTopCard().getType() == Face.Type.WILD || model.getTopCard().getType() == Face.Type.WILD_DRAW_TWO){
-            Face.Colour colour = chooseWildColour();
-
-            while (colour == null) {
-                colour = chooseWildColour();
-            }
-
             // Pass the selected Wild card colour to the controller
-            ((UnoController) controller).setStartingWildColour(colour);
+            Face.Colour choice = chooseWildColour();
+            if (choice == null) { dispose(); return; }
+            ((UnoController) controller).setStartingWildColour(choice);
         }
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
+        settingUp = false;
+        scheduleAITurn();
 
     }
 
@@ -187,7 +220,7 @@ public class UnoFrame extends JFrame implements UnoView {
                                 "Invalid Card", JOptionPane.WARNING_MESSAGE);
                         return;
                     }
-                    statusLabel.setForeground(UIManager.getColor("Label.foreground"));
+                    statusLabel.setForeground(darkMode ? Color.WHITE : UIManager.getColor("Label.foreground"));
                     if (controller != null) controller.actionPerformed(e);
                 });
                 cardsList.add(button);
@@ -288,7 +321,7 @@ public class UnoFrame extends JFrame implements UnoView {
         ArrayList<Card> hand = new ArrayList<>(player.getHand());
 
         // Update the current player label
-        currentPlayerLabel.setText("Current Player: " + (player.getTurn() + 1));
+        currentPlayerLabel.setText("Current Player: " + (player instanceof AIPlayer ? player.getName() : (player.getTurn() + 1)));
 
         // Update discard card
         Card topCard = event.getTopCard();
@@ -305,7 +338,12 @@ public class UnoFrame extends JFrame implements UnoView {
 
         scoreboard.setText(scores.toString());
 
-        updateCardDisplay(hand);
+        boolean aiTurn = player instanceof AIPlayer && !event.isRoundOver() && !event.isGameOver();
+        updateCardDisplay(aiTurn ? new ArrayList<>() : hand);
+        drawCard.setEnabled(!aiTurn && !event.isRoundOver() && !event.isGameOver());
+        unoButton.setEnabled(drawCard.isEnabled());
+        playCard.setEnabled(event.isRoundOver() && !event.isGameOver());
+        applyTheme();
 
         if (event.isGameOver()) {
             setStatusMessage("Game Over!");
@@ -313,8 +351,20 @@ public class UnoFrame extends JFrame implements UnoView {
         else if (event.isRoundOver()) {
             setStatusMessage("Round Over!");
         }
+        else if (aiTurn) {
+            setStatusMessage(player.getName() + "'s turn — choosing a card...");
+        }
         else {
             setStatusMessage("Ready");
+        }
+
+        if (actingAI != null) {
+            String name = actingAI.getName();
+            String message = topCard != previousDiscard
+                    ? name + " played " + aiCardNames.getOrDefault(topCard, topCard.toString())
+                    : name + " drew a card.";
+            actingAI = null;
+            showAIMovePopup(name, message);
         }
 
         // Check whether the round or game has ended
@@ -347,6 +397,58 @@ public class UnoFrame extends JFrame implements UnoView {
         else if (!event.isRoundOver()) {
             roundOverShown = false;
         }
+        scheduleAITurn();
+    }
+
+    /** Displays the completed AI move before allowing the next turn. */
+    private void showAIMovePopup(String name, String message) {
+        aiTimer.stop();
+        JLabel label = new JLabel(message, SwingConstants.CENTER);
+        label.setFont(label.getFont().deriveFont(Font.BOLD, 24f));
+        label.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        JOptionPane pane = new JOptionPane(label, JOptionPane.INFORMATION_MESSAGE);
+        JDialog dialog = pane.createDialog(this, name + "'s Move");
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        if (darkMode) themeComponent(pane);
+        Timer dismiss = new Timer(2000, e -> dialog.dispose());
+        dismiss.setRepeats(false);
+        dismiss.start();
+        dialog.setVisible(true);
+        dismiss.stop();
+        dialog.dispose();
+    }
+
+    /** Schedules one AI move after the current event has finished. */
+    private void scheduleAITurn() {
+        if (!settingUp && isDisplayable() && model.getCurrentPlayer() instanceof AIPlayer
+                && !model.isRoundOver() && !model.isGameOver()) {
+            if (!aiTimer.isRunning()) aiTimer.start();
+        } else aiTimer.stop();
+    }
+
+    private void applyTheme() {
+        themeComponent(getContentPane());
+        Card top = model.getTopCard();
+        if (top != null) {
+            Color c = top.getAWTColour();
+            topCardLabel.setForeground(darkMode ?
+                    (c.equals(Color.BLACK) ? Color.WHITE : c.brighter()) :
+                    (c.equals(Color.WHITE) ? Color.BLACK : c.darker()));
+        }
+        repaint();
+    }
+
+    private void themeComponent(Component component) {
+        if (cardsList.contains(component)) return;
+        Color background = darkMode ? new Color(35, 37, 42) : UIManager.getColor("Panel.background");
+        Color foreground = darkMode ? new Color(235, 235, 235) : UIManager.getColor("Label.foreground");
+        component.setBackground(background);
+        component.setForeground(foreground);
+        if (component instanceof JButton) component.setBackground(darkMode ? new Color(65, 68, 75) : UIManager.getColor("Button.background"));
+        if (component instanceof JComponent jc && jc.getBorder() instanceof javax.swing.border.TitledBorder border)
+            border.setTitleColor(foreground);
+        if (component instanceof Container container)
+            for (Component child : container.getComponents()) themeComponent(child);
     }
 
     /** Kept for compatibility with the original UnoFrame API. */

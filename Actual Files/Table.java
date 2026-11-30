@@ -9,7 +9,8 @@ import java.util.ArrayList;
  * @author Benjamin Kealey 101339153,
  * @author Jayden Lin 101342813,
  * @author Justin Sy 101265596
- * @version November 16, 2026
+ * @author Noah Bruce 101352106
+ * @version November 30, 2026
  */
 
 public class Table{
@@ -37,6 +38,10 @@ public class Table{
      * @param aiPlayerCount the number of AI players to create around the table
      */
     public Table(int playerCount, int aiPlayerCount){
+        this(playerCount, aiPlayerCount, new String[aiPlayerCount]);
+    }
+
+    public Table(int playerCount, int aiPlayerCount, String[] strategies){
         this.players = new ArrayList<>();
         //this.playerCount = playerCount;
         //this.aiPlayerCount = aiPlayerCount;
@@ -46,9 +51,11 @@ public class Table{
             players.add(new Player(Integer.toString(i), i));
         }
         for (int i = 0; i < aiPlayerCount; i++) {
-            players.add(new AIPlayer("AI " + Integer.toString(i), playerCount + i, new StrategyOne(this)));
+            Strategy strategy = "Random".equals(strategies[i])
+                    ? new RandomStrategy(this) : new StrategyOne(this);
+            players.add(new AIPlayer("AI Player " + (i + 1), playerCount + i, strategy));
         }
-        
+
         init();
     }
 
@@ -100,28 +107,31 @@ public class Table{
         currentPlayer = players.get(Math.floorMod(currentPlayer.getTurn() + direction*quant, totalPlayerCount));
         called_uno = false;
 
-        if (currentPlayer instanceof AIPlayer && !skipPenalty) {
-            System.out.println("AI plyaer");
-            AIPlayer ai = (AIPlayer) currentPlayer;
-            int index = ai.getStrategy().pickCardToPlay((ArrayList<Card>)ai.getHand());
-            if (index == -1) {
-                drawForTurn();
-                return;
+    }
+
+    /** Executes one AI turn after the view has displayed the turn notification. */
+    public void playAITurn() {
+        if (!(currentPlayer instanceof AIPlayer ai) || isRoundOver() || isGameOver()) return;
+        ArrayList<Card> hand = new ArrayList<>(ai.getHand());
+        int index = ai.getStrategy().pickCardToPlay(hand);
+        if (index < 0 || index >= hand.size()) { drawForTurn(); return; }
+        Card card = hand.get(index);
+        if (hand.size() == 2) called_uno = true;
+        Face.Colour colour = card.getColour();
+        if (card.getType() == Face.Type.WILD || card.getType() == Face.Type.WILD_DRAW_TWO
+                || card.getType() == Face.Type.DRAW_COLOUR) {
+            Face.Colour[] choices = flipped
+                    ? new Face.Colour[]{Face.Colour.PINK, Face.Colour.TEAL, Face.Colour.ORANGE, Face.Colour.PURPLE}
+                    : new Face.Colour[]{Face.Colour.RED, Face.Colour.GREEN, Face.Colour.BLUE, Face.Colour.YELLOW};
+            colour = choices[0];
+            int best = -1;
+            for (Face.Colour choice : choices) {
+                int count = 0;
+                for (Card c : hand) if (c.getColour() == choice) count++;
+                if (count > best) { best = count; colour = choice; }
             }
-            if (ai.getHand().size() == 2) {
-                callUno();
-            }
-            if (ai.getHand().get(index).getType() == Face.Type.WILD || ai.getHand().get(index).getType() == Face.Type.WILD_DRAW_TWO || ai.getHand().get(index).getType() == Face.Type.DRAW_COLOUR) {
-                Face.Colour chosenColour = ai.getStrategy().chooseWildColour((ArrayList<Card>)ai.getHand());
-                playCard(index, ai.getHand().get(index).getColour(), chosenColour);
-            } else {
-                playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
-            }
-            //playCard(index, ai.getHand().get(index).getColour(), ai.getHand().get(index).getColour());
         }
-        
-            
-        
+        if (!playCard(index, card.getColour(), colour)) drawForTurn();
     }
 
     /**
@@ -166,7 +176,7 @@ public class Table{
      * @return a boolean, true if the method runs successfully, false otherwise
      */
     public boolean playCard(int cardIndex, Face.Colour colour, Face.Colour wildColour) {
-        
+
         if (isRoundOver() || isGameOver()) {
             return false;
         }
@@ -219,7 +229,7 @@ public class Table{
 
             handleCard(playedCard);
         }
-        
+
 
         // Penalty draws currently overwrite lastTurn, so set it afterward.
         called_uno = false;
@@ -328,7 +338,7 @@ public class Table{
             case DRAW_COLOUR: {
                 advanceTurn(1, true);
                 Face.Colour drawnColour = drawCards(currentPlayer, 1);
-                while (drawnColour != card.getColour()) {
+                while (drawnColour != null && drawnColour != card.getColour()) {
                     drawnColour = drawCards(currentPlayer, 1);
                 }
                 advanceTurn(1, false);
@@ -449,7 +459,7 @@ public class Table{
         return currentPlayer;
     }
 
-    public Player getNextPlayer() {return players.get((players.indexOf(currentPlayer) + 1)%players.size());}
+    public Player getNextPlayer() {return players.get(Math.floorMod(players.indexOf(currentPlayer) + direction, players.size()));}
 
     /**
      * Gets the top card of the deck
