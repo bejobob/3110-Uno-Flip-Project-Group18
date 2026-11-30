@@ -1,5 +1,3 @@
-import java.awt.Color;
-
 public class Face {
     /**
      * Represents the colour of the card.
