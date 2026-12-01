@@ -4,39 +4,47 @@
 
 ## Project Summary
 
-This project is a Java implementation of the classic version of the card game UNO.
-The game allows multiple players to play UNO at the same time, using a standard deck. Players take turns matching cards by colour, or number/symbol while using special action cards to affect gameplay. The objective of the game is to be the first player to get rid of all of their cards, with an added rule of declaring UNO once a player has only 1 card left.
+This project is a Java implementation of the UNO Flip version of the card game UNO.
+The game allows multiple players to play UNO at the same time, using a deck of double-sided cards. Players take turns matching cards by colour, or number/symbol while using special action cards to affect gameplay. The objective of the game is to be the first player to get rid of all of their cards, with an added rule of declaring UNO once a player has only 1 card left.
 The project focuses on object-oriented programming principles, including classes, object interaction, encapsulation, and modular design. It also uses JUnit tests to verify the functionality of the individual components, making troubleshooting and modification much easier.
-For Milestone 2, we are changing the game from console-based input to a graphical interface using Java Swing and a `JFrame`. We are also using the Model-View-Controller (MVC) pattern and Java Event Model so players can use the mouse to play the game.
+For Milestone 2, we changed the game from console-based input to a graphical interface using Java Swing and a `JFrame`. We also use the Model-View-Controller (MVC) pattern and Java Event Model so players can use the mouse to play the game.
 
 
+
+For Milestone 3, we added the light and dark sides of UNO Flip, AI players with different strategies, and updated the Java Event Model.
 
 ## Game Features
 
-The original Milestone 1 implementation includes:
+The current Milestone 3 implementation includes:
 
-- Player creation and hand management
-- A standard UNO deck containing 108 cards (including duplicates)
-- Card colours: Red, Green, Yellow, Blue
-- Number cards from 0 to 9
-- Special action cards:
+- Player creation and hand management for 2-4 human and AI players combined
+- Double-sided UNO Flip cards with light and dark faces
+- Light side colours: Red, Green, Yellow, Blue
+- Dark side colours: Teal, Purple, Pink, Orange
+- Number cards and special action cards:
   - Skip: Skips the next player's turn
   - Reverse: Reverses rotation of players' turns
-  - Draw Two: Forces the next player to draw two cards and skips their turn
-  - Wild: Allows the player to set the next card's colour, regardless of the previous colour
-  - Wild Draw Four: Allows the player to choose the next card's colour and forces the next player to draw four cards, skipping their turn
+  - Draw One: Forces the next player to draw one card and skips their turn
+  - Wild: Allows the player to choose the next card's colour
+  - Wild Draw Two: Allows the player to choose a colour and forces the next player to draw two cards, skipping their turn
+  - Flip: Flips the deck, discard pile and all players' hands to the opposite side
+  - Draw Five: Forces the next player to draw five cards and skips their turn
+  - Skip Everyone: Skips all other players, allowing the current player to play again
+  - Wild Draw Colour: Allows the player to choose a dark side colour and forces the next player to draw until they receive a card of that colour, skipping their turn
 - Card matching by colour, number, or type
 - Drawing cards when a player cannot or chooses not to play
 - Discard pile management and deck reshuffling
-- Detection of when a player has emptied their hand
+- Detection of when a player has emptied their hand, and scoring at the end of each round
+- AI players using Priority or Random strategies
 
-For Milestone 2, the interface adds:
+The graphical interface includes:
 
 - A `JFrame` displaying the current player's hand and the top card of the discard pile
-- Buttons to play a card, draw a card, call UNO, and move to the next player
+- Buttons to play a card, draw a card, call UNO, and start the next round
 - A popup to select a colour when playing a Wild card
 - Visual feedback when a player tries to play an invalid card
 - A display for the current player, game status, and scores
+- AI move popups and a dark mode option
 
 
 
@@ -47,7 +55,7 @@ The objective of the game is to get rid of every card in your hand first.
 ### Starting the Game
 
 1. Start the program.
-2. Select the number of players and enter player names, where prompted.
+2. Select the number of human and AI players, and select a strategy for each AI player.
 3. Cards are dealt.
 4. A starting card is placed on the discard pile.
 5. The first turn begins!
@@ -59,10 +67,11 @@ Each turn, you are shown the top card of the discard pile and your hand. You can
 1. Call UNO if you will have 1 card left after playing.
 2. Play a card by clicking on it.
 3. Draw a card using the Draw Card button.
-4. Use Next Player to continue after your turn.
+
+Turns advance automatically after a card is played or drawn.
 
 Only valid cards can be played. A card must match the top card's colour or number/symbol, unless you're playing a Wild card. When a Wild card is played, you can choose a colour from the popup.
-The game is over once a player has completed the objective!
+A round is over once a player has emptied their hand. The winner receives points based on the cards remaining in the other players’ hands. Use Next Round to continue until a player reaches 500 points.
 
 
 
@@ -72,8 +81,12 @@ The project uses Java objects, enums, and collection data structures to represen
 
 ### Card Class
 
-The `Card` class represents an individual UNO card. Each card stores its colour, type, and numerical value where applicable. It uses Java enums to represent card colours and types, which restricts these properties to predefined valid values rather than arbitrary strings or numbers.
+The `Card` class represents an individual UNO card. Each card now stores two `Face` objects, one for the light side and one for the dark side. Each face stores its colour, type, and numerical value where applicable. Java enums restrict these properties to predefined valid values rather than arbitrary strings or numbers. The active face determines which attributes are used during gameplay.
 Relevant operations include `getColour()`, `getType()`, `getNumber()`, `setColour()`, `toString()`, `equals()`, and `isPlayableOn()`. Using a separate object for every card keeps card-related logic inside the `Card` class instead of spreading it throughout the game.
+
+### Face Class
+
+The `Face` class represents one side of a card and uses enums for its colour and type. Card types also store point values and offensive scores, which are used for scoring and AI decisions.
 
 ### Deck Class
 
@@ -88,7 +101,16 @@ A list is useful because players gain cards when drawing and lose cards when pla
 ### Table Class
 
 The `Table` class coordinates the overall game and connects the other classes together. It handles player setup, dealing cards, the turn order, card placement, special card effects, scoring, and game-ending conditions.
-For Milestone 2, the game logic needs to work with the controller rather than relying on console input. This allows the GUI to send player actions to the game without putting all of the game rules inside the frame.
+The game logic works with the controller rather than relying on console input. It also manages flipping the cards, AI turns, and the new action card effects. This allows the GUI to send player actions to the game without putting all of the game rules inside the frame.
+
+### AI Player and Strategy Classes
+
+The `AIPlayer` class extends `Player` and uses a `Strategy` object to decide which card to play. Both strategies check the cards in the AI player’s hand against the top card of the discard pile using `isPlayableOn()`. If there are no playable cards, the AI draws a card.
+
+- Priority (`StrategyOne`): If the next player has fewer than 3 cards, the AI chooses a playable card with the highest offensive score. Otherwise, it chooses a playable card with the highest card type point value.
+- Random (`RandomStrategy`): Randomly selects one of the playable cards in the AI player’s hand.
+
+The strategy returns the index of the selected card, and the Table handles the move using the same card placement logic as human players. The AI calls UNO when playing from a hand of two cards and chooses a colour for Wild cards based on the colours in its hand. A popup displays the AI’s move before gameplay continues.
 
 ### GUI, MVC, and Java Event Model
 
@@ -98,13 +120,19 @@ Milestone 2 adds the View and Controller to the existing game Model:
 - View: `UnoFrame` displays the game using Swing buttons, panels, labels, and popups. `UnoView` provides the view update interface.
 - Controller: `UnoController` handles button clicks and communicates with the model.
 
-The Java Event Model uses `ActionListener` and `ActionEvent` to respond to mouse clicks. For example, card buttons use commands such as `PLAY 0`, `PLAY 1`, etc., while the other buttons use `DRAW`, `UNO`, and `NEXT`. After the game state changes, the view needs to update so that the cards, current player, and scores stay consistent.
+The Java Event Model uses `ActionListener` and `ActionEvent` to respond to mouse clicks. For example, card buttons use commands such as `PLAY 0`, `PLAY 1`, etc., while the other buttons use `DRAW`, `UNO`, and `NEXT` (for the next round). For Milestone 3, we also added `UnoEvent`, which extends `EventObject` and passes the current game state from the Table to its registered `UnoView` listeners. `UnoView` extends `EventListener`. This allows the view to update the cards, current player, scores, and flipped state when the model changes.
 This separation keeps the project modular and makes troubleshooting and testing much easier.
 
 ### Changes From Milestone 1
 
 The main card and player lists are still useful, so we did not need to replace them just because we added a GUI. The main data structure change is that the frame now keeps a list of `JButton` objects to display the cards in a player's hand. Each button is connected to a card index and sends an action to the controller when clicked.
 The UML class diagram also needs to show the new `UnoFrame`, `UnoController`, and `UnoView` components, along with their fields, methods, interfaces, and relationships to the existing model. This reflects the change from the original game logic to the MVC design.
+
+### Changes From Milestone 2
+
+The main card and player lists are still used. We changed the Card class to store two Face objects instead of a single set of card attributes, allowing cards to be flipped without replacing the lists or creating new cards. The player list can now contain both Player and AIPlayer objects, and each AIPlayer has its own Strategy object. This allows us to add different AI strategies without changing the main game logic.
+
+The UML diagram was updated to include Face, AIPlayer, Strategy, StrategyOne, RandomStrategy, and UnoEvent, along with their relationships to the existing classes. These changes reflect the addition of UNO Flip, AI players, and the updated Java Event Model.
 
 
 
@@ -136,13 +164,15 @@ A brief lists of their contributions are as follows:
 
 ### Milestone 3
 
-- Noah: Implemented AI players' interactions in GUI, UI design choices, AI player behaviour (Random)
+- Noah: Implemented AI players' interactions in GUI, UI design choices, AI player behaviour (Random), README
 - Benjamin: Wrote and implemented AI players and StrategyOne
 - Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players 
 - Jayden: 
 
 ## Known Issues and Failing Tests
-There are no known issues at the moment or failing tests
+The new UNO Flip and AI tests passed in the previous test run (14 tests). The older milestone tests still need to be updated to use the new Card and Face classes and corrected imports before the full test suite can be run.
+
+Known issues from code review: Card and Face override equals() without overriding hashCode(). The Wild card legality check currently uses card matching and does not check the entire hand for matching-colour restrictions on Wild Draw cards. These issues should be rechecked before submission.
 
 ## Deliverables
 
