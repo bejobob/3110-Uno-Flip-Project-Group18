@@ -2,11 +2,10 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- *
+ * JUnit tests for UNO Flip functionality
+ * @version November 30 2026
  */
 public class UnoFlipTest {
-
-
 
     // Verify that a new card starts on the light side
     @Test
