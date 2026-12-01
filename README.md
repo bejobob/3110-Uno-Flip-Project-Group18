@@ -167,7 +167,7 @@ A brief lists of their contributions are as follows:
 - Noah: Implemented AI players' interactions in GUI, UI design choices, AI player behaviour (Random), README
 - Benjamin: Wrote and implemented AI players and StrategyOne
 - Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players 
-- Jayden: 
+- Jayden: Rewrote the Table to be compatible with Java Event model, created Sequence Diagrams
 
 ## Known Issues and Failing Tests
 The new UNO Flip and AI tests passed in the previous test run (14 tests). The older milestone tests still need to be updated to use the new Card and Face classes and corrected imports before the full test suite can be run.
