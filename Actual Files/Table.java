@@ -60,6 +60,14 @@ public class Table{
     }
 
     /**
+     * This is an alternative constructor. It does not set anything, and just creates a new, empty, uninitialized Table.
+     * This is used for when we set up the game from a saved state. We will use setters and getters to make sure all the
+     * values are set correctly.
+     */
+    public Table(){
+    }
+
+    /**
      * Setup for the table that didn't make sense to place in the constructor
      */
     public void init(){
@@ -459,6 +467,10 @@ public class Table{
         return currentPlayer;
     }
 
+    public Deck getDeck(){
+        return this.deck;
+    }
+
     public Player getNextPlayer() {return players.get(Math.floorMod(players.indexOf(currentPlayer) + direction, players.size()));}
 
     /**
@@ -475,5 +487,24 @@ public class Table{
      */
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
+    }
+
+    public void setTotalPlayerCount(int n){
+        totalPlayerCount = n;
+    }
+
+    public void setFlipped(boolean f){
+        flipped = f;
+    }
+
+    public int getDir(){
+        return direction;
+    }
+    public void setDir(int d){
+        direction = d;
+    }
+
+    public void setCurrentPlayer(Player p){
+        currentPlayer = p;
     }
 }

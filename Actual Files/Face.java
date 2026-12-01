@@ -3,31 +3,42 @@ public class Face {
      * Represents the colour of the card.
      */
     public enum Colour{
-        RED, GREEN, BLUE, YELLOW, WILD,
-        PINK, TEAL, ORANGE, PURPLE
+        RED('r'), GREEN('g'), BLUE('b'), YELLOW('y'), WILD('w'),
+        PINK('k'), TEAL('t'), ORANGE('o'), PURPLE('p');
+
+        private final char letter;
+
+        Colour (char letter){
+            this.letter = letter;
+        }
+
+        public char getColourLetter(){return this.letter;}
     }
     /**
      * Represents the type of the card.
      */
     public enum Type{
-        SKIP(2, 20),
-        REVERSE(2, 20),
-        DRAW_ONE(4, 10),
-        WILD(0, 40), WILD_DRAW_TWO(7, 50), NUMBER(0, 0),
+        SKIP(2, 20, 's'),
+        REVERSE(2, 20, 'r'),
+        DRAW_ONE(4, 10, '1'),
+        WILD(0, 40, 'w'), WILD_DRAW_TWO(7, 50, '2'), NUMBER(0, 0, 'n'),
 
-        DRAW_FIVE(9, 20),
-        SKIP_ALL(9, 30),
-        DRAW_COLOUR(10, 60), FLIP(0, 20);
+        DRAW_FIVE(9, 20, '5'),
+        SKIP_ALL(9, 30, 'a'),
+        DRAW_COLOUR(10, 60, 'c'), FLIP(0, 20, 'f');
 
         private final int offensiveScore;
         private final int value;
+        private final char letter;
 
-        Type(int offensiveScore, int value){
+        Type(int offensiveScore, int value, char letter){
             this.offensiveScore = offensiveScore;
             this.value = value;
+            this.letter = letter;
         }
         public int getOffensiveScore(){return this.offensiveScore;}
         public int getValue(){return this.value;}
+        public char getTypeLetter(){return this.letter;}
     }
 
     private Colour colour;

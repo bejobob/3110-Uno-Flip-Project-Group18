@@ -151,4 +151,8 @@ public class Deck {
             }
         }
     }
+
+    public List<Card> getCardsInDeck(){
+        return this.cardsInDeck;
+    }
 }
