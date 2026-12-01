@@ -134,16 +134,23 @@ A brief lists of their contributions are as follows:
 - Justin: Improved GUI, implemented button actions, integrated MVC, added some popups
 - Jayden: Modified Table.java to be compatible with MVC format, created Sequence Diagrams
 
+### Milestone 3
+
+- Noah:
+- Benjamin: Wrote and implemented AI players and StrategyOne
+- Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players  
+- Jayden: 
+
 ## Known Issues and Failing Tests
 There are no known issues at the moment or failing tests
 
 ## Deliverables
 
-The Milestone 2 submission includes:~~~~
+The Milestone 3 submission includes:
 
-- Java files for the game logic, GUI, controller, and supporting interfaces
+- Java files for the game logic, GUI, controller, AI players, strategies and supporting interfaces
 - JUnit test files
 - UML class diagram
 - Sequence diagrams
 - README (the one you're reading right now)
-- Runnable `.jar` file containing the application and test code
+- Runnable `.jar` file containing the application, Java source files, and JUnit test source files
