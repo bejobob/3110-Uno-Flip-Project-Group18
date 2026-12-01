@@ -136,9 +136,9 @@ A brief lists of their contributions are as follows:
 
 ### Milestone 3
 
-- Noah:
+- Noah: Implemented AI players' interactions in GUI, UI design choices, AI player behaviour (Random)
 - Benjamin: Wrote and implemented AI players and StrategyOne
-- Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players  
+- Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players 
 - Jayden: 
 
 ## Known Issues and Failing Tests
