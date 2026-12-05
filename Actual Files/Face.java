@@ -21,11 +21,14 @@ public class Face {
         SKIP(2, 20, 's'),
         REVERSE(2, 20, 'r'),
         DRAW_ONE(4, 10, '1'),
-        WILD(0, 40, 'w'), WILD_DRAW_TWO(7, 50, '2'), NUMBER(0, 0, 'n'),
+        WILD(0, 40, 'w'), 
+        WILD_DRAW_TWO(7, 50, '2'), 
+        NUMBER(0, 0, 'n'),
 
         DRAW_FIVE(9, 20, '5'),
         SKIP_ALL(9, 30, 'a'),
-        DRAW_COLOUR(10, 60, 'c'), FLIP(0, 20, 'f');
+        DRAW_COLOUR(10, 60, 'c'), 
+        FLIP(0, 20, 'f');
 
         private final int offensiveScore;
         private final int value;
@@ -57,7 +60,7 @@ public class Face {
         if (type == Type.NUMBER){
             this.number = number;
         } else {
-            this.number = -1; // if the card doesn't have a number, we just set it to -1
+            this.number = 0; // if the card doesn't have a number, we just set it to -1
         }
     }
 

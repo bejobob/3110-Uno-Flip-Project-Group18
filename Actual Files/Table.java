@@ -65,6 +65,10 @@ public class Table{
      * values are set correctly.
      */
     public Table(){
+        players = new ArrayList<>();
+        deck = new Deck();
+        deck.getCardsInDeck().clear();
+        deck.getDiscard().clear();
     }
 
     /**
@@ -106,6 +110,11 @@ public class Table{
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
+        System.out.println(this);
+        String game = GameTextConverter.gameToText(this);
+        System.out.println(game);
+        System.out.println(GameTextConverter.textToGame(game));
+
     }
 
     /**
@@ -489,6 +498,10 @@ public class Table{
         return Collections.unmodifiableList(players);
     }
 
+    public List<Player> getModPlayers(){
+        return players;
+    }
+
     public void setTotalPlayerCount(int n){
         totalPlayerCount = n;
     }
@@ -519,5 +532,33 @@ public class Table{
 
     public void setCurrentPlayer(Player p){
         currentPlayer = p;
+    }
+
+    @Override 
+    public String toString(){
+        StringBuilder toReturn =  new StringBuilder();
+
+        toReturn.append("PLAYER COUNT: " + players.size() + "\n");
+        toReturn.append("AI PLAYER COUNT: " + aiPlayerCount + "\n");
+        toReturn.append("FLIPPED: " + flipped + "\n");
+        toReturn.append("TURN: " + players.indexOf(currentPlayer) + "\n");
+        toReturn.append("DIRECTION: " + direction + "\n");
+        for (int i = 0; i < totalPlayerCount; i++){
+            toReturn.append("PLAYER" + i + " CARDS: ");
+            for (Card card : players.get(i).getHand()){
+                toReturn.append(card + ", ");
+            }
+            toReturn.append("\n");
+        }
+
+        for (int i = 0; i < totalPlayerCount; i++){
+            toReturn.append("PLAYER" + i + " POINTS: " + players.get(i).getPoints() + "\n");
+        }
+
+        toReturn.append("DECK SIZE: " + deck.getCardsInDeck().size() + "\n");
+        toReturn.append("DISCARD SIZE: " + deck.getDiscard().size() + "\n");
+
+
+        return toReturn.toString();
     }
 }
