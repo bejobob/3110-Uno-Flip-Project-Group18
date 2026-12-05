@@ -116,6 +116,7 @@ public class GameTextConverter {
         int flipped = game.charAt(FLIPPED + numAI*2) - '0'; // FLIP
         int turn = game.charAt(TURN + numAI*2) - '0'; // CURRENT TURN
         int direction = game.charAt(DIR + numAI*2) - '0'; // DIRECTION
+        
 
         int aiCount = 0;
         for (int i = 0; i < numPlayers; i++){
@@ -125,6 +126,9 @@ public class GameTextConverter {
             }
             table.getPlayers().add(new Player(String.valueOf(i), i)); // PLAYERS AND AI PLAYERS
         }
+
+        table.setCurrentPlayer(table.getPlayers().get(turn));
+        table.setDir(direction);
 
         int hand = CARDS + 2*aiCount;
         int player = 0;
