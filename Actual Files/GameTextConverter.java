@@ -4,10 +4,8 @@ import java.util.ArrayList;
  * A class that takes a game state for an Uno game and turns it into a string for storage in a text file.
  * GameToText
  * @author Benjamin Kealey 101339153
- * @version December 01, 2026
+ * @version December 05, 2026
  */
-
-
 
 public class GameTextConverter {
 
@@ -20,6 +18,11 @@ public class GameTextConverter {
     private static final int DIR = 4;
     private static final int CARDS = 5;
     
+    /**
+     * Takes a game state and turns it into a string
+     * @param table the current state of the game
+     * @return a string representation of all the information needed to determin the game state
+     */
     public static String gameToText(Table table) {
         StringBuilder sb = new StringBuilder();
 
@@ -92,9 +95,12 @@ public class GameTextConverter {
 
         return sb.toString();
     }
-// info : [numPlayers][numAI][AIindex][AIstrat][flipped][turn][direction][p1Cards][p2Cards][p3Cards][p4Cards][p1Points][p2Points][p3Points][p4Points][deck][discard]
-// digs : [    1     ][  1  ]    3   ][   3   ][   1   ][ 1  ][    1    ][  112  ][  112  ][  112  ][  112  ][    3   ][    3   ][    3   ][    3   ][ 112][  112  ]
 
+    /**
+     * 
+     * @param game The string representation of the game with all the information needed to recreate it
+     * @return a Table, set up with all the information in Game.
+     */
     public static Table textToGame(String game){
         Table table = new Table();
 
@@ -157,6 +163,13 @@ public class GameTextConverter {
 
         return table;
     }
+
+    /**
+     * Determines which strategy an AIPlayer was using based off an interger value
+     * @param strat the integer representing the strategy
+     * @param table needed to innitialize a Strategy
+     * @return the strategy the ai player was using
+     */
     public static Strategy intToStrat(int strat, Table table){
         switch (strat) {
             case 1:
