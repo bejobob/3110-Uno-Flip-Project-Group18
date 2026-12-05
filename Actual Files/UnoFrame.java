@@ -1,6 +1,11 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import java.io.File;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,13 +15,23 @@ import java.util.List;
  *
  * @author Noah Bruce 101352106
  * @author Benjamin Kealey 101339153 (but mostly Noah, like really mostly him)
- * @version November 30 2026
+ * @version December 5 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
     private final List<JButton> cardsList;
     private final JButton drawCard;
     private final JButton playCard; // "Next Player" button (kept for compatibility)
     private final JButton unoButton;
+    private final JButton undoButton = new JButton("Undo");
+    private final JButton redoButton = new JButton("Redo");
+    private final JButton newGameButton = new JButton("New Game");
+    private final JMenuItem undoItem = new JMenuItem("Undo");
+    private final JMenuItem redoItem = new JMenuItem("Redo");
+    private final JMenuItem saveItem = new JMenuItem("Save Game...");
+    private final JMenuItem loadItem = new JMenuItem("Load Game...");
+    private final JMenuItem newGameItem = new JMenuItem("New Game");
+    private boolean milestone4Ready = false;
+    private boolean gameCommandInProgress = false;
     private final Dimension cardDimension = new Dimension(200, 280);
     Table model;
     private boolean roundOverShown = false;
@@ -27,7 +42,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private Card previousDiscard;
     private final java.util.IdentityHashMap<Card, String> aiCardNames = new java.util.IdentityHashMap<>();
     private final Timer aiTimer = new Timer(1000, e -> {
-        if (this.controller == null || !(model.getCurrentPlayer() instanceof AIPlayer)) return;
+        if (gameCommandInProgress || this.controller == null || model.isRoundOver() || model.isGameOver() || !(model.getCurrentPlayer() instanceof AIPlayer)) return;
         actingAI = model.getCurrentPlayer();
         previousDiscard = model.getTopCard();
         aiCardNames.clear();
@@ -150,6 +165,12 @@ public class UnoFrame extends JFrame implements UnoView {
         actionsPanel.add(drawCard);
         actionsPanel.add(unoButton);
         actionsPanel.add(playCard);
+        actionsPanel.add(undoButton);
+        actionsPanel.add(redoButton);
+        actionsPanel.add(newGameButton);
+        createGameMenu();
+        setGameControlsEnabled(false); //temporary, just until fully implemented
+        updateUndoRedoButtons(false, false);
 
         scoreboard = new JTextArea(3, 25);
         scoreboard.setEditable(false);
@@ -180,6 +201,127 @@ public class UnoFrame extends JFrame implements UnoView {
         settingUp = false;
         scheduleAITurn();
 
+    }
+
+    /** Creates the Milestone 4 menu and keyboard shortcuts. */
+    private void createGameMenu() {
+        JMenuBar menuBar = new JMenuBar();
+        JMenu fileMenu = new JMenu("File");
+        JMenu editMenu = new JMenu("Edit");
+        configureCommand(newGameItem, "NEW_GAME", KeyEvent.VK_N);
+        configureCommand(saveItem, "SAVE", KeyEvent.VK_S);
+        configureCommand(loadItem, "LOAD", KeyEvent.VK_O);
+        configureCommand(undoItem, "UNDO", KeyEvent.VK_Z);
+        configureCommand(redoItem, "REDO", KeyEvent.VK_Y);
+        configureCommand(newGameButton, "NEW_GAME", 0);
+        configureCommand(undoButton, "UNDO", 0);
+        configureCommand(redoButton, "REDO", 0);
+        fileMenu.add(newGameItem);
+        fileMenu.addSeparator();
+        fileMenu.add(saveItem);
+        fileMenu.add(loadItem);
+        editMenu.add(undoItem);
+        editMenu.add(redoItem);
+        menuBar.add(fileMenu);
+        menuBar.add(editMenu);
+        setJMenuBar(menuBar);
+    }
+
+    /** Routes new GUI commands to the existing controller. */
+    private void configureCommand(AbstractButton control, String command, int key) {
+        control.setActionCommand(command);
+        if (control instanceof JMenuItem item && key != 0) {
+            item.setAccelerator(KeyStroke.getKeyStroke(key, InputEvent.CTRL_DOWN_MASK));
+        }
+        control.addActionListener(e -> dispatchGameCommand(command));
+    }
+
+    /** Pauses automatic AI moves while a game-management command is processed. */
+    private void dispatchGameCommand(String command) {
+        if (!milestone4Ready || controller == null || gameCommandInProgress) return;
+        gameCommandInProgress = true;
+        aiTimer.stop();
+        try {
+            controller.actionPerformed(new ActionEvent(this, ActionEvent.ACTION_PERFORMED, command));
+        } finally {
+            gameCommandInProgress = false;
+            scheduleAITurn();
+        }
+    }
+
+    /**
+     * Enables the new controls once the controller implements their commands.
+     * @param enabled whether Milestone 4 commands are connected
+     */
+    public void setGameControlsEnabled(boolean enabled) {
+        milestone4Ready = enabled;
+        newGameButton.setEnabled(enabled);
+        newGameItem.setEnabled(enabled);
+        saveItem.setEnabled(enabled);
+        loadItem.setEnabled(enabled);
+        if (!enabled) updateUndoRedoButtons(false, false);
+    }
+
+    /**
+     * Updates both the menu items and buttons after a history change.
+     * @param canUndo whether a previous state exists
+     * @param canRedo whether a subsequent state exists
+     */
+    public void updateUndoRedoButtons(boolean canUndo, boolean canRedo) {
+        undoButton.setEnabled(milestone4Ready && canUndo);
+        undoItem.setEnabled(undoButton.isEnabled());
+        redoButton.setEnabled(milestone4Ready && canRedo);
+        redoItem.setEnabled(redoButton.isEnabled());
+    }
+
+    /** @return selected save file, or null if cancelled */
+    public File chooseSaveFile() {
+        JFileChooser chooser = createSaveChooser();
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return null;
+        File file = chooser.getSelectedFile();
+        if (!file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".uno")) {
+            file = new File(file.getPath() + ".uno");
+        }
+        if (file.exists() && JOptionPane.showConfirmDialog(this,
+                "Replace the existing save file?", "Confirm Save",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return null;
+        return file;
+    }
+
+    /** @return selected saved game, or null if cancelled */
+    public File chooseLoadFile() {
+        JFileChooser chooser = createSaveChooser();
+        return chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION
+                ? chooser.getSelectedFile() : null;
+    }
+
+    /** Creates a file chooser for UNO saved games. */
+    private JFileChooser createSaveChooser() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("UNO saved games (*.uno)", "uno"));
+        return chooser;
+    }
+
+    /** @return true if the player confirms starting a new game */
+    public boolean confirmNewGame() {
+        return model.isGameOver() || JOptionPane.showConfirmDialog(this,
+                "Start a new game? Current progress will be lost unless saved.",
+                "New Game", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+    }
+
+    /** @return true if the player confirms replacing the current game */
+    public boolean confirmLoadGame() {
+        return JOptionPane.showConfirmDialog(this,
+                "Load a saved game and replace current progress?", "Load Game",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+    }
+
+    /**
+     * Displays a game-management error.
+     * @param message description of the error
+     */
+    public void showGameError(String message) {
+        JOptionPane.showMessageDialog(this, message, "UNO Flip", JOptionPane.ERROR_MESSAGE);
     }
 
     /**
@@ -346,13 +488,14 @@ public class UnoFrame extends JFrame implements UnoView {
 
         boolean aiTurn = player instanceof AIPlayer && !event.isRoundOver() && !event.isGameOver();
         updateCardDisplay(aiTurn ? new ArrayList<>() : hand);
+        for (JButton button : cardsList) button.setEnabled(!aiTurn && !event.isRoundOver() && !event.isGameOver());
         drawCard.setEnabled(!aiTurn && !event.isRoundOver() && !event.isGameOver());
         unoButton.setEnabled(drawCard.isEnabled());
         playCard.setEnabled(event.isRoundOver() && !event.isGameOver());
         applyTheme();
 
         if (event.isGameOver()) {
-            setStatusMessage("Game Over!");
+            setStatusMessage("Game Over!" + (milestone4Ready ? " Start a New Game to play again." : ""));
         }
         else if (event.isRoundOver()) {
             setStatusMessage("Round Over!");
@@ -388,7 +531,8 @@ public class UnoFrame extends JFrame implements UnoView {
             if (event.isGameOver()) {
                 JOptionPane.showMessageDialog(this,
                         "Player " + (winner.getTurn() + 1) + " wins the game!"
-                                + "\nFinal Score: " + winner.getPoints() + " points",
+                                + "\nFinal Score: " + winner.getPoints() + " points"
+                                + (milestone4Ready ? "\nClick New Game to play again." : ""),
                         "Game Over",
                         JOptionPane.INFORMATION_MESSAGE);
             }
@@ -426,7 +570,7 @@ public class UnoFrame extends JFrame implements UnoView {
 
     /** Schedules one AI move after the current event has finished. */
     private void scheduleAITurn() {
-        if (!settingUp && isDisplayable() && model.getCurrentPlayer() instanceof AIPlayer
+        if (!settingUp && !gameCommandInProgress && isDisplayable() && model.getCurrentPlayer() instanceof AIPlayer
                 && !model.isRoundOver() && !model.isGameOver()) {
             if (!aiTimer.isRunning()) aiTimer.start();
         } else aiTimer.stop();
@@ -434,6 +578,7 @@ public class UnoFrame extends JFrame implements UnoView {
 
     private void applyTheme() {
         themeComponent(getContentPane());
+        if (getJMenuBar() != null) themeComponent(getJMenuBar());
         Card top = model.getTopCard();
         if (top != null) {
             Color c = top.getAWTColour();

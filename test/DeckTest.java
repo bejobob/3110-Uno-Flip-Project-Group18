@@ -1,7 +1,5 @@
 import org.junit.Test;
 
-import stuff.Card;
-import stuff.Deck;
 
 import static org.junit.Assert.*;
 import java.util.HashMap;
@@ -15,10 +13,10 @@ import java.util.Map;
 public class DeckTest {
 
     @Test
-    public void newDeckContains108Cards() {
+    public void newDeckContains116Cards() {
         Deck deck = new Deck();
 
-        assertEquals(108, deck.getSize());
+        assertEquals(116, deck.getSize());
     }
 
     @Test
@@ -27,14 +25,14 @@ public class DeckTest {
 
         deck.drawCard();
 
-        assertEquals(107, deck.getSize());
+        assertEquals(115, deck.getSize());
     }
 
     @Test
     public void drawingAllCardsEmptiesDeck() {
         Deck deck = new Deck();
 
-        for (int i = 0; i < 108; i++) {
+        for (int i = 0; i < 116; i++) {
             assertNotNull(deck.drawCard());
         }
 
@@ -46,33 +44,34 @@ public class DeckTest {
         Deck deck = new Deck();
         Map<String, Integer> counts = new HashMap<String, Integer>();
 
-        for (int i = 0; i < 108; i++) {
+        for (int i = 0; i < 116; i++) {
             Card card = deck.drawCard();
-            String key = card.getNormalColour() + ":" + card.getNormalType() + ":" + card.getNumber();
+            String key = card.getColour() + ":" + card.getType() + ":" + card.getNumber();
             counts.put(key, counts.containsKey(key) ? counts.get(key) + 1 : 1);
         }
 
-        for (Card.Colour colour : new Card.Colour[] {
-                Card.Colour.RED, Card.Colour.GREEN,
-                Card.Colour.BLUE, Card.Colour.YELLOW }) {
+        for (Face.Colour colour : new Face.Colour[] {
+                Face.Colour.RED, Face.Colour.GREEN,
+                Face.Colour.BLUE, Face.Colour.YELLOW }) {
 
             assertEquals(Integer.valueOf(1),
-                    counts.get(colour + ":" + Card.Type.NUMBER + ":0"));
+                    counts.get(colour + ":" + Face.Type.NUMBER + ":0"));
 
             for (int number = 1; number <= 9; number++) {
                 assertEquals(Integer.valueOf(2),
-                        counts.get(colour + ":" + Card.Type.NUMBER + ":" + number));
+                        counts.get(colour + ":" + Face.Type.NUMBER + ":" + number));
             }
 
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.SKIP + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.REVERSE + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Card.Type.DRAW_ONE + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.SKIP + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.REVERSE + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.DRAW_ONE + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.FLIP + ":-1"));
         }
 
         assertEquals(Integer.valueOf(4),
-                counts.get(Card.Colour.WILD + ":" + Card.Type.WILD + ":-1"));
+                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD + ":-1"));
         assertEquals(Integer.valueOf(4),
-                counts.get(Card.Colour.WILD + ":" + Card.Type.WILD_DRAW_TWO + ":-1"));
+                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD_DRAW_TWO + ":-1"));
     }
 
     @Test
@@ -81,7 +80,7 @@ public class DeckTest {
 
         deck.discardCard(null);
 
-        assertEquals(108, deck.getSize());
+        assertEquals(116, deck.getSize());
     }
 
     @Test

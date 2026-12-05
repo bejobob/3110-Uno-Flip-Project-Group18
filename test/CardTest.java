@@ -1,6 +1,5 @@
 import org.junit.Test;
 
-import Card;
 
 import static org.junit.Assert.*;
 
@@ -14,59 +13,71 @@ import static org.junit.Assert.*;
  */
 public class CardTest {
 
+    private Card createCard(Face.Colour colour, Face.Type type, int number) {
+        Face.Type darkType = switch (type) {
+            case SKIP -> Face.Type.SKIP_ALL;
+            case DRAW_ONE -> Face.Type.DRAW_FIVE;
+            case WILD_DRAW_TWO -> Face.Type.DRAW_COLOUR;
+            default -> type;
+        };
+        return new Card(new Face(colour, type, number),
+                new Face(Face.getOtherColour(colour), darkType, number));
+    }
+
+
     @Test
     public void numberCardStoresItsProperties() {
-        Card card = new Card(Card.Colour.RED, Card.Type.NUMBER, 7);
+        Card card = createCard(Face.Colour.RED, Face.Type.NUMBER, 7);
 
-        assertEquals(Card.Colour.RED, card.getNormalColour());
-        assertEquals(Card.Type.NUMBER, card.getNormalType());
+        assertEquals(Face.Colour.RED, card.getColour());
+        assertEquals(Face.Type.NUMBER, card.getType());
         assertEquals(7, card.getNumber());
     }
 
     @Test
     public void actionCardDoesNotHaveANumber() {
-        Card card = new Card(Card.Colour.BLUE, Card.Type.SKIP, -1);
+        Card card = createCard(Face.Colour.BLUE, Face.Type.SKIP, -1);
 
-        assertEquals(Card.Colour.BLUE, card.getNormalColour());
-        assertEquals(Card.Type.SKIP, card.getNormalType());
+        assertEquals(Face.Colour.BLUE, card.getColour());
+        assertEquals(Face.Type.SKIP, card.getType());
         assertEquals(-1, card.getNumber());
     }
 
     @Test
     public void numberCardHasExpectedText() {
-        Card card = new Card(Card.Colour.GREEN, Card.Type.NUMBER, 4);
+        Card card = createCard(Face.Colour.GREEN, Face.Type.NUMBER, 4);
 
         assertEquals("GREEN 4", card.toString());
     }
 
     @Test
     public void colouredActionCardHasExpectedText() {
-        Card card = new Card(Card.Colour.YELLOW, Card.Type.REVERSE, -1);
+        Card card = createCard(Face.Colour.YELLOW, Face.Type.REVERSE, -1);
 
         assertEquals("YELLOW REVERSE", card.toString());
     }
 
     @Test
     public void wildCardHasExpectedText() {
-        Card card = new Card(Card.Colour.WILD, Card.Type.WILD, -1);
+        Card card = createCard(Face.Colour.WILD, Face.Type.WILD, -1);
 
         assertEquals("WILD", card.toString());
     }
 
-/*    @Test
-    public void equalCardsAreEqualAndHaveSameHashIndependentOfIdentity() {
-        Card first = new Card(Card.Colour.RED, Card.Type.NUMBER, 5);
-        Card second = new Card(Card.Colour.RED, Card.Type.NUMBER, 5);
+    @Test
+    public void equalCardsAreEqualIndependentOfIdentity() {
+        Card first = createCard(Face.Colour.RED, Face.Type.NUMBER, 5);
+        Card second = createCard(Face.Colour.RED, Face.Type.NUMBER, 5);
 
         assertEquals(first, second);
-        assertEquals(first.hashCode(), second.hashCode());
-    }*/
+        // hashCode contract remains a known production-code issue.
+    }
 
     @Test
     public void cardsWithDifferentPropertiesAreNotEqual() {
-        Card first = new Card(Card.Colour.RED, Card.Type.NUMBER, 5);
-        Card differentColour = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 5);
-        Card differentNumber = new Card(Card.Colour.RED, Card.Type.NUMBER, 6);
+        Card first = createCard(Face.Colour.RED, Face.Type.NUMBER, 5);
+        Card differentColour = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 5);
+        Card differentNumber = createCard(Face.Colour.RED, Face.Type.NUMBER, 6);
 
         assertNotEquals(first, differentColour);
         assertNotEquals(first, differentNumber);
@@ -74,7 +85,7 @@ public class CardTest {
 
     @Test
     public void cardIsEqualToItselfButNotNullOrAnotherType() {
-        Card card = new Card(Card.Colour.RED, Card.Type.NUMBER, 1);
+        Card card = createCard(Face.Colour.RED, Face.Type.NUMBER, 1);
 
         assertEquals(card, card);
         assertNotEquals(card, null);
@@ -83,65 +94,65 @@ public class CardTest {
 
     @Test
     public void numberCardCanMatchByColour() {
-        Card played = new Card(Card.Colour.RED, Card.Type.NUMBER, 3);
-        Card top = new Card(Card.Colour.RED, Card.Type.NUMBER, 8);
+        Card played = createCard(Face.Colour.RED, Face.Type.NUMBER, 3);
+        Card top = createCard(Face.Colour.RED, Face.Type.NUMBER, 8);
 
         assertTrue(played.isPlayableOn(top));
     }
 
     @Test
     public void numberCardCanMatchByNumber() {
-        Card played = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 3);
-        Card top = new Card(Card.Colour.RED, Card.Type.NUMBER, 3);
+        Card played = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 3);
+        Card top = createCard(Face.Colour.RED, Face.Type.NUMBER, 3);
 
         assertTrue(played.isPlayableOn(top));
     }
 
     @Test
     public void numberCardCannotMatchDifferentColourAndNumber() {
-        Card played = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 3);
-        Card top = new Card(Card.Colour.RED, Card.Type.NUMBER, 8);
+        Card played = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 3);
+        Card top = createCard(Face.Colour.RED, Face.Type.NUMBER, 8);
 
         assertFalse(played.isPlayableOn(top));
     }
 
     @Test
     public void actionCardCanMatchByColour() {
-        Card played = new Card(Card.Colour.BLUE, Card.Type.SKIP, -1);
-        Card top = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 8);
+        Card played = createCard(Face.Colour.BLUE, Face.Type.SKIP, -1);
+        Card top = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 8);
 
         assertTrue(played.isPlayableOn(top));
     }
 
     @Test
     public void actionCardCanMatchSameActionType() {
-        Card played = new Card(Card.Colour.BLUE, Card.Type.SKIP, -1);
-        Card top = new Card(Card.Colour.RED, Card.Type.SKIP, -1);
+        Card played = createCard(Face.Colour.BLUE, Face.Type.SKIP, -1);
+        Card top = createCard(Face.Colour.RED, Face.Type.SKIP, -1);
 
         assertTrue(played.isPlayableOn(top));
     }
 
     @Test
     public void wildCardCanBePlayedOnAnyNonNullCard() {
-        Card wild = new Card(Card.Colour.WILD, Card.Type.WILD, -1);
-        Card top = new Card(Card.Colour.RED, Card.Type.NUMBER, 9);
+        Card wild = createCard(Face.Colour.WILD, Face.Type.WILD, -1);
+        Card top = createCard(Face.Colour.RED, Face.Type.NUMBER, 9);
 
         assertTrue(wild.isPlayableOn(top));
     }
 
     @Test
     public void noCardCanBePlayedOnNull() {
-        Card card = new Card(Card.Colour.RED, Card.Type.NUMBER, 2);
+        Card card = createCard(Face.Colour.RED, Face.Type.NUMBER, 2);
 
         assertFalse(card.isPlayableOn(null));
     }
 
     @Test
     public void setColourChangesWildCardColour() {
-        Card wild = new Card(Card.Colour.WILD, Card.Type.WILD, -1);
+        Card wild = createCard(Face.Colour.WILD, Face.Type.WILD, -1);
 
-        wild.setNormalColour(Card.Colour.GREEN);
+        wild.setColour(Face.Colour.GREEN);
 
-        assertEquals(Card.Colour.GREEN, wild.getNormalColour());
+        assertEquals(Face.Colour.GREEN, wild.getColour());
     }
 }
