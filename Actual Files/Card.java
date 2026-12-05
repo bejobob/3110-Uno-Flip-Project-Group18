@@ -23,6 +23,22 @@ public class Card{
         this.currentFace = normalFace;
     }
 
+    public Card (char colourLetter, char typeLetter, int number, int flip){
+        
+        for (Face.Colour colour : Face.Colour.values()){
+            if (colour.getColourLetter() == colourLetter){
+                for (Face.Type type : Face.Type.values()){
+                    if (type.getTypeLetter() == typeLetter){
+                        this.normalFace = new Face(colour, type, number);
+                        this.flipFace = new Face(Face.getOtherColour(colour), Face.getOtherType(type), number);
+                        this.currentFace = (flip == 0)? this.normalFace : this.flipFace;
+                    }
+                }
+                
+            }
+        }
+    }
+
     /**
      * Getters for the card's properties
      */

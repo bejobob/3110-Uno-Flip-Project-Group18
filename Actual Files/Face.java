@@ -83,6 +83,21 @@ public class Face {
         };
     }
 
+    public static Type getOtherType(Type type){
+        return switch (type){
+            case SKIP -> Type.SKIP_ALL;
+            case REVERSE -> Type.REVERSE;
+            case DRAW_ONE-> Type.DRAW_FIVE;
+            case WILD_DRAW_TWO-> Type.DRAW_COLOUR;
+            case WILD -> Type.WILD;
+            case DRAW_FIVE -> Type.DRAW_ONE;
+            case SKIP_ALL -> Type.SKIP;
+            case DRAW_COLOUR -> Type.WILD_DRAW_TWO;
+            case FLIP -> Type.FLIP;
+            default -> Type.NUMBER;
+        };
+    }
+
     public Type getType(){
         return type;
     }

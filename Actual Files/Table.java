@@ -20,7 +20,7 @@ public class Table{
     //private List<AIPlayer> aiPlayers;
     private Deck deck;
     //private int playerCount;
-    //private int aiPlayerCount;
+    private int aiPlayerCount;
     private int totalPlayerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
@@ -44,7 +44,7 @@ public class Table{
     public Table(int playerCount, int aiPlayerCount, String[] strategies){
         this.players = new ArrayList<>();
         //this.playerCount = playerCount;
-        //this.aiPlayerCount = aiPlayerCount;
+        this.aiPlayerCount = aiPlayerCount;
         totalPlayerCount = playerCount + aiPlayerCount;
         called_uno = false;
         for (int i = 0; i < playerCount; i++) {
@@ -502,6 +502,19 @@ public class Table{
     }
     public void setDir(int d){
         direction = d;
+    }
+
+    public int getNumAi(){
+        return aiPlayerCount;
+    }
+    public ArrayList<Integer> getAiIndex(){
+        ArrayList<Integer> toReturn = new ArrayList<>();
+        for (Player player : players){
+            if (player instanceof AIPlayer){
+                toReturn.add(players.indexOf(player));
+            }
+        }
+        return toReturn;
     }
 
     public void setCurrentPlayer(Player p){
