@@ -1,0 +1,3 @@
+# exclude these files from git
+.idea/workspace.xml
+.idea/shelf/
