@@ -20,7 +20,7 @@ public class Table{
     //private List<AIPlayer> aiPlayers;
     private Deck deck;
     //private int playerCount;
-    //private int aiPlayerCount;
+    private int aiPlayerCount;
     private int totalPlayerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
     private Player currentPlayer;
@@ -44,7 +44,7 @@ public class Table{
     public Table(int playerCount, int aiPlayerCount, String[] strategies){
         this.players = new ArrayList<>();
         //this.playerCount = playerCount;
-        //this.aiPlayerCount = aiPlayerCount;
+        this.aiPlayerCount = aiPlayerCount;
         totalPlayerCount = playerCount + aiPlayerCount;
         called_uno = false;
         for (int i = 0; i < playerCount; i++) {
@@ -57,6 +57,18 @@ public class Table{
         }
 
         init();
+    }
+
+    /**
+     * This is an alternative constructor. It does not set anything, and just creates a new, empty, uninitialized Table.
+     * This is used for when we set up the game from a saved state. We will use setters and getters to make sure all the
+     * values are set correctly.
+     */
+    public Table(){
+        players = new ArrayList<>();
+        deck = new Deck();
+        deck.getCardsInDeck().clear();
+        deck.getDiscard().clear();
     }
 
     /**
@@ -98,6 +110,11 @@ public class Table{
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
+        System.out.println(this);
+        String game = GameTextConverter.gameToText(this);
+        System.out.println(game);
+        System.out.println(GameTextConverter.textToGame(game));
+
     }
 
     /**
@@ -459,6 +476,10 @@ public class Table{
         return currentPlayer;
     }
 
+    public Deck getDeck(){
+        return this.deck;
+    }
+
     public Player getNextPlayer() {return players.get(Math.floorMod(players.indexOf(currentPlayer) + direction, players.size()));}
 
     /**
@@ -475,5 +496,69 @@ public class Table{
      */
     public List<Player> getPlayers() {
         return Collections.unmodifiableList(players);
+    }
+
+    public List<Player> getModPlayers(){
+        return players;
+    }
+
+    public void setTotalPlayerCount(int n){
+        totalPlayerCount = n;
+    }
+
+    public void setFlipped(boolean f){
+        flipped = f;
+    }
+
+    public int getDir(){
+        return direction;
+    }
+    public void setDir(int d){
+        direction = d;
+    }
+
+    public int getNumAi(){
+        return aiPlayerCount;
+    }
+    public ArrayList<Integer> getAiIndex(){
+        ArrayList<Integer> toReturn = new ArrayList<>();
+        for (Player player : players){
+            if (player instanceof AIPlayer){
+                toReturn.add(players.indexOf(player));
+            }
+        }
+        return toReturn;
+    }
+
+    public void setCurrentPlayer(Player p){
+        currentPlayer = p;
+    }
+
+    @Override 
+    public String toString(){
+        StringBuilder toReturn =  new StringBuilder();
+
+        toReturn.append("PLAYER COUNT: " + players.size() + "\n");
+        toReturn.append("AI PLAYER COUNT: " + aiPlayerCount + "\n");
+        toReturn.append("FLIPPED: " + flipped + "\n");
+        toReturn.append("TURN: " + players.indexOf(currentPlayer) + "\n");
+        toReturn.append("DIRECTION: " + direction + "\n");
+        for (int i = 0; i < totalPlayerCount; i++){
+            toReturn.append("PLAYER" + i + " CARDS: ");
+            for (Card card : players.get(i).getHand()){
+                toReturn.append(card + ", ");
+            }
+            toReturn.append("\n");
+        }
+
+        for (int i = 0; i < totalPlayerCount; i++){
+            toReturn.append("PLAYER" + i + " POINTS: " + players.get(i).getPoints() + "\n");
+        }
+
+        toReturn.append("DECK SIZE: " + deck.getCardsInDeck().size() + "\n");
+        toReturn.append("DISCARD SIZE: " + deck.getDiscard().size() + "\n");
+
+
+        return toReturn.toString();
     }
 }

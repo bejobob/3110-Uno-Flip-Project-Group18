@@ -137,6 +137,11 @@ public class Deck {
         return discardedCards;
     }
 
+    public List<Card> getCardsInDeck(Card card){
+        return cardsInDeck;
+    }
+
+
     /**
      * A function useful for testing. It forces a specific card to the top of the deck, guarenteeing that it will
      * be drawn next.
@@ -150,5 +155,9 @@ public class Deck {
                 return;
             }
         }
+    }
+
+    public List<Card> getCardsInDeck(){
+        return this.cardsInDeck;
     }
 }
