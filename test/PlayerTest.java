@@ -1,7 +1,5 @@
 import org.junit.Test;
 
-import stuff.Card;
-import stuff.Player;
 
 import static org.junit.Assert.*;
 
@@ -11,6 +9,18 @@ import static org.junit.Assert.*;
  * @version November 2nd 2026
  */
 public class PlayerTest {
+
+    private Card createCard(Face.Colour colour, Face.Type type, int number) {
+        Face.Type darkType = switch (type) {
+            case SKIP -> Face.Type.SKIP_ALL;
+            case DRAW_ONE -> Face.Type.DRAW_FIVE;
+            case WILD_DRAW_TWO -> Face.Type.DRAW_COLOUR;
+            default -> type;
+        };
+        return new Card(new Face(colour, type, number),
+                new Face(Face.getOtherColour(colour), darkType, number));
+    }
+
 
     @Test
     public void constructorStoresNameAndTurnOrder() {
@@ -30,7 +40,7 @@ public class PlayerTest {
     @Test
     public void addingCardIncreasesHandSize() {
         Player player = new Player("Alex", 0);
-        Card card = new Card(Card.Colour.RED, Card.Type.NUMBER, 5);
+        Card card = createCard(Face.Colour.RED, Face.Type.NUMBER, 5);
 
         player.addCardToHand(card);
 
@@ -42,9 +52,9 @@ public class PlayerTest {
     public void playerCanHoldMultipleCards() {
         Player player = new Player("Alex", 0);
 
-        player.addCardToHand(new Card(Card.Colour.RED, Card.Type.NUMBER, 1));
-        player.addCardToHand(new Card(Card.Colour.BLUE, Card.Type.SKIP, -1));
-        player.addCardToHand(new Card(Card.Colour.WILD, Card.Type.WILD, -1));
+        player.addCardToHand(createCard(Face.Colour.RED, Face.Type.NUMBER, 1));
+        player.addCardToHand(createCard(Face.Colour.BLUE, Face.Type.SKIP, -1));
+        player.addCardToHand(createCard(Face.Colour.WILD, Face.Type.WILD, -1));
 
         assertEquals(3, player.getHand().size());
     }
@@ -52,8 +62,8 @@ public class PlayerTest {
     @Test
     public void playingCardRemovesAndReturnsCorrectCard() {
         Player player = new Player("Alex", 0);
-        Card first = new Card(Card.Colour.RED, Card.Type.NUMBER, 1);
-        Card second = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 2);
+        Card first = createCard(Face.Colour.RED, Face.Type.NUMBER, 1);
+        Card second = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 2);
         player.addCardToHand(first);
         player.addCardToHand(second);
 
@@ -67,8 +77,8 @@ public class PlayerTest {
     @Test
     public void playingFirstCardRemovesFirstCard() {
         Player player = new Player("Alex", 0);
-        Card first = new Card(Card.Colour.RED, Card.Type.NUMBER, 1);
-        Card second = new Card(Card.Colour.BLUE, Card.Type.NUMBER, 2);
+        Card first = createCard(Face.Colour.RED, Face.Type.NUMBER, 1);
+        Card second = createCard(Face.Colour.BLUE, Face.Type.NUMBER, 2);
         player.addCardToHand(first);
         player.addCardToHand(second);
 
@@ -86,7 +96,7 @@ public class PlayerTest {
     @Test(expected = IndexOutOfBoundsException.class)
     public void playingCardPastEndOfHandThrowsException() {
         Player player = new Player("Alex", 0);
-        player.addCardToHand(new Card(Card.Colour.RED, Card.Type.NUMBER, 1));
+        player.addCardToHand(createCard(Face.Colour.RED, Face.Type.NUMBER, 1));
 
         player.playCard(1);
     }

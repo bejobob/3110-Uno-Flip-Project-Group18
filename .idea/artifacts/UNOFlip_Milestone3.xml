@@ -1,0 +1,33 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="UNOFlip_Milestone3">
+    <output-path>$PROJECT_DIR$/out/artifacts/UNOFlip_Milestone3</output-path>
+    <root id="archive" name="3110-Uno-Flip-Project.jar">
+      <element id="module-output" name="3110-Uno-Flip-Project" />
+      <element id="library" level="project" name="App" />
+      <element id="directory" name="src">
+        <element id="directory" name="tests">
+          <element id="file-copy" path="$PROJECT_DIR$/test/AIPlayerTest.java" />
+          <element id="file-copy" path="$PROJECT_DIR$/test/CardTest.java" />
+          <element id="file-copy" path="$PROJECT_DIR$/test/DeckTest.java" />
+          <element id="file-copy" path="$PROJECT_DIR$/test/PlayerTest.java" />
+          <element id="file-copy" path="$PROJECT_DIR$/test/TableTest.java" />
+          <element id="file-copy" path="$PROJECT_DIR$/test/UnoFlipTest.java" />
+        </element>
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/AIPlayer.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Card.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Deck.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Face.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Player.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/RandomStrategy.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Strategy.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/StrategyOne.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/Table.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/UnoController.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/UnoEvent.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/UnoFrame.java" />
+        <element id="file-copy" path="$PROJECT_DIR$/Actual Files/UnoView.java" />
+      </element>
+      <element id="dir-copy" path="$PROJECT_DIR$/out/test/3110-Uno-Flip-Project-Group18" />
+    </root>
+  </artifact>
+</component>
