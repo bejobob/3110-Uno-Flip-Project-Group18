@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.nio.file.Paths;
 
 /**
  * The controller for the Uno game
@@ -84,6 +86,17 @@ public class UnoController implements ActionListener {
                         + " | Chosen colour: " + chosenColour);
                 table.playCard(index, selectedCard.getColour(), chosenColour);
                 break;
+            case "SAVE":
+                break;
+            case "LOAD":
+                break;
+            case "UNDO":
+                break;
+            case "REDO":
+                break;
+            case "NEW_GAME":
+                break;
+            
         }
     }
 
