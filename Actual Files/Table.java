@@ -10,7 +10,7 @@ import java.util.ArrayList;
  * @author Jayden Lin 101342813,
  * @author Justin Sy 101265596
  * @author Noah Bruce 101352106
- * @version November 30, 2026
+ * @version December 07, 2026
  */
 
 public class Table{
@@ -110,10 +110,7 @@ public class Table{
                 deck.reshuffleDeck(deck.getDiscard());
             }
         }
-        System.out.println(this);
-        String game = GameTextConverter.gameToText(this);
-        System.out.println(game);
-        System.out.println(GameTextConverter.textToGame(game));
+        // M4 FIX (Noah): Removed temporary converter debug output.
 
     }
 
@@ -517,6 +514,12 @@ public class Table{
         direction = d;
     }
 
+    /** M4 FIX (Noah): Restore the saved AI count. */
+    public void setAiPlayerCount(int count) { aiPlayerCount = count; }
+
+    /** Removes a listener when replacing a loaded model. */
+    public void removeUnoView(UnoView view) { views.remove(view); }
+
     public int getNumAi(){
         return aiPlayerCount;
     }
@@ -534,7 +537,7 @@ public class Table{
         currentPlayer = p;
     }
 
-    @Override 
+    @Override
     public String toString(){
         StringBuilder toReturn =  new StringBuilder();
 
