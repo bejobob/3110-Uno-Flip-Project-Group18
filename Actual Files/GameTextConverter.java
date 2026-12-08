@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 /**
  * A class that takes a game state for an Uno game and turns it into a string for storage in a text file.
  * GameToText
@@ -11,7 +9,11 @@ import java.util.ArrayList;
 public class GameTextConverter {
 
     // M4 FIX (Noah): delimit variable-length fields and save both faces.
-    /** Converts a complete game state to text. */
+    /**
+     * Converts a complete game state to text.
+     * @param table a Table object that contains all the information needed to store the game state
+     * @return a string representation of the game state
+     */
     public static String gameToText(Table table) {
         StringBuilder sb = new StringBuilder("UNO4|" );
         sb.append(table.getPlayers().size()).append('|')
@@ -33,6 +35,12 @@ public class GameTextConverter {
     }
 
     // M4 FIX (Noah): Preserve both faces, including selected wild colours.
+    /**
+     * Adds both faces of each Card in a List to the provided Stringbuilder
+     * @param sb the stringbuilder
+     * @param cards a List of Cards
+     * @param flipped whether or not the current face of the card is the flipped face or not
+     */
     private static void appendCards(StringBuilder sb, java.util.List<Card> cards, boolean flipped) {
         for (Card c : cards) {
             appendFace(sb, c.getNormalFace());
@@ -41,12 +49,22 @@ public class GameTextConverter {
         sb.append('z').append('|');
     }
 
+    /**
+     * Appends a Card Face to the provided StringBuilder
+     * @param sb the StringBuilder
+     * @param f the Face
+     */
     private static void appendFace(StringBuilder sb, Face f) {
         sb.append(f.getColour().getColourLetter()).append(f.getType().getTypeLetter()).append(f.getNumber());
     }
 
-    /** Restores a game, rejecting malformed or unsupported saved text. */
-    public static Table textToGame(String game) {
+    /**
+     * Restores a game, rejecting malformed or unsupported saved text.
+     * @param game the string representation of a game
+     * @return a newly made Table with all of the set values the String representation specifies
+     * @throws IllegalArgumentException
+     */
+    public static Table textToGame(String game) throws IllegalArgumentException{
         try {
             String[] fields = game.strip().split("\\|", -1);
             int i = 0;
@@ -89,12 +107,25 @@ public class GameTextConverter {
         }
     }
 
-    private static boolean readBoolean(String value) {
+    /**
+     * reads a string representation of "true" or "false" and returns the boolean equivalent
+     * @param value the string
+     * @return true or false, depending on the contents of value
+     * @throws IllegalArgumentException
+     */
+    private static boolean readBoolean(String value) throws IllegalArgumentException {
         if (!value.equals("true") && !value.equals("false")) throw new IllegalArgumentException("Invalid boolean");
         return Boolean.parseBoolean(value);
     }
 
-    private static void readCards(String text, java.util.List<Card> cards, boolean flipped) {
+    /**
+     * Reads the string representations of a number of cards, creates the corresponding Card objects, and adds them to a given list
+     * @param text the String representation of the cards
+     * @param cards the list of cards to have the Cards appended to
+     * @param flipped whether or not the current face of the cards should be flipped
+     * @throws IllegalArgumentException
+     */
+    private static void readCards(String text, java.util.List<Card> cards, boolean flipped) throws IllegalArgumentException {
         if (!text.endsWith("z") || (text.length() - 1) % 6 != 0) throw new IllegalArgumentException("Invalid card list");
         for (int i = 0; i < text.length() - 1; i += 6) {
             Card c = new Card(readFace(text, i), readFace(text, i + 3));
@@ -103,7 +134,15 @@ public class GameTextConverter {
         }
     }
 
-    private static Face readFace(String text, int i) {
+
+    /**
+     * Reads the String representation of a Face and returns the equivalent Face object
+     * @param text the String representation of the Face
+     * @param i the index of the desired Face in the string
+     * @return a Face object equivalent to the string representation in text
+     * @throws IllegalArgumentException
+     */
+    private static Face readFace(String text, int i) throws IllegalArgumentException {
         Face.Colour colour = null;
         Face.Type type = null;
         for (Face.Colour c : Face.Colour.values()) if (c.getColourLetter() == text.charAt(i)) colour = c;
