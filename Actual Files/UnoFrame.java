@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author Noah Bruce 101352106
  * @author Benjamin Kealey 101339153 (but mostly Noah, like really mostly him)
- * @version December 5 2026
+ * @version December 7, 2026
  */
 public class UnoFrame extends JFrame implements UnoView {
     private final List<JButton> cardsList;
@@ -24,6 +24,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private final JButton unoButton;
     private final JButton undoButton = new JButton("Undo");
     private final JButton redoButton = new JButton("Redo");
+    private final JButton resumeButton = new JButton("Resume AI");
     private final JButton newGameButton = new JButton("New Game");
     private final JMenuItem undoItem = new JMenuItem("Undo");
     private final JMenuItem redoItem = new JMenuItem("Redo");
@@ -42,7 +43,7 @@ public class UnoFrame extends JFrame implements UnoView {
     private Card previousDiscard;
     private final java.util.IdentityHashMap<Card, String> aiCardNames = new java.util.IdentityHashMap<>();
     private final Timer aiTimer = new Timer(1000, e -> {
-        if (gameCommandInProgress || this.controller == null || model.isRoundOver() || model.isGameOver() || !(model.getCurrentPlayer() instanceof AIPlayer)) return;
+        if (gameCommandInProgress || historyPaused() || this.controller == null || model.isRoundOver() || model.isGameOver() || !(model.getCurrentPlayer() instanceof AIPlayer)) return;
         actingAI = model.getCurrentPlayer();
         previousDiscard = model.getTopCard();
         aiCardNames.clear();
@@ -167,9 +168,15 @@ public class UnoFrame extends JFrame implements UnoView {
         actionsPanel.add(playCard);
         actionsPanel.add(undoButton);
         actionsPanel.add(redoButton);
+        actionsPanel.add(resumeButton);
+        resumeButton.setEnabled(false);
+        resumeButton.addActionListener(e -> {
+            if (controller instanceof UnoController c) c.resumePlay();
+            scheduleAITurn();
+        });
         actionsPanel.add(newGameButton);
         createGameMenu();
-        setGameControlsEnabled(false); //temporary, just until fully implemented
+        setGameControlsEnabled(true); // Save, Load and New Game are connected
         updateUndoRedoButtons(false, false);
 
         scoreboard = new JTextArea(3, 25);
@@ -279,8 +286,8 @@ public class UnoFrame extends JFrame implements UnoView {
         JFileChooser chooser = createSaveChooser();
         if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return null;
         File file = chooser.getSelectedFile();
-        if (!file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".uno")) {
-            file = new File(file.getPath() + ".uno");
+        if (!file.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".txt")) {
+            file = new File(file.getPath() + ".txt");
         }
         if (file.exists() && JOptionPane.showConfirmDialog(this,
                 "Replace the existing save file?", "Confirm Save",
@@ -298,7 +305,7 @@ public class UnoFrame extends JFrame implements UnoView {
     /** Creates a file chooser for UNO saved games. */
     private JFileChooser createSaveChooser() {
         JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new FileNameExtensionFilter("UNO saved games (*.uno)", "uno"));
+        chooser.setFileFilter(new FileNameExtensionFilter("UNO saved games (*.txt, *.uno)", "txt", "uno"));
         return chooser;
     }
 
@@ -322,6 +329,20 @@ public class UnoFrame extends JFrame implements UnoView {
      */
     public void showGameError(String message) {
         JOptionPane.showMessageDialog(this, message, "UNO Flip", JOptionPane.ERROR_MESSAGE);
+    }
+
+    /** Rebinds the view to a replacement table and refreshes its state.
+     * @param replacement the restored or newly created model
+     */
+    public void replaceModel(Table replacement) {
+        aiTimer.stop();
+        model.removeUnoView(this);
+        model = replacement;
+        actingAI = null;
+        previousDiscard = null;
+        aiCardNames.clear();
+        roundOverShown = false;
+        model.addUnoView(this);
     }
 
     /**
@@ -428,6 +449,11 @@ public class UnoFrame extends JFrame implements UnoView {
      * @return chosen colour, or null if selection was cancelled
      */
     public Face.Colour chooseWildColour() {
+        return chooseWildColour(flipped);
+    }
+
+    /** Selects a wild colour for the specified side of a game. */
+    public Face.Colour chooseWildColour(boolean flipped){
         String[] choices;
         if (flipped){
             choices = new String[]{"PINK", "TEAL", "ORANGE", "PURPLE"};
@@ -528,6 +554,10 @@ public class UnoFrame extends JFrame implements UnoView {
                 }
             }
 
+            if (winner == null) {
+                scheduleAITurn();
+                return;
+            }
             if (event.isGameOver()) {
                 JOptionPane.showMessageDialog(this,
                         "Player " + (winner.getTurn() + 1) + " wins the game!"
@@ -569,8 +599,17 @@ public class UnoFrame extends JFrame implements UnoView {
     }
 
     /** Schedules one AI move after the current event has finished. */
+    private boolean historyPaused() {
+        return controller instanceof UnoController c && c.isHistoryPaused();
+    }
+
+    /** Refreshes automatic play after a controller action. */
+    public void refreshAITurn() { scheduleAITurn(); }
+
     private void scheduleAITurn() {
-        if (!settingUp && !gameCommandInProgress && isDisplayable() && model.getCurrentPlayer() instanceof AIPlayer
+        resumeButton.setEnabled(historyPaused() && model.getCurrentPlayer() instanceof AIPlayer
+                && !model.isRoundOver() && !model.isGameOver());
+        if (!settingUp && !gameCommandInProgress && !historyPaused() && isDisplayable() && model.getCurrentPlayer() instanceof AIPlayer
                 && !model.isRoundOver() && !model.isGameOver()) {
             if (!aiTimer.isRunning()) aiTimer.start();
         } else aiTimer.stop();
