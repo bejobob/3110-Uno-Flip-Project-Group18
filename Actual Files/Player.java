@@ -1,4 +1,5 @@
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -7,7 +8,7 @@ import java.util.ArrayList;
  * @version November 16, 2026
  */
 
-public class Player {
+public class Player implements Serializable {
     protected String name;
     protected int turnOrder;
     protected List<Card> hand;

@@ -2,8 +2,12 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.nio.file.Files;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -14,7 +18,7 @@ import java.util.Deque;
  * @author Benjamin Kealey 101339153
  * @version December 07, 2026
  */
-public class UnoController implements ActionListener {
+public class UnoController implements ActionListener, Serializable {
     Table table;
     private final Deque<String> undoStack = new ArrayDeque<>();
     private final Deque<String> redoStack = new ArrayDeque<>();
@@ -141,6 +145,7 @@ public class UnoController implements ActionListener {
                     break;
                 case "SAVE":
                     saveGame();
+                    
                     break;
                 case "LOAD":
                     loadGame();
@@ -173,10 +178,12 @@ public class UnoController implements ActionListener {
     private void saveGame() {
         File file = view.chooseSaveFile();
         if (file == null) return;
-        try {
-            Files.writeString(file.toPath(), GameTextConverter.gameToText(table));
+        String path = file.getPath();
+
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(path));) {
+            oos.writeObject(table);
             view.setStatusMessage("Game saved: " + file.getName());
-        } catch (IOException | RuntimeException ex) {
+        } catch (IOException ex) {
             view.showGameError("Could not save game: " + ex.getMessage());
         }
     }
@@ -184,12 +191,14 @@ public class UnoController implements ActionListener {
     /** Reads and decodes a saved game before replacing the current table. */
     private void loadGame() {
         File file = view.chooseLoadFile();
+        String path = file.getPath();
         if (file == null || !view.confirmLoadGame()) return;
         try {
-            Table restored = GameTextConverter.textToGame(Files.readString(file.toPath()));
-            replaceTable(restored);
+            ObjectInputStream ois = new ObjectInputStream(new FileInputStream(path));
+            replaceTable((Table) ois.readObject());
+            ois.close();
             clearHistory();
-        } catch (IOException | RuntimeException ex) {
+        } catch (IOException | RuntimeException | ClassNotFoundException ex) {
             view.showGameError("Could not load game: " + ex.getMessage());
         }
     }

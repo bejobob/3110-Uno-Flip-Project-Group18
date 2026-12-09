@@ -1,5 +1,6 @@
 import java.util.Collections;
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 
@@ -13,7 +14,7 @@ import java.util.ArrayList;
  * @version December 07, 2026
  */
 
-public class Table{
+public class Table implements Serializable{
     private List<UnoView> views = new ArrayList<>();
 
     private List<Player> players;
@@ -112,6 +113,10 @@ public class Table{
         }
         // M4 FIX (Noah): Removed temporary converter debug output.
 
+    }
+
+    public Table reset(Table newTable){
+        return newTable;
     }
 
     /**

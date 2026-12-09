@@ -5,7 +5,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * @author Noah Bruce 101352106
  * @version November 30, 2026
  */
-public class RandomStrategy extends Strategy {
+public class RandomStrategy extends Strategy{
     public RandomStrategy(Table table) { super(table); }
 
     @Override

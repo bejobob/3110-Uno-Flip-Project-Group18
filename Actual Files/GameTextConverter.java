@@ -1,3 +1,5 @@
+import java.io.Serializable;
+
 /**
  * A class that takes a game state for an Uno game and turns it into a string for storage in a text file.
  * GameToText
@@ -6,7 +8,7 @@
  * @version December 07, 2026
  */
 
-public class GameTextConverter {
+public class GameTextConverter implements Serializable{
 
     // M4 FIX (Noah): delimit variable-length fields and save both faces.
     /**

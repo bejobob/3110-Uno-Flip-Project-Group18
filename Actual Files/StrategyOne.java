@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class StrategyOne extends Strategy {
+public class StrategyOne extends Strategy{
     public StrategyOne(Table table){
         super(table);
     }

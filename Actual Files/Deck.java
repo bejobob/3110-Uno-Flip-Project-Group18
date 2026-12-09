@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
@@ -8,7 +9,7 @@ import java.util.Collections;
  * Jayden Lin 101342813
  * @version November 16 2026
  */
-public class Deck {
+public class Deck implements Serializable{
     private List<Card> cardsInDeck;
     private List<Card> discardedCards;
 

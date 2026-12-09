@@ -1,4 +1,6 @@
-public class Face {
+import java.io.Serializable;
+
+public class Face implements Serializable {
     /**
      * Represents the colour of the card.
      */

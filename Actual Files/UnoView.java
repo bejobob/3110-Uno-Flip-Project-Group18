@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.EventListener;
 
 /**
@@ -5,7 +6,7 @@ import java.util.EventListener;
  * @author Benjamin Kealey 101339153
  * @version November 16, 2026
  */
-public interface UnoView extends EventListener{
+public interface UnoView extends EventListener, Serializable {
     /**
      * Handles status updates
      * @param event the UnoEvent to process
