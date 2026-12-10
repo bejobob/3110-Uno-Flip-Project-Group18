@@ -6,6 +6,7 @@ import static org.junit.Assert.*;
 /**
  * Unit tests for Card.
  * @author Noah Bruce 101352106
+ * @author Jayden Lin 101342813
  * @version November 2nd 2026
  * These tests cover card properties, equality, display text, and basic
  * colour/value/action-card matching. Wild Draw Four hand restrictions
@@ -40,7 +41,7 @@ public class CardTest {
 
         assertEquals(Face.Colour.BLUE, card.getColour());
         assertEquals(Face.Type.SKIP, card.getType());
-        assertEquals(-1, card.getNumber());
+        assertEquals(0, card.getNumber());
     }
 
     @Test

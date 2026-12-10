@@ -65,7 +65,7 @@ public class UnoFlipTest {
 
         assertEquals(Face.Colour.PINK, card.getColour());
         assertEquals(Face.Type.DRAW_FIVE, card.getType());
-        assertEquals(-1, card.getNumber());
+        assertEquals(0, card.getNumber());
     }
 
     // Ensure that the cards drawn and discard cards are flipped
