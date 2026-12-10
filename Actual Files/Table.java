@@ -1,6 +1,5 @@
 import java.util.Collections;
 import java.util.List;
-import java.io.Serializable;
 import java.util.ArrayList;
 
 
@@ -14,7 +13,7 @@ import java.util.ArrayList;
  * @version December 07, 2026
  */
 
-public class Table implements Serializable{
+public class Table{
     private List<UnoView> views = new ArrayList<>();
 
     private List<Player> players;

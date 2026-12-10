@@ -1,15 +1,11 @@
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.Serializable;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.io.*;
+import java.nio.file.Files;
 
 /**
  * The controller for the Uno game
@@ -18,7 +14,7 @@ import java.util.Deque;
  * @author Benjamin Kealey 101339153
  * @version December 07, 2026
  */
-public class UnoController implements ActionListener, Serializable {
+public class UnoController implements ActionListener{
     Table table;
     private final Deque<String> undoStack = new ArrayDeque<>();
     private final Deque<String> redoStack = new ArrayDeque<>();
@@ -27,6 +23,49 @@ public class UnoController implements ActionListener, Serializable {
 
     /** Whether automatic AI turns are paused after restoring history. */
     public boolean isHistoryPaused() { return historyPaused; }
+
+
+    /**
+    private byte[] snapshot(Serializable game){
+        try (var bos = new ByteArrayOutputStream();
+             var oos = new ObjectOutputStream(bos)){
+                oos.writeObject(game);
+                return bos.toByteArray();
+             } catch (IOException e){
+                throw new UncheckedIOException(e);
+             }
+    }
+
+    @SuppressWarnings("unchecked")
+    private Table restore(byte[] data){
+        try (var ois = new ObjectInputStream(new ByteArrayInputStream(data))){
+            return (Table) ois.readObject();
+        } catch (IOException | ClassNotFoundException e){
+            throw new UncheckedIOException(null);
+        }
+    }
+
+    public void recordBeforEdit(Serializable state){
+        undoStack.push(snapshot(state));
+        redoStack.clear();
+    }
+
+    public void undo(){
+        if (undoStack.isEmpty()) return;
+        byte[] current = snapshot(table);
+        byte[] previous = undoStack.pop();
+        redoStack.push(current);
+        replaceTable(restore(previous));
+    }
+
+    public void redo(){
+        if (redoStack.isEmpty()) return;
+        byte[] current = snapshot(table);
+        byte[] next = redoStack.pop();
+        undoStack.push(current);
+        replaceTable(restore(next));
+    }
+        **/
 
     /** Resumes automatic play, without changing history until a move occurs. */
     public void resumePlay() { historyPaused = false; }
@@ -73,6 +112,7 @@ public class UnoController implements ActionListener, Serializable {
     public UnoController(Table table, UnoFrame view){
         this.table = table;
         this.view = view;
+        //recordBeforEdit(table);
     }
 
     /**
@@ -159,9 +199,9 @@ public class UnoController implements ActionListener, Serializable {
                 case "NEW_GAME":
                     startNewGame();
                     break;
-
-            }
-            // Only actual state changes create history or invalidate redo.
+                }
+            
+           // Only actual state changes create history or invalidate redo.
             if (move && !before.equals(GameTextConverter.gameToText(table))) {
                 undoStack.push(before);
                 redoStack.clear();
@@ -174,16 +214,14 @@ public class UnoController implements ActionListener, Serializable {
         }
     }
 
-    /** Saves the current game to the selected text file. */
+        /** Saves the current game to the selected text file. */
     private void saveGame() {
         File file = view.chooseSaveFile();
         if (file == null) return;
-        String path = file.getPath();
-
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(path));) {
-            oos.writeObject(table);
+        try {
+            Files.writeString(file.toPath(), GameTextConverter.gameToText(table));
             view.setStatusMessage("Game saved: " + file.getName());
-        } catch (IOException ex) {
+        } catch (IOException | RuntimeException ex) {
             view.showGameError("Could not save game: " + ex.getMessage());
         }
     }
@@ -191,14 +229,12 @@ public class UnoController implements ActionListener, Serializable {
     /** Reads and decodes a saved game before replacing the current table. */
     private void loadGame() {
         File file = view.chooseLoadFile();
-        String path = file.getPath();
         if (file == null || !view.confirmLoadGame()) return;
         try {
-            ObjectInputStream ois = new ObjectInputStream(new FileInputStream(path));
-            replaceTable((Table) ois.readObject());
-            ois.close();
+            Table restored = GameTextConverter.textToGame(Files.readString(file.toPath()));
+            replaceTable(restored);
             clearHistory();
-        } catch (IOException | RuntimeException | ClassNotFoundException ex) {
+        } catch (IOException | RuntimeException ex) {
             view.showGameError("Could not load game: " + ex.getMessage());
         }
     }

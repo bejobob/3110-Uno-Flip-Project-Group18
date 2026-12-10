@@ -1,7 +1,6 @@
-import java.io.Serializable;
 import java.util.ArrayList;
 
-public abstract class Strategy implements Serializable{
+public abstract class Strategy{
     Table table;
     public Strategy(Table table){
         this.table = table;

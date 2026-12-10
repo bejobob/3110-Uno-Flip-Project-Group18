@@ -1,0 +1,5 @@
+We decided to implement our own method to serialize the game. I tried to use Java's Serializable interface,
+but there was a noticable decrease in the speed of the game. I'm guessing this is because we had to Serialize the
+entire game every time we made a move so that the undo and redo buttons worked. So, we decided that it would
+be better to write our own method of storing a game state.
+-Benjamin
