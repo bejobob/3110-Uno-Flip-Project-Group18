@@ -24,59 +24,22 @@ public class UnoController implements ActionListener{
     /** Whether automatic AI turns are paused after restoring history. */
     public boolean isHistoryPaused() { return historyPaused; }
 
-
-    /**
-    private byte[] snapshot(Serializable game){
-        try (var bos = new ByteArrayOutputStream();
-             var oos = new ObjectOutputStream(bos)){
-                oos.writeObject(game);
-                return bos.toByteArray();
-             } catch (IOException e){
-                throw new UncheckedIOException(e);
-             }
-    }
-
-    @SuppressWarnings("unchecked")
-    private Table restore(byte[] data){
-        try (var ois = new ObjectInputStream(new ByteArrayInputStream(data))){
-            return (Table) ois.readObject();
-        } catch (IOException | ClassNotFoundException e){
-            throw new UncheckedIOException(null);
-        }
-    }
-
-    public void recordBeforEdit(Serializable state){
-        undoStack.push(snapshot(state));
-        redoStack.clear();
-    }
-
-    public void undo(){
-        if (undoStack.isEmpty()) return;
-        byte[] current = snapshot(table);
-        byte[] previous = undoStack.pop();
-        redoStack.push(current);
-        replaceTable(restore(previous));
-    }
-
-    public void redo(){
-        if (redoStack.isEmpty()) return;
-        byte[] current = snapshot(table);
-        byte[] next = redoStack.pop();
-        undoStack.push(current);
-        replaceTable(restore(next));
-    }
-        **/
-
     /** Resumes automatic play, without changing history until a move occurs. */
     public void resumePlay() { historyPaused = false; }
 
     public boolean canUndo() { return !undoStack.isEmpty(); }
     public boolean canRedo() { return !redoStack.isEmpty(); }
 
+    /**
+     * Refreshes the view
+     */
     private void refreshHistory() {
         view.updateUndoRedoButtons(canUndo(), canRedo());
     }
 
+    /**
+     * Clears the undo and redo stacks
+     */
     private void clearHistory() {
         undoStack.clear();
         redoStack.clear();
@@ -84,7 +47,11 @@ public class UnoController implements ActionListener{
         refreshHistory();
     }
 
-    /** Restores one snapshot, retaining the current state for the opposite operation. */
+    /**
+     * Restores the redo and undo stacks
+     * @param source the source stack
+     * @param destination the destination stack
+     */
     private void restoreHistory(Deque<String> source, Deque<String> destination) {
         if (source.isEmpty()) return;
         try {
@@ -99,7 +66,6 @@ public class UnoController implements ActionListener{
             view.showGameError("Could not restore history: " + ex.getMessage());
         }
     }
-
 
     // To give access to the GUI (including the colour dropdown)
     private UnoFrame view;
@@ -164,7 +130,6 @@ public class UnoController implements ActionListener{
                     }
                     break;
                 case "PLAY":
-                    //table.playCard(Integer.parseInt(a[1]), hand.get(Integer.parseInt(a[1])).getColour());
                     int index = Integer.parseInt(a[1]);
                     Card selectedCard = table.getCurrentPlayer().getHand().get(index);
                     Face.Colour chosenColour = selectedCard.getColour();
@@ -185,7 +150,6 @@ public class UnoController implements ActionListener{
                     break;
                 case "SAVE":
                     saveGame();
-                    
                     break;
                 case "LOAD":
                     loadGame();

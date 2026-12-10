@@ -2,7 +2,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
 
-
 /**
  * Main class for an UNO game. This class is responsible for managing the state of the game (players, cards, turns).
  * It also manages the deck and dealing
@@ -12,14 +11,11 @@ import java.util.ArrayList;
  * @author Noah Bruce 101352106
  * @version December 07, 2026
  */
-
 public class Table{
     private List<UnoView> views = new ArrayList<>();
 
     private List<Player> players;
-    //private List<AIPlayer> aiPlayers;
     private Deck deck;
-    //private int playerCount;
     private int aiPlayerCount;
     private int totalPlayerCount;
     private int direction; // used to move on to the next player. 1 is clockwise, -1 is counter-clockwise
@@ -43,7 +39,6 @@ public class Table{
 
     public Table(int playerCount, int aiPlayerCount, String[] strategies){
         this.players = new ArrayList<>();
-        //this.playerCount = playerCount;
         this.aiPlayerCount = aiPlayerCount;
         totalPlayerCount = playerCount + aiPlayerCount;
         called_uno = false;
@@ -86,7 +81,6 @@ public class Table{
             }
         }
 
-//        deck.forceTopCard(Card.Type.NUMBER);
         deck.discardCard(deck.drawCard()); // place the first card on the discard pile
         currentPlayer = players.getFirst(); // the first player is the starting player
 
@@ -248,12 +242,9 @@ public class Table{
             handleCard(playedCard);
         }
 
-
         // Penalty draws currently overwrite lastTurn, so set it afterward.
         called_uno = false;
-
         notifyViews();
-
         return true;
     }
 
@@ -281,10 +272,8 @@ public class Table{
         if (!isRoundOver() || isGameOver()) {
             return;
         }
-
         called_uno = false;
         init();
-
         notifyViews();
     }
 
@@ -469,64 +458,37 @@ public class Table{
         }
     }
 
-    /**
-     * A getter for the current player
-     * @return a player: the current player
-     */
-    public Player getCurrentPlayer(){
-        return currentPlayer;
-    }
+    /** Removes a listener when replacing a loaded model. */
+    public void removeUnoView(UnoView view) { views.remove(view); }
 
-    public Deck getDeck(){
-        return this.deck;
-    }
+//===== GETTERS AND SETTERS =====//
+
+    public Player getCurrentPlayer(){return currentPlayer;}
+
+    public Deck getDeck(){return this.deck;}
 
     public Player getNextPlayer() {return players.get(Math.floorMod(players.indexOf(currentPlayer) + direction, players.size()));}
 
-    /**
-     * Gets the top card of the deck
-     * @return a card: the top card of the deck
-     */
-    public Card getTopCard() {
-        return deck.getDiscard().getLast();
-    }
+    public Card getTopCard() {return deck.getDiscard().getLast();}
 
-    /**
-     * Gets all the players in the game
-     * @return a list of all the players in the game
-     */
-    public List<Player> getPlayers() {
-        return Collections.unmodifiableList(players);
-    }
+    public List<Player> getPlayers() {return Collections.unmodifiableList(players);}
 
-    public List<Player> getModPlayers(){
-        return players;
-    }
+    public List<Player> getModPlayers(){return players;}
 
-    public void setTotalPlayerCount(int n){
-        totalPlayerCount = n;
-    }
+    public int getDir(){return direction;}
+    
+    public int getNumAi(){return aiPlayerCount;}
+    
+    public void setTotalPlayerCount(int n){totalPlayerCount = n;}
 
-    public void setFlipped(boolean f){
-        flipped = f;
-    }
+    public void setFlipped(boolean f){flipped = f;}
 
-    public int getDir(){
-        return direction;
-    }
-    public void setDir(int d){
-        direction = d;
-    }
+
+    public void setDir(int d){direction = d;}
 
     /** M4 FIX (Noah): Restore the saved AI count. */
     public void setAiPlayerCount(int count) { aiPlayerCount = count; }
 
-    /** Removes a listener when replacing a loaded model. */
-    public void removeUnoView(UnoView view) { views.remove(view); }
-
-    public int getNumAi(){
-        return aiPlayerCount;
-    }
     public ArrayList<Integer> getAiIndex(){
         ArrayList<Integer> toReturn = new ArrayList<>();
         for (Player player : players){
@@ -537,10 +499,12 @@ public class Table{
         return toReturn;
     }
 
-    public void setCurrentPlayer(Player p){
-        currentPlayer = p;
-    }
+    public void setCurrentPlayer(Player p){currentPlayer = p;}
 
+    /**    (non-Javadoc)
+     * 
+     * @see java.lang.Object#toString()
+     */
     @Override
     public String toString(){
         StringBuilder toReturn =  new StringBuilder();

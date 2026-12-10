@@ -1,6 +1,11 @@
-import java.io.Serializable;
-
-public class Face implements Serializable {
+/**
+ * 
+ * Face
+ * Represents one of the two faces on an Uno Flip card. Has a type, a colour, and a value.
+ * @author Benjamin Kealey 101339153
+ * @version December 10, 2026
+ */
+public class Face{
     /**
      * Represents the colour of the card.
      */
@@ -122,6 +127,10 @@ public class Face implements Serializable {
         return colour == face.colour && type == face.type && number == face.number;
     }
 
+    /**    (non-Javadoc)
+     * 
+     * @see java.lang.Object#toString()
+     */
     @Override 
     public String toString(){
         if (type == Type.NUMBER){
@@ -133,5 +142,4 @@ public class Face implements Serializable {
             return colour + " " + type;
         }
     }
-    
 }

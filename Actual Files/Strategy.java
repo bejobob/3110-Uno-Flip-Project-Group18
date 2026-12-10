@@ -1,5 +1,13 @@
 import java.util.ArrayList;
 
+/**
+ * 
+ * Strategy
+ * The parent class for all strategies. Implemented by AI Players. This is an abstract class and does not contain any
+ * actual strategy. These will be written by its subclasses.
+ * @author Benjamin Kealey 101339153
+ * @version December 10, 2026
+ */
 public abstract class Strategy{
     Table table;
     public Strategy(Table table){

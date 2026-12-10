@@ -1,5 +1,13 @@
 import java.util.ArrayList;
 
+/**
+ * 
+ * StrategyOne
+ * A strategy for AI Players that involves playing the best card available. It uses a ranking system based on the current
+ * situation and the final score values of the cards
+ * @author Benjamin Kealey 101339153
+ * @version December 10, 2026
+ */
 public class StrategyOne extends Strategy{
     public StrategyOne(Table table){
         super(table);
@@ -45,12 +53,4 @@ public class StrategyOne extends Strategy{
         }
     }
 
-    
 }
-/*
-if no legal cards: draw
-if a winning move exists: play this card
-if the next player has 2-3 cards or less: play this particular action card
-otherwise: play these cards (number card, etc.)
-if playing a wild card, choose the most common remaining number
-*/

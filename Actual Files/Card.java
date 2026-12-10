@@ -1,12 +1,11 @@
 import java.awt.*;
-import java.io.Serializable;
 
 /**
  * Represents a playing card in the Uno game.
  * @author Benjamin Kealey 101339153
- * @version November 14, 2026
+ * @version December 10, 2026
  */
-public class Card implements Serializable{
+public class Card{
     
     private Face normalFace;
     private Face flipFace;
@@ -121,14 +120,12 @@ public class Card implements Serializable{
         };
         } else {
             return switch (this.flipFace.getColour()) {
-            case PINK -> Color.PINK;
-            case ORANGE -> Color.ORANGE;
-            case TEAL -> Color.CYAN;
-            case PURPLE -> Color.MAGENTA;
-            default -> Color.BLACK;
-        };
-        }
-        
-            
+                case PINK -> Color.PINK;
+                case ORANGE -> Color.ORANGE;
+                case TEAL -> Color.CYAN;
+                case PURPLE -> Color.MAGENTA;
+                default -> Color.BLACK;
+            };
+        }            
     }
 }
