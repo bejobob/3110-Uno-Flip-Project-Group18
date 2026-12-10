@@ -11,11 +11,11 @@ For Milestone 2, we changed the game from console-based input to a graphical int
 
 
 
-For Milestone 3, we added the light and dark sides of UNO Flip, AI players with different strategies, and updated the Java Event Model.
+For Milestone 4, we added replay functionality, multilevel undo and redo, and the ability to save and loaded games using Java serialization and deserialization.
 
 ## Game Features
 
-The current Milestone 3 implementation includes:
+The current Milestone 4 implementation includes:
 
 - Player creation and hand management for 2-4 human and AI players combined
 - Double-sided UNO Flip cards with light and dark faces
@@ -36,6 +36,9 @@ The current Milestone 3 implementation includes:
 - Discard pile management and deck reshuffling
 - Detection of when a player has emptied their hand, and scoring at the end of each round
 - AI players using Priority or Random strategies
+- Replay functionality for starting new rounds and games
+- Multilevel undo and redo of player moves
+- Saving and loading game states using Java serialization
 
 The graphical interface includes:
 
@@ -45,6 +48,8 @@ The graphical interface includes:
 - Visual feedback when a player tries to play an invalid card
 - A display for the current player, game status, and scores
 - AI move popups and a dark mode option
+- Undo and redo controls for restoring previous game states
+- Options to save, load, and start a new game
 
 
 
@@ -72,6 +77,17 @@ Turns advance automatically after a card is played or drawn.
 
 Only valid cards can be played. A card must match the top card's colour or number/symbol, unless you're playing a Wild card. When a Wild card is played, you can choose a colour from the popup.
 A round is over once a player has emptied their hand. The winner receives points based on the cards remaining in the other players’ hands. Use Next Round to continue until a player reaches 500 points.
+
+
+### Replay, Undo/Redo, and Save/Load
+- Next round: starts another round while preserving player scores
+- New game: starts a fresh game with all player scores reset
+- Undo: restores the previous game state
+- Redo: restores the previously undone game state
+- Save game: saves the current game to a file
+- Load game: restores a previously saved game
+
+Players are able to undo and redo multiple moves in succession. Making a new move after undoing clears the redo history.
 
 
 
@@ -135,6 +151,11 @@ The main card and player lists are still used. We changed the Card class to stor
 The UML diagram was updated to include Face, AIPlayer, Strategy, StrategyOne, RandomStrategy, and UnoEvent, along with their relationships to the existing classes. These changes reflect the addition of UNO Flip, AI players, and the updated Java Event Model.
 
 
+### Changes from Milestone 3
+For this milestone, we added two Deque<String> collections using ArrayDeque to store game states for undo and redo functionality. Also, in order to restore the most recent game states, we used stacks as they retrieve the most recently added item. Furthermore, we added GameTextConverter to convert and restore game states and implemented Serializable in the relevant classes to allow games to be saved and loaded.
+
+The changes to the UML class diagram includes the addition of GameTextConverter, the undo and redo stacks, the Serializable interface, and additional helper methods in UnoController and UnoFrame. These changes were made to support replay, undo/redo, and save/load functionalities while maintaining the existing MVC structure.
+
 
 ## Development and Contributions
 
@@ -169,14 +190,21 @@ A brief lists of their contributions are as follows:
 - Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players 
 - Jayden: Rewrote the Table to be compatible with Java Event model, created Sequence Diagrams
 
-## Known Issues and Failing Tests
-The new UNO Flip and AI tests passed in the previous test run (14 tests). The older milestone tests still need to be updated to use the new Card and Face classes and corrected imports before the full test suite can be run.
+### Milestone 4
 
-Known issues from code review: Card and Face override equals() without overriding hashCode(). The Wild card legality check currently uses card matching and does not check the entire hand for matching-colour restrictions on Wild Draw cards. These issues should be rechecked before submission.
+- Noah: 
+- Benjamin: 
+- Justin: Created JUnit tests for the new functionalities and updated ReadMe
+- Jayden: 
+
+## Known Issues and Failing Tests
+For this milestone, eight additional tests were created in GameStateTest.java to test game state restoration, undo/redo, save/load, and replay functionality. All eight tests passed. Some older milestone tests may require updates to reflect changes to the game implementation
+
+Known issues from code review: Card and Face override equals() without overriding hashCode(). The Wild card legality check currently uses card matching and does not check the entire hand for matching-colour restrictions on Wild Draw cards. These issues should be rechecked before submission. Cancelling the load game file selection may cause an exception.
 
 ## Deliverables
 
-The Milestone 3 submission includes:
+The Milestone 4 submission includes:
 
 - Java files for the game logic, GUI, controller, AI players, strategies and supporting interfaces
 - JUnit test files
@@ -184,3 +212,4 @@ The Milestone 3 submission includes:
 - Sequence diagrams
 - README (the one you're reading right now)
 - Runnable `.jar` file containing the application, Java source files, and JUnit test source files
+- User's manual in PDF format
