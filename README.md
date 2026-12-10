@@ -195,7 +195,7 @@ A brief lists of their contributions are as follows:
 - Noah: 
 - Benjamin: 
 - Justin: Created JUnit tests for the new functionalities and updated ReadMe
-- Jayden: 
+- Jayden: Fixed some legacy JUnit tests to accomodate changes to the Card class, created Sequence Diagrams
 
 ## Known Issues and Failing Tests
 For this milestone, eight additional tests were created in GameStateTest.java to test game state restoration, undo/redo, save/load, and replay functionality. All eight tests passed. Some older milestone tests may require updates to reflect changes to the game implementation
