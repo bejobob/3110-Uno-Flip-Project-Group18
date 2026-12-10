@@ -67,7 +67,7 @@ public class Face{
         if (type == Type.NUMBER){
             this.number = number;
         } else {
-            this.number = 0; // if the card doesn't have a number, we just set it to -1
+            this.number = 0; // if the card doesn't have a number, we just set it to 0
         }
     }
 

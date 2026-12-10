@@ -10,6 +10,10 @@ import static org.junit.Assert.*;
 import java.io.*;
 import java.nio.file.Files;
 
+/**
+ * JUnit tests for Game State Testing
+ * @version December 10 2026
+ */
 public class GameStateTest {
 
     // Verify that the previous game state can be restored after a move
@@ -87,41 +91,44 @@ public class GameStateTest {
     // Verify that a game can be saved to a file
     @Test
     public void testSaveGame() throws IOException {
-        Table table = new Table(2,0);
-        File file = File.createTempFile("unoSave",".uno");
+        Table table = new Table(2, 0);
+        File file = File.createTempFile("unoSave", ".uno");
 
         try {
-            // Serialize the game and write it to a temporary file
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
-                out.writeObject(table);
-            }
-            // Verify the data was written to a file
+            String expected = GameTextConverter.gameToText(table);
+
+            Files.writeString(file.toPath(), expected);
+
             assertTrue(file.length() > 0);
+            assertEquals(expected, Files.readString(file.toPath()));
         }
         finally {
-            // Remove the temporary file
             Files.deleteIfExists(file.toPath());
         }
     }
 
     // Verify that loading a saved game restores its state
     @Test
-    public void testLoadingGame() throws IOException, ClassNotFoundException {
-        Table table =  new Table(2,0);
+    public void testLoadingGame() throws IOException {
+        Table table = new Table(2, 0);
         table.drawForTurn();
 
         String originalState = GameTextConverter.gameToText(table);
-        File file = File.createTempFile("unoSave",".uno");
+        File file = File.createTempFile("unoSave", ".uno");
 
-        // Save the current game state
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
-            out.writeObject(table);
-        }
+        try {
+            // Save the current game state
+            Files.writeString(file.toPath(), originalState);
 
-        // Deserialize the saved game and verify its state
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))) {
-            Table loaded = (Table) in.readObject();
-            assertEquals(originalState, GameTextConverter.gameToText(loaded));
+            // Restore the saved game
+            Table loaded = GameTextConverter.textToGame(
+                    Files.readString(file.toPath())
+            );
+
+            assertNotNull(loaded);
+            assertNotSame(table, loaded);
+            assertEquals(originalState,
+                    GameTextConverter.gameToText(loaded));
         }
         finally {
             Files.deleteIfExists(file.toPath());

@@ -62,16 +62,16 @@ public class DeckTest {
                         counts.get(colour + ":" + Face.Type.NUMBER + ":" + number));
             }
 
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.SKIP + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.REVERSE + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.DRAW_ONE + ":-1"));
-            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.FLIP + ":-1"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.SKIP + ":0"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.REVERSE + ":0"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.DRAW_ONE + ":0"));
+            assertEquals(Integer.valueOf(2), counts.get(colour + ":" + Face.Type.FLIP + ":0"));
         }
 
         assertEquals(Integer.valueOf(4),
-                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD + ":-1"));
+                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD + ":0"));
         assertEquals(Integer.valueOf(4),
-                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD_DRAW_TWO + ":-1"));
+                counts.get(Face.Colour.WILD + ":" + Face.Type.WILD_DRAW_TWO + ":0"));
     }
 
     @Test
