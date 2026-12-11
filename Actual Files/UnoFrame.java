@@ -558,21 +558,7 @@ public class UnoFrame extends JFrame implements UnoView {
                 scheduleAITurn();
                 return;
             }
-            if (event.isGameOver()) {
-                JOptionPane.showMessageDialog(this,
-                        "Player " + (winner.getTurn() + 1) + " wins the game!"
-                                + "\nFinal Score: " + winner.getPoints() + " points"
-                                + (milestone4Ready ? "\nClick New Game to play again." : ""),
-                        "Game Over",
-                        JOptionPane.INFORMATION_MESSAGE);
-            }
-            else {
-                JOptionPane.showMessageDialog(this,
-                        "Player " + (winner.getTurn() + 1) + " wins the round!"
-                                + "\nClick Next Round to continue.",
-                        "Round Over",
-                        JOptionPane.INFORMATION_MESSAGE);
-            }
+            showWinnerCelebration(winner, event.isGameOver());
         }
         else if (!event.isRoundOver()) {
             roundOverShown = false;
@@ -639,6 +625,61 @@ public class UnoFrame extends JFrame implements UnoView {
             border.setTitleColor(foreground);
         if (component instanceof Container container)
             for (Component child : container.getComponents()) themeComponent(child);
+    }
+
+    /**
+     * Displays a celebration when a player wins a round or game
+     *
+     */
+    private void showWinnerCelebration(Player winner, boolean gameOver) {
+        JPanel panel = new JPanel(new GridLayout(5,1,0,10));
+
+        // Create the emojis
+        JLabel emoji = new JLabel(gameOver ? "\uD83C\uDF89 \uD83C\uDFC6 \uD83C\uDF89" : "\uD83C\uDF89 \uD83C\uDF8A \uD83C\uDF89",
+                SwingConstants.CENTER);
+        emoji.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 40));
+
+        JLabel celebration = new JLabel(gameOver ? "CHAMPION!" : "Congratulations!", SwingConstants.CENTER);
+
+        celebration.setFont(new Font("Arial", Font.BOLD, 32));
+        celebration.setForeground(gameOver ? new Color(184, 134, 11) : new Color(22,128,56));
+
+        JLabel message = new JLabel("Player" + (winner.getTurn() + 1)
+                + (gameOver ? " wins the game!" : " wins the round"), SwingConstants.CENTER);
+
+        message.setFont(new Font("Arial", Font.BOLD, 32));
+        message.setForeground(Color.BLUE);
+
+        JLabel score = new JLabel((gameOver ? "Final Score: " : "Total Score: ")
+                + winner.getPoints() + " points", SwingConstants.CENTER);
+
+        score.setFont(new Font("Arial", Font.BOLD, 20));
+
+        JLabel instructions = new JLabel(gameOver ? "Click New Game to play again." : "Click Next Round to continue.",
+                SwingConstants.CENTER);
+
+        panel.add(emoji);
+        panel.add(celebration);
+        panel.add(message);
+        panel.add(score);
+        panel.add(instructions);
+
+        Color[] colours = {
+                Color.RED,
+                Color.BLUE,
+                new Color(184, 134, 11),
+                new Color(22,128,56),
+        };
+
+        Timer animation = new Timer(500, e-> {
+            int index = java.util.Arrays.asList(colours).indexOf(celebration.getForeground());
+
+            celebration.setForeground(colours[(index + 1) % colours.length]);
+        });
+
+        animation.start();
+        JOptionPane.showMessageDialog(this, panel, gameOver ? "Game Winner" : "Round Winner", JOptionPane.PLAIN_MESSAGE);
+        animation.stop();
     }
 
     /** Kept for compatibility with the original UnoFrame API. */
