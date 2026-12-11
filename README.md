@@ -55,6 +55,8 @@ The graphical interface includes:
 
 ## How to Play
 
+For a more detailed view of how to play, please see `User manual.pdf` in the `MS4` folder.
+
 The objective of the game is to get rid of every card in your hand first.
 
 ### Starting the Game
