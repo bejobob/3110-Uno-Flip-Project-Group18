@@ -159,6 +159,18 @@ For this milestone, we added two Deque<String> collections using ArrayDeque to s
 The changes to the UML class diagram includes the addition of GameTextConverter, the undo and redo stacks, the Serializable interface, and additional helper methods in UnoController and UnoFrame. These changes were made to support replay, undo/redo, and save/load functionalities while maintaining the existing MVC structure.
 
 
+### Changes from Milestone 4
+Selected Feature: Winner Celebration
+
+A winner celebration was implemented to enhance the gameplay experience when a player wins a round or the overall game. A popup displays a congratulatory message with celebration emojis, the winner player and their score. There is also animated text colour changes to further enhance and emphasize the players victory.
+
+Different messages are displayed depending on whether the player wins a round or the overall game.
+
+This feature is implemented in UnoFrame.java within the showWinnerCelebration() method. Java Swing components including JPanel, JLabel, GridLayout, and JOptionPane are used to display the popup. A Swing Timer is also used to animate the celebration text. And Segeo UI emojis are used to display the emojis.
+
+The method inside handleStatusUpdate() is called when a winner is detected. The animation stops when the popup is closed.
+
+
 ## Development and Contributions
 
 This project was made by a team of four members:
@@ -192,12 +204,19 @@ A brief lists of their contributions are as follows:
 - Justin: Helped fix Java Event Model, Improved GUI cancellation handling, Debugged UNO Flip and AI functionality, created JUnit tests for UNO Flip and AI Players 
 - Jayden: Rewrote the Table to be compatible with Java Event model, created Sequence Diagrams
 
-### Milestone 4
+### Milestone 4 and 5
 
 - Noah: 
 - Benjamin: Created `GameTextConverter.java` and the logic to turn a gamestate into a String and vice-versa. Helped a little on the user manual. Did some final cleanup in the files. Also made the UML diagram.
 - Justin: Created JUnit tests for the new functionalities and updated ReadMe
 - Jayden: Fixed some legacy JUnit tests to accomodate changes to the Card class, created Sequence Diagrams
+
+### Milestone 5
+- Noah: N/a
+- Benjamin: N/a 
+- Justin: Implemented Winner celebration feature with emojis and Text colour animations. Updated Readme to align with new changes
+- Jayden: N/a
+
 
 ## Known Issues and Failing Tests
 For this milestone, eight additional tests were created in GameStateTest.java to test game state restoration, undo/redo, save/load, and replay functionality. All eight tests passed. Some older milestone tests may require updates to reflect changes to the game implementation
@@ -206,7 +225,7 @@ Known issues from code review: Card and Face override equals() without overridin
 
 ## Deliverables
 
-The Milestone 4 submission includes:
+The Milestone 4 and 5 submission includes:
 
 - Java files for the game logic, GUI, controller, AI players, strategies and supporting interfaces
 - JUnit test files
