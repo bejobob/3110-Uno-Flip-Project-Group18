@@ -195,7 +195,7 @@ A brief lists of their contributions are as follows:
 ### Milestone 4
 
 - Noah: 
-- Benjamin: 
+- Benjamin: Created `GameTextConverter.java` and the logic to turn a gamestate into a String and vice-versa. Helped a little on the user manual. Did some final cleanup in the files. Also made the UML diagram.
 - Justin: Created JUnit tests for the new functionalities and updated ReadMe
 - Jayden: Fixed some legacy JUnit tests to accomodate changes to the Card class, created Sequence Diagrams
 
